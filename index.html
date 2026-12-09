@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 사업계획 워크숍</title>
+<meta name="claude:search" content="1박 2일 회사 사업계획 워크숍의 일정, 장소, 안내, 연락처를 한 화면에 담은 모바일 행사 안내 앱입니다. 지금 진행 중인 순서와 남은 시간을 실시간으로 보여 주고, 각 장소 옆 버튼으로 내비게이션 앱에서 주소를 바로 검색하며, 전체 일정을 휴대폰 캘린더에 한 번에 담을 수 있습니다. 짙은 네이비 머리띠와 큰 시각이 걸린 순서표로 된 행사 프로그램북 같은 화면입니다.">
+<meta name="theme-color" content="#0f2550">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="2027 워크숍">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  대표이사·임원께 드리는 행사 프로그램북, 단정하고 무게 있는 안내
+   IDEA   인쇄된 행사 순서지를 손에 쥔 듯, 지금 순서에만 불이 들어오는 진행 레일
+   PICTURE 스마트파워 네이비 머리띠, 그 위에 떠 있는 실시간 진행 카드와 하루 흐름 레일
+   COLOUR 로고 네이비 #1b3f8b, 깊은 네이비 #0f2550, 흰 종이, 진행 표시 코발트 #3b82f6, 긴급만 적색
+   TYPE   Noto Sans KR 900/500, 로고 글자 Jost, 숫자는 고정폭 정렬
+   LAYOUT 한 손 폭 최대 560px, 하단 탭 4개 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--paper:light-dark(#f4f6fa,#111a2c);--card:light-dark(#ffffff,#141e33);--ink:light-dark(#101828,#e8edf6);--sub:light-dark(#5a6475,#9aa6ba);--line:light-dark(#e3e8f0,#24304a);--navy:light-dark(#1b3f8b,#8fb0f0);--deep:#0f2550;--live:light-dark(#2563eb,#6ea2ff);--livebg:light-dark(#eaf1fe,#16264a);--red:light-dark(#c53030,#ff7b7b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+.wrap{max-width:560px;margin:0 auto;background:var(--paper);min-height:100vh;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mk" viewBox="20 24 302 196"><path d="M205 121 L268 121 Q303 121 303 86 L303 76 Q303 43 270 43 L72 43 Q39 43 39 76 L39 80 Q39 99 62 99 L138 99 Q170 99 170 131 L170 162" fill="none" stroke="currentColor" stroke-width="30"/><circle cx="171" cy="200" r="16" fill="currentColor"/></symbol></svg>
+<div class="wrap">
+
+<style>
+header{background:var(--deep);color:#fff;padding:calc(20px + env(safe-area-inset-top)) 22px 92px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:auto -20% -60% 30%;height:220px;background:radial-gradient(closest-side,rgba(59,130,246,.35),transparent);pointer-events:none}
+.brand{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.brand svg{width:34px;height:22px;color:#fff}
+.brand b{font:600 15px/1 Jost,sans-serif;letter-spacing:.14em}
+.ttl{position:relative;z-index:1;margin-top:26px}
+.ttl small{display:block;font-size:14px;color:#a9bde6;font-weight:500}
+.ttl h1{margin:6px 0 10px;font-size:34px;line-height:1.15;font-weight:900;letter-spacing:-.025em}
+.ttl p{margin:0;font-size:15px;color:#d5def0;line-height:1.55}
+.ttl p b{color:#fff;font-weight:700}
+.nolive header{padding-bottom:30px}
+</style>
+<header>
+  <div class="brand"><svg aria-hidden="true"><use href="#mk"/></svg><b>SMART POWER</b></div>
+  <div class="ttl">
+    <small>튼튼경영 3개년</small>
+    <h1>2027 사업계획 워크숍</h1>
+    <p><b>12.17(목) – 12.18(금)</b> · 1박 2일<br>강원대학교 해양과학교육원 · 강릉</p>
+  </div>
+</header>
+
+<style>
+.live{position:relative;z-index:2;margin:-72px 16px 0;background:var(--card);border-radius:22px;padding:20px 20px 18px;box-shadow:0 18px 40px rgba(15,37,80,.18),0 2px 6px rgba(15,37,80,.08)}
+.lk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--live)}
+.lk i{width:9px;height:9px;border-radius:50%;background:var(--live);box-shadow:0 0 0 0 var(--live);animation:pulse 1.8s infinite}
+.lk i.off{animation:none;background:var(--sub)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--live) 55%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.lt{font-size:22px;font-weight:900;line-height:1.35;margin:6px 0 4px;letter-spacing:-.015em}
+.lm{font-size:15px;color:var(--sub)}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.cd div{background:var(--paper);border-radius:14px;padding:10px 4px;text-align:center}
+.cd b{display:block;font-size:26px;font-weight:900;line-height:1.1}
+.cd span{font-size:12px;color:var(--sub)}
+.rail{position:relative;height:46px;margin:18px 2px 4px}
+.rail .tr{position:absolute;left:0;right:0;top:12px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.rail .tr i{position:absolute;top:0;bottom:0;border-radius:2px;background:color-mix(in srgb,var(--navy) 35%,transparent)}
+.rail .tr i.meal{background:color-mix(in srgb,var(--navy) 18%,transparent)}
+.rail .done{position:absolute;left:0;top:12px;height:8px;border-radius:4px;background:var(--live);opacity:.85}
+.rail .now{position:absolute;top:4px;width:3px;height:24px;margin-left:-1.5px;border-radius:2px;background:var(--live)}
+.rail .tk{position:absolute;top:28px;font-size:12px;color:var(--sub);transform:translateX(-50%);white-space:nowrap}
+.rail .tk:first-of-type{transform:none}
+.rail .tk.e{transform:translateX(-100%)}
+.nx{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;display:flex;gap:10px;align-items:baseline}
+.nx em{font-style:normal;font-size:13px;font-weight:700;color:var(--sub);flex:none}
+.nx b{font-weight:700}
+</style>
+<section class="live" id="live" aria-live="polite"></section>
+
+<style>
+.tab{display:none;padding:8px 16px 8px}.tab.on{display:block}
+h2{font-size:19px;font-weight:900;margin:28px 6px 12px;letter-spacing:-.01em}
+h2 small{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-top:2px;letter-spacing:0}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:var(--card);border-radius:16px;padding:5px;border:1px solid var(--line)}
+.seg button{border:0;background:none;border-radius:12px;min-height:56px;cursor:pointer;line-height:1.3}
+.seg button small{display:block;font-size:12px;color:var(--sub)}
+.seg button b{font-size:16px}
+.seg button.on{background:var(--deep);color:#fff}.seg button.on small{color:#a9bde6}
+.dh{margin:18px 6px 8px}
+.dh b{display:block;font-size:18px;font-weight:900}
+.dh span{font-size:14px;color:var(--sub)}
+.sheet{background:var(--card);border-radius:20px;border:1px solid var(--line);padding:4px 18px}
+.ev{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line);position:relative}
+.ev:last-child{border-bottom:0}
+.ev .tm{font-size:20px;font-weight:900;line-height:1.2}
+.ev .tm small{display:block;font-size:12px;font-weight:500;color:var(--sub);margin-top:3px}
+.ev .nm{font-size:17px;font-weight:700;line-height:1.45}
+.ev .by{font-size:14px;color:var(--sub);margin-top:3px}
+.ev.soft .nm{font-weight:500;color:var(--sub)}
+.ev.cur::before{content:"";position:absolute;left:-18px;top:12px;bottom:12px;width:4px;border-radius:0 3px 3px 0;background:var(--live)}
+.ev.cur .tm{color:var(--live)}
+.ev.past{opacity:.5}
+.pl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:8px 8px 8px 12px;border-radius:12px;background:var(--paper)}
+.pl span{font-size:14px;line-height:1.4}
+.pl span small{display:block;font-size:12px;color:var(--sub)}
+.tmap{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--deep);color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.tmap svg{width:14px;height:14px}
+.topics{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.topics span{font-size:13px;padding:4px 10px;border-radius:20px;border:1px solid var(--line);background:var(--card)}
+.fine{font-size:13px;color:var(--sub);margin:12px 6px 0;line-height:1.6}
+.inst{display:none;align-items:center;gap:14px;margin:18px 0 0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.inst.on{display:flex}
+.inst img{width:46px;height:46px;border-radius:12px;flex:none}
+.inst b{display:block;font-size:16px}.inst span{font-size:13px;color:var(--sub)}
+.inst button{margin-left:auto;flex:none;min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--deep);color:#fff;font-weight:700;cursor:pointer}
+.cal{display:flex;align-items:center;gap:14px;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.cal svg{width:36px;height:36px;flex:none;color:var(--navy)}
+.cal b{display:block;font-size:16px}
+.cal span{font-size:13px;color:var(--sub)}
+</style>
+<section class="tab on" id="t-plan">
+  <div class="inst" id="inst"><img src="icon-192.png" alt=""><div><b>휴대폰에 앱으로 설치</b><span>홈 화면 아이콘으로 앱처럼 바로 열립니다</span></div><button id="instBtn">설치</button></div>
+  <h2>순서표<small>시간은 현장 사정에 따라 조금 달라질 수 있습니다</small></h2>
+  <div class="seg" id="seg"></div>
+  <div id="day"></div>
+  <a class="cal" href="workshop.ics" id="calBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v4M10 15h4"/></svg><div><b>내 캘린더에 일정 담기</b><span>이틀 일정 5건을 30분 전 알림과 함께 한 번에 추가</span></div></a>
+</section>
+
+<style>
+.place{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:12px}
+.place .tg{font-size:13px;font-weight:700;color:var(--navy)}
+.place h3{margin:4px 0 2px;font-size:19px;font-weight:900}
+.place .ad{font-size:14px;color:var(--sub)}
+.place ul{margin:12px 0 0;padding-left:18px;font-size:15px;line-height:1.65}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.acts>*{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:14px;font-weight:700;cursor:pointer;color:var(--navy);text-align:center;padding:0 6px}
+.acts .tmap{width:100%;justify-content:center;border:0;color:#fff}
+.route{display:grid;grid-template-columns:18px minmax(0,1fr);gap:2px 12px;align-items:center}
+.route i{width:12px;height:12px;border-radius:50%;border:3px solid var(--navy);justify-self:center}
+.route i.f{background:var(--navy)}
+.route em{grid-column:2;font-style:normal;font-size:13px;color:var(--sub);padding:6px 0;border-left:2px dotted var(--line);margin-left:-21px;padding-left:19px}
+.route b{font-size:16px}
+</style>
+<section class="tab" id="t-place">
+  <h2>이동 동선<small>모든 장소는 교육원에서 가깝습니다</small></h2>
+  <div class="place">
+    <div class="route">
+      <i class="f"></i><b>해양과학교육원 <small style="font-weight:500;color:var(--sub)">숙박·교육</small></b>
+      <em>차로 약 6분</em>
+      <i></i><b>연곡꾹저구탕 <small style="font-weight:500;color:var(--sub)">1일차 점심</small></b>
+    </div>
+    <div class="route" style="margin-top:14px">
+      <i class="f"></i><b>해양과학교육원</b>
+      <em>길 건너 바로 앞 · 걸어서</em>
+      <i></i><b>크림하우스 <small style="font-weight:500;color:var(--sub)">2일차 아점</small></b>
+    </div>
+  </div>
+  <h2>장소 안내</h2>
+  <div id="places"></div>
+  <p class="fine">주소와 전화: 강원대학교 공지(해양과학교육원), 한국관광공사 대한민국 구석구석(크림하우스·연곡꾹저구탕), 강원특별자치도 응급의료기관 현황 · 옛 국립강릉원주대 시설로 2026년 3월 강원대학교로 통합</p>
+</section>
+
+<style>
+.note{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px}
+.note p{margin:0 0 10px;font-size:16px;line-height:1.75}
+.note .sign{margin:14px 0 0;text-align:right;font-weight:700;color:var(--navy)}
+.wx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wx div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.wx small{font-size:13px;color:var(--sub)}
+.wx b{display:block;font-size:26px;font-weight:900;margin:2px 0}
+.wx span{font-size:14px;color:var(--sub)}
+.tips{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 18px}
+.tip{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.6}
+.tip:last-child{border:0}
+.tip svg{width:22px;height:22px;color:var(--navy);margin-top:2px}
+.tip b{display:block;font-size:16px}
+.kw{display:grid;gap:10px}
+.kw div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.kw i{width:40px;height:40px;border-radius:12px;background:var(--deep);color:#fff;font:700 18px/40px Jost,sans-serif;text-align:center;font-style:normal}
+.kw b{font-size:15px;line-height:1.5}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center}
+.kpi b{display:block;font-size:22px;font-weight:900;line-height:1.2}
+.kpi span{font-size:12px;color:var(--sub)}
+.made{margin:30px 6px 6px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);line-height:1.7}
+.made b{color:var(--ink)}
+</style>
+<section class="tab" id="t-info">
+  <h2>드리는 말씀</h2>
+  <div class="note">
+    <p>한 해 동안 애써 주신 대표님과 임원 여러분께 감사드립니다</p>
+    <p>1박 2일 동안 필요한 일정과 장소, 안내를 이 화면 하나에 모았습니다</p>
+    <p>편안하게 다녀가실 수 있도록 세심하게 챙기겠습니다</p>
+    <p class="sign">경영본부 드림</p>
+  </div>
+  <h2>강릉 날씨<small id="wxs">행사 이틀간 사천면 예보</small></h2>
+  <div class="wx" id="wx"><div><small>12.17 목</small><b>–</b><span>예보를 불러오는 중</span></div><div><small>12.18 금</small><b>–</b><span>예보를 불러오는 중</span></div></div>
+  <h2>챙겨 주시면 좋은 것</h2>
+  <div class="tips">
+    <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h10l-1 7H8zM8 10v11h8V10"/></svg><div><b>세면도구는 개인 지참</b>수건과 드라이어는 교육원에 있고, 칫솔·치약 같은 세면도구는 준비되어 있지 않습니다</div></div>
+    <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8c3-2 5 2 8 0s5-2 8 0M4 13c3-2 5 2 8 0s5-2 8 0M4 18c3-2 5 2 8 0s5-2 8 0"/></svg><div><b>바닷바람에 대비한 외투</b>교육원은 사천 바닷가에 있어 12월 바람이 차갑습니다<br>2일차 아점은 크림하우스까지 걸어서 이동합니다</div></div>
+    <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10 18h4"/></svg><div><b>이 화면을 홈 화면에</b>아이폰은 공유 버튼에서 '홈 화면에 추가', 안드로이드는 메뉴에서 '홈 화면에 추가'를 누르면 앱처럼 열리고 통신이 약한 곳에서도 열립니다</div></div>
+  </div>
+  <h2>워크숍 키워드<small>튼튼 27년 사업계획 Smart 키워드</small></h2>
+  <div class="kw">
+    <div><i>A</i><b>경영 필수 계량목표 초과달성을 위한 구체적 실행안</b></div>
+    <div><i>B</i><b>강한 조직 Next-Gen 혁신 인재군 리더군 배치안</b></div>
+    <div><i>C</i><b>지속 경영과 근본 바탕 사업군 스마트 웨이 전략</b></div>
+  </div>
+  <h2>2027 경영지표(안)<small>워크숍에서 확정합니다</small></h2>
+  <div class="kpi">
+    <div><b class="num">600억</b><span>매출</span></div>
+    <div><b class="num">1,000억</b><span>수주</span></div>
+    <div><b class="num">8%</b><span>영업이익률</span></div>
+    <div><b class="num">14%</b><span>일반관리비</span></div>
+    <div><b class="num">10.8%</b><span>제반비용</span></div>
+    <div><b class="num">4%</b><span>품목별 최소 이익률</span></div>
+  </div>
+  <p class="made">이 안내 앱은 경영본부 <b>홍석재</b>가 AI(Claude)와 함께 기획하고 만들었습니다<br>지금 진행 중인 순서는 휴대폰 시각에 맞춰 자동으로 바뀝니다</p>
+</section>
+
+<style>
+.ct{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 18px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row b{display:block;font-size:16px}
+.row small{display:block;font-size:13px;color:var(--sub);line-height:1.5}
+.row a{flex:none;min-width:68px;min-height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);color:var(--navy);font-size:14px;font-weight:700}
+.row a[hidden]{display:none}
+.row a.em{background:var(--red);border-color:var(--red);color:#fff}
+.spk .row{padding:12px 0}
+</style>
+<section class="tab" id="t-call">
+  <h2>행사 문의</h2>
+  <div class="ct">
+    <div class="row"><div><b>행사 총괄 · 경영본부 홍석재 차장</b><small id="hostTel">일정·이동·객실 등 무엇이든 편하게 말씀해 주십시오</small></div><a id="hostBtn" href="#" hidden>전화</a></div>
+  </div>
+  <h2>장소</h2>
+  <div class="ct" id="tels"></div>
+  <h2>긴급</h2>
+  <div class="ct">
+    <div class="row"><div><b>화재·구급 119 · 경찰 112</b><small>위치는 '강릉시 사천면 해안로 1166 해양과학교육원'</small></div><a class="em" href="tel:119">119</a></div>
+    <div class="row"><div><b>강릉아산병원 권역응급의료센터</b><small>강릉시 사천면 방동길 38 · 033-610-3114</small></div><a href="tel:0336103114">전화</a></div>
+  </div>
+  <h2>발표 순서</h2>
+  <div class="ct spk" id="spk"></div>
+</section>
+
+<style>
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:560px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:20}
+nav button{border:0;background:none;font-size:12px;font-weight:500;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:4px;min-height:54px;justify-content:center;cursor:pointer}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}
+nav button.on{color:var(--navy);font-weight:700}
+:focus-visible{outline:3px solid var(--live);outline-offset:2px}
+.sheetbg{position:fixed;inset:0;background:rgba(8,15,30,.45);z-index:40;display:none;align-items:flex-end;justify-content:center}
+.sheetbg.on{display:flex}
+.sh{width:100%;max-width:560px;background:var(--card);border-radius:22px 22px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom))}
+.sh b{display:block;font-size:18px}
+.sh p{margin:6px 0 16px;font-size:15px;color:var(--sub)}
+.sh .acts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#101828;color:#fff;font-size:14px;padding:10px 16px;border-radius:20px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+</style>
+<nav>
+  <button data-t="plan" class="on"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>일정</button>
+  <button data-t="place"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>장소</button>
+  <button data-t="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg>안내</button>
+  <button data-t="call"><svg viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A16 16 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg>연락처</button>
+</nav>
+<div class="sheetbg" id="sheet"><div class="sh"><b id="sht">티맵이 열리지 않았나요</b><p id="shq">티맵이 설치되어 있지 않으면 아래 방법으로 찾아가실 수 있습니다</p><div class="acts"><button id="shCopy">주소 복사</button><a id="shKakao" href="#" target="_blank" rel="noopener">카카오맵으로 보기</a></div><div class="acts" style="grid-template-columns:1fr"><button id="shClose">닫기</button></div></div></div>
+<div class="sheetbg" id="isheet"><div class="sh"><b id="ist">앱으로 설치하는 방법</b><p id="isq"></p><div class="acts" style="grid-template-columns:1fr"><button id="isCopy" hidden>주소 복사</button><button id="isClose">닫기</button></div></div></div>
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+{
+// 행사 총괄 연락처: 번호를 넣으면 연락처 탭에 전화 버튼이 생깁니다 (예: '010-0000-0000')
+const HOST_TEL='010-5025-5522';
+
+const PLACES={
+ venue:{n:'강원대학교 해양과학교육원',s:'해양과학교육원',tag:'숙박·교육 · 1~2일차',ad:'강원특별자치도 강릉시 사천면 해안로 1166',q:'강원특별자치도 강릉시 사천면 해안로 1166',tel:'033-610-2010',li:['행정실 033-610-2010 · 033-610-2005','수건·드라이어 비치, 세면도구는 개인 지참','옛 국립강릉원주대 시설 · 2026년 3월 강원대학교로 통합']},
+ guk:{n:'연곡꾹저구탕',s:'연곡꾹저구탕',tag:'1일차 점심 11:30',ad:'강원특별자치도 강릉시 연곡면 진고개로 2679',q:'강원특별자치도 강릉시 연곡면 진고개로 2679',tel:'010-3398-9097',li:['교육원에서 차로 약 6분','민물고기 매운탕에 감자밥과 수제비가 함께 나오는 강릉 향토 음식','곁들임 은어튀김 · 주차 가능']},
+ cream:{n:'크림하우스',s:'크림하우스',tag:'2일차 아점 10:00',ad:'강원특별자치도 강릉시 해안로 1173',q:'강원특별자치도 강릉시 해안로 1173',tel:'033-645-1173',li:['교육원 길 건너 바로 앞, 걸어서 이동','대형 베이커리 카페 · 브런치 메뉴, 루프탑','대표 메뉴 눈꽃커피(흑임자 라테) · 09:00–18:00']}
+};
+const DAYS=[
+ {d:'2026-12-17',lab:'1일차',w:'12.17 목',theme:'경영 방향을 함께 공유합니다',span:'11:00 – 18:00',from:'11:00',to:'18:00',ev:[
+  {s:'11:00',m:30,n:'체크인 · 워크숍 안내',by:'경영본부',p:'venue',x:true},
+  {s:'11:30',m:70,n:'점심 · 연곡꾹저구탕',by:'교육원에서 차로 약 6분',p:'guk',k:'meal'},
+  {s:'13:00',m:40,n:'다시경영 7년 돌아보며 · 스마트파워 미래를 준비한다',by:'CDO',p:'venue',back:true},
+  {s:'13:40',m:30,n:'27년 튼튼경영 3개년 경영·재무·인사 전략',by:'김희섭'},
+  {s:'14:10',m:20,n:'스마트파워 차세대문화 정착',by:'박정선 · 차세대 1기 리더'},
+  {s:'14:30',m:10,n:'휴식',k:'soft'},
+  {s:'14:40',m:20,n:'동종업계 영업조직 분석 · 품목별 주력 5개 업체',by:'황종웅'},
+  {s:'15:00',m:20,n:'관급 3위까지 경영분석 · 기술동향, 스마트파워 인증',by:'심정욱'},
+  {s:'15:20',m:10,n:'휴식',k:'soft'},
+  {s:'15:30',m:120,n:'브레인스토밍 · 27년 관급시장의 흐름, 어떻게 리딩할 것인가',by:'박재성',topics:['영업정책','파트너운영','핵심인증','경영지원부문','인사운영','마케팅','일반의견']},
+  {s:'17:30',m:30,n:'1일차 마무리',k:'soft'}]},
+ {d:'2026-12-18',lab:'2일차',w:'12.18 금',theme:'튼튼경영 3개년 방향을 확정합니다',span:'아점 10:00 · 발표 11:00 – 16:00',from:'10:00',to:'16:00',ev:[
+  {s:'10:00',m:50,n:'아점 · 크림하우스 브런치',by:'교육원 길 건너, 걸어서',p:'cream',k:'meal'},
+  {s:'11:00',n:'AI 에이전트 업무추진과 적용 방향성',by:'홍석재 · 경영 관점 / 주광희 · 영업승인 관점',p:'venue',back:true},
+  {n:'27년 바이럴 마케팅 전략 · 세렌디피티 키링 마일리지',by:'강소희 팀장'},
+  {n:'지붕일체형 BIPV 기술의 방향성과 표준화',by:'최현용'},
+  {n:'하이엔드 27년 배전반 기술과 BS.AS',by:'허명석'},
+  {n:'27년 영업부문 전략',by:'황종웅 · 관급 파트너 중심 / 주광희 · 직영영업 중심'},
+  {n:'27년 신사업 중심 영업전략',by:'박재성 · 건설사 컨소시엄, GEMS, 필리핀, 업파워링, 코레일태양광'},
+  {n:'K일렉 새로운 직류시대 표준기술 방향성',by:'이순형'},
+  {s:'15:30',m:30,n:'마치며 · 27년 바라보며, 스마트파워 미래는 무엇일까',by:'CDO'}]}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toM=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
+function seoul(){const p={};new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return{d:`${p.year}-${p.month}-${p.day}`,m:+p.hour*60+ +p.minute,s:+p.second}}
+const dnum=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
+const START=Date.UTC(2026,11,17,2,0,0); // 12.17 11:00 KST
+
+// 티맵: 주소를 티맵 통합검색으로 엽니다
+const isAndroid=/android/i.test(navigator.userAgent);
+function tmapUrl(q){const e=encodeURIComponent(q);
+  return isAndroid?`intent://search?name=${e}#Intent;scheme=tmap;S.browser_fallback_url=${encodeURIComponent('https://play.google.com/store/search?q=%ED%8B%B0%EB%A7%B5&c=apps')};end`:`tmap://search?name=${e}`}
+const T_ICON='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 15s-5-4.4-5-8a5 5 0 0 1 10 0c0 3.6-5 8-5 8z"/><circle cx="8" cy="7" r="1.6"/></svg>';
+const tbtn=(k,label='티맵')=>`<button class="tmap" data-p="${k}">${T_ICON}${label}</button>`;
+let curQ='';
+const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+function openTmap(k){const p=PLACES[k];curQ=p.q;
+  if(inFrame){showSheet(p,true);return}
+  const t=setTimeout(()=>{if(document.visibilityState==='visible')showSheet(p)},1600);
+  const cancel=()=>{if(document.visibilityState==='hidden')clearTimeout(t)};
+  document.addEventListener('visibilitychange',cancel,{once:true});
+  location.href=tmapUrl(p.q)}
+function showSheet(p,framed){$('#sht').textContent=framed?'미리보기 화면에서는 티맵이 열리지 않습니다':'티맵이 열리지 않았나요';$('#shq').textContent=(framed?'휴대폰 브라우저나 홈 화면 앱에서는 바로 열립니다 · ':'')+`${p.n} · ${p.ad}`;$('#shKakao').href='https://map.kakao.com/link/search/'+encodeURIComponent(p.q);$('#sheet').classList.add('on')}
+$('#shClose').onclick=()=>$('#sheet').classList.remove('on');
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').classList.remove('on')};
+$('#shCopy').onclick=()=>copy(curQ);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){e.preventDefault();openTmap(b.dataset.p)}
+  const c=e.target.closest('[data-copy]');if(c){e.preventDefault();copy(c.dataset.copy)}});
+function copy(t){const ok=()=>toast('주소를 복사했습니다');
+  try{navigator.clipboard.writeText(t).then(ok).catch(fb)}catch(e){fb()}
+  function fb(){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast(t)}a.remove()}}
+let tt;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),1800)}
+
+// 실시간 진행 카드
+function liveState(){const n=seoul(),di=DAYS.findIndex(d=>d.d===n.d);
+  if(Date.now()<START&&di<0)return{k:'before'};
+  if(di<0)return{k:dnum(n.d)>dnum(DAYS[1].d)?'after':'before'};
+  const D=DAYS[di],tm=D.ev.filter(e=>e.s&&e.m);
+  const cur=tm.find(e=>n.m>=toM(e.s)&&n.m<toM(e.s)+e.m);
+  const nxt=D.ev.find(e=>e.s&&toM(e.s)>n.m);
+  const block2=di===1&&n.m>=660&&n.m<930;
+  return{k:'day',di,D,n,cur,nxt,block2}}
+function rail(D,n,showNow){const a=toM(D.from),b=toM(D.to),W=b-a,x=m=>Math.max(0,Math.min(100,(m-a)/W*100));
+  let segs='';D.ev.forEach(e=>{if(!e.s)return;const s=toM(e.s),m=e.m||(e.s==='11:00'&&D===DAYS[1]?270:0);if(!m)return;segs+=`<i class="${e.k==='meal'?'meal':''}" style="left:${x(s)}%;width:${x(s+m)-x(s)}%"></i>`});
+  const nowp=x(n.m);
+  const ticks=[[a,D.from],[Math.round((a+b)/2/60)*60,null],[b,D.to]].map(([m,l],i)=>`<span class="tk ${i===2?'e':''}" style="left:${x(m)}%">${l||String(m/60).padStart(2,'0')+':00'}</span>`).join('');
+  return `<div class="rail" aria-hidden="true"><div class="tr">${segs}</div>${showNow?`<div class="done" style="width:${nowp}%"></div><div class="now" style="left:${nowp}%"></div>`:''}${ticks}</div>`}
+function renderLive(){const st=liveState();let h='';
+  if(st.k==='before'){const ms=Math.max(0,START-Date.now()),d=Math.floor(ms/864e5),hh=Math.floor(ms/36e5)%24,mm=Math.floor(ms/6e4)%60,ss=Math.floor(ms/1e3)%60;
+    h=`<div class="lk"><i class="off"></i>워크숍까지</div><div class="cd num"><div><b>${d}</b><span>일</span></div><div><b>${String(hh).padStart(2,'0')}</b><span>시간</span></div><div><b>${String(mm).padStart(2,'0')}</b><span>분</span></div><div><b>${String(ss).padStart(2,'0')}</b><span>초</span></div></div><div class="nx"><em>첫 일정</em><span><b>12.17(목) 11:00</b> 해양과학교육원 체크인</span></div>`}
+  else if(st.k==='after'){h=`<div class="lk"><i class="off"></i>행사 종료</div><div class="lt">2027 사업계획 워크숍을 마쳤습니다</div><div class="lm">함께해 주셔서 감사합니다 · 경영본부</div>`}
+  else{const{D,n,cur,nxt,block2,di}=st;
+    if(cur){const left=toM(cur.s)+cur.m-n.m;h=`<div class="lk"><i></i>지금 진행 중 · ${left}분 남음</div><div class="lt">${esc(cur.n)}</div><div class="lm">${esc(cur.by||'')}</div>`}
+    else if(block2){h=`<div class="lk"><i></i>2일차 발표 진행 중</div><div class="lt">발표 순서는 아래 순서표를 확인해 주십시오</div><div class="lm">15:30 마치며 · CDO</div>`}
+    else if(n.m<toM(D.from)){h=`<div class="lk"><i class="off"></i>${D.lab} · 오늘</div><div class="lt">${esc(D.theme)}</div><div class="lm">${esc(D.span)}</div>`}
+    else if(nxt){h=`<div class="lk"><i class="off"></i>잠시 후</div><div class="lt">${nxt.s} ${esc(nxt.n)}</div><div class="lm">${esc(nxt.by||'')}</div>`}
+    else{h=`<div class="lk"><i class="off"></i>${D.lab} 일정 종료</div><div class="lt">오늘 일정이 모두 끝났습니다</div><div class="lm">${di===0?'내일 10:00 크림하우스 아점으로 시작합니다':'함께해 주셔서 감사합니다'}</div>`}
+    h+=rail(D,n,n.m>=toM(D.from));
+    if(nxt&&(cur||block2))h+=`<div class="nx"><em>다음</em><span><b>${nxt.s}</b> ${esc(nxt.n)}</span></div>`;
+    else if(n.m<toM(D.from)&&nxt)h+=`<div class="nx"><em>첫 일정</em><span><b>${nxt.s}</b> ${esc(nxt.n)}</span></div>`}
+  $('#live').innerHTML=h}
+
+// 순서표
+let sel=0;
+function renderDay(){const n=seoul(),D=DAYS[sel],today=n.d===D.d;
+  $('#seg').innerHTML=DAYS.map((d,i)=>`<button class="${i===sel?'on':''}" data-i="${i}" aria-pressed="${i===sel}"><small>${d.lab}</small><b>${d.w}</b></button>`).join('');
+  $('#seg').querySelectorAll('button').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;renderDay()});
+  let order=0;
+  $('#day').innerHTML=`<div class="dh"><b>${esc(D.theme)}</b><span>${esc(D.span)}</span></div><div class="sheet">${D.ev.map(e=>{
+    const s=e.s?toM(e.s):null,isCur=today&&e.s&&e.m&&n.m>=s&&n.m<s+e.m,past=today&&e.s&&e.m&&n.m>=s+e.m;
+    if(!e.k&&!e.x)order++;
+    const tm=e.s?`${e.s}${e.m?`<small>${e.m}분</small>`:''}`:`<span style="font-size:15px;color:var(--sub)">${order}번째</span>`;
+    const P=e.p?PLACES[e.p]:null;
+    const pl=P?`<div class="pl"><span>${esc(e.back?'장소 · '+P.s:P.n)}<small>${esc(P.ad.replace('강원특별자치도 ',''))}</small></span>${tbtn(e.p)}</div>`:'';
+    const tp=e.topics?`<div class="topics">${e.topics.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:'';
+    return `<div class="ev ${e.k==='soft'?'soft':''} ${isCur?'cur':''} ${past?'past':''}"><div class="tm num">${tm}</div><div><div class="nm">${esc(e.n)}</div>${e.by?`<div class="by">${esc(e.by)}</div>`:''}${tp}${pl}</div></div>`}).join('')}</div>${sel===1?'<p class="fine">2일차 발표는 11:00부터 순서대로 이어지며, 발표별 시각은 현장에서 안내드립니다</p>':''}`}
+
+// 장소와 연락처
+$('#places').innerHTML=Object.entries(PLACES).map(([k,p])=>`<div class="place"><div class="tg">${p.tag}</div><h3>${p.n}</h3><div class="ad">${p.ad}</div><ul>${p.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="acts">${tbtn(k,'티맵 길찾기')}<button data-copy="${esc(p.ad)}">주소 복사</button><a href="tel:${p.tel.replace(/-/g,'')}">전화</a></div></div>`).join('');
+$('#tels').innerHTML=Object.values(PLACES).map(p=>`<div class="row"><div><b>${p.n}</b><small class="num">${p.tel}</small></div><a href="tel:${p.tel.replace(/-/g,'')}">전화</a></div>`).join('');
+if(HOST_TEL){$('#hostTel').textContent=HOST_TEL+' · 일정·이동·객실 등 무엇이든 편하게 말씀해 주십시오';const hb=$('#hostBtn');hb.href='tel:'+HOST_TEL.replace(/-/g,'');hb.hidden=false}
+{let h='';DAYS.forEach(D=>{let o=0;D.ev.forEach(e=>{if(e.k||e.x)return;o++;h+=`<div class="row"><div><b>${esc(e.n)}</b><small>${D.lab} ${o}번째 · ${esc(e.by)}</small></div></div>`})});$('#spk').innerHTML=h}
+
+// 날씨 (Open-Meteo, 열리지 않으면 기상청 링크)
+(async()=>{const box=$('#wx');const code=c=>c===0?'맑음':c<=2?'대체로 맑음':c===3?'흐림':c<=48?'안개':c<=67?'비':c<=77?'눈':c<=82?'소나기':c<=86?'눈 소나기':'뇌우';
+  try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=37.84&longitude=128.87&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&wind_speed_unit=ms&timezone=Asia%2FSeoul&start_date=2026-12-17&end_date=2026-12-18');
+    if(!r.ok)throw 0;const j=await r.json(),d=j.daily;
+    box.innerHTML=d.time.map((t,i)=>`<div><small>${i?'12.18 금':'12.17 목'}</small><b class="num">${Math.round(d.temperature_2m_min[i])}° / ${Math.round(d.temperature_2m_max[i])}°</b><span>${code(d.weather_code[i])} · 비·눈 ${d.precipitation_probability_max[i]??'–'}% · 바람 ${Math.round(d.wind_speed_10m_max[i])}m/s</span></div>`).join('');
+    $('#wxs').textContent='사천면 예보 · Open-Meteo · 앱을 열 때마다 새로 받습니다'}
+  catch(e){box.innerHTML=`<div style="grid-column:1/-1"><span>예보를 불러오지 못했습니다 · <a href="https://www.weather.go.kr/w/index.do" target="_blank" rel="noopener" style="color:var(--navy);font-weight:700">기상청 날씨 보기</a></span></div>`}})();
+
+// 탭
+const TABS=['plan','place','info','call'];
+function show(t){if(!TABS.includes(t))t='plan';document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('on',s.id==='t-'+t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#live').style.display=t==='plan'?'':'none';document.body.classList.toggle('nolive',t!=='plan');if(location.hash!=='#'+t)history.replaceState(null,'','#'+t)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{show(b.dataset.t);scrollTo(0,0)});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+const n0=seoul();if(n0.d===DAYS[1].d)sel=1;
+renderLive();renderDay();show(location.hash.slice(1));
+setInterval(()=>{renderLive()},1000);
+setInterval(()=>{if($('#t-plan.on'))renderDay()},30000);
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){renderLive();renderDay()}});
+
+// 앱으로 설치: 안드로이드는 브라우저 설치 창을 바로 띄우고, 아이폰은 방법을 안내
+{const ua=navigator.userAgent,isIOS=/iphone|ipad|ipod/i.test(ua),isAnd=/android/i.test(ua);
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ let bip=null;const box=$('#inst');
+ const showInst=()=>{if(!standalone&&!inFrame)box.classList.add('on')};
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;showInst()});
+ addEventListener('appinstalled',()=>{box.classList.remove('on');bip=null;toast('설치되었습니다 · 홈 화면의 아이콘으로 열어 주십시오')});
+ if(isIOS||isAnd)showInst();
+ const guide=(t,q,cp)=>{$('#ist').textContent=t;$('#isq').textContent=q;$('#isCopy').hidden=!cp;$('#isheet').classList.add('on')};
+ $('#instBtn').onclick=async()=>{
+  if(bip){bip.prompt();try{await bip.userChoice}catch(e){}bip=null;return}
+  if(isIOS)return guide('아이폰에서 앱으로 설치','사파리 주소창 오른쪽 ⋯ → 공유 → 홈 화면에 추가 → 오른쪽 위 추가 · iOS 18 이하는 화면 아래 공유 버튼에서 홈 화면에 추가',false);
+  guide('크롬에서 설치해 주십시오','지금 브라우저에서는 바로 설치가 지원되지 않습니다 · 아래 주소를 복사해 크롬에서 열고 오른쪽 위 ⋮ 메뉴 → 앱 설치를 누르시면 됩니다',true)};
+ $('#isCopy').onclick=()=>copy(location.href.split('#')[0]);
+ $('#isClose').onclick=()=>$('#isheet').classList.remove('on');
+ $('#isheet').onclick=e=>{if(e.target.id==='isheet')$('#isheet').classList.remove('on')};}
+
+// 홈 화면 앱: 한 번 열면 통신이 약한 곳에서도 열리도록 저장
+if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+}
+</script>
+</body>
+</html>
