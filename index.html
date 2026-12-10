@@ -131,7 +131,7 @@ h2 small{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-to
   <h2>순서표<small>시간은 현장 사정에 따라 조금 달라질 수 있습니다</small></h2>
   <div class="seg" id="seg"></div>
   <div id="day"></div>
-  <a class="cal" href="workshop.ics" id="calBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v4M10 15h4"/></svg><div><b>내 캘린더에 일정 담기</b><span>이틀 일정 5건을 30분 전 알림과 함께 한 번에 추가</span></div></a>
+  <a class="cal" href="workshop.ics" id="calBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v4M10 15h4"/></svg><div><b>내 캘린더에 일정 담기</b><span>이틀 일정 6건을 30분 전 알림과 함께 한 번에 추가</span></div></a>
 </section>
 
 <style>
@@ -154,7 +154,7 @@ h2 small{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-to
   <div class="place">
     <div class="route">
       <i class="f"></i><b>해양과학교육원 <small style="font-weight:500;color:var(--sub)">숙박·교육</small></b>
-      <em>차로 약 6분</em>
+      <em>차로 약 5분</em>
       <i></i><b>연곡꾹저구탕 <small style="font-weight:500;color:var(--sub)">1일차 점심</small></b>
     </div>
     <div class="route" style="margin-top:14px">
@@ -287,31 +287,38 @@ const HOST_TEL='010-5025-5522';
 
 const PLACES={
  venue:{n:'강원대학교 해양과학교육원',s:'해양과학교육원',tag:'숙박·교육 · 1~2일차',ad:'강원특별자치도 강릉시 사천면 해안로 1166',q:'강원특별자치도 강릉시 사천면 해안로 1166',tel:'033-610-2010',li:['행정실 033-610-2010 · 033-610-2005','수건·드라이어 비치, 세면도구는 개인 지참','옛 국립강릉원주대 시설 · 2026년 3월 강원대학교로 통합']},
- guk:{n:'연곡꾹저구탕',s:'연곡꾹저구탕',tag:'1일차 점심 11:30',ad:'강원특별자치도 강릉시 연곡면 진고개로 2679',q:'강원특별자치도 강릉시 연곡면 진고개로 2679',tel:'010-3398-9097',li:['교육원에서 차로 약 6분','민물고기 매운탕에 감자밥과 수제비가 함께 나오는 강릉 향토 음식','곁들임 은어튀김 · 주차 가능']},
+ guk:{n:'연곡꾹저구탕',s:'연곡꾹저구탕',tag:'1일차 점심 12:10',ad:'강원특별자치도 강릉시 연곡면 진고개로 2679',q:'강원특별자치도 강릉시 연곡면 진고개로 2679',tel:'010-3398-9097',li:['교육원에서 차로 약 5분','민물고기 매운탕에 감자밥과 수제비가 함께 나오는 강릉 향토 음식','곁들임 은어튀김 · 주차 가능']},
  cream:{n:'크림하우스',s:'크림하우스',tag:'2일차 아점 10:00',ad:'강원특별자치도 강릉시 해안로 1173',q:'강원특별자치도 강릉시 해안로 1173',tel:'033-645-1173',li:['교육원 길 건너 바로 앞, 걸어서 이동','대형 베이커리 카페 · 브런치 메뉴, 루프탑','대표 메뉴 눈꽃커피(흑임자 라테) · 09:00–18:00']}
 };
 const DAYS=[
- {d:'2026-12-17',lab:'1일차',w:'12.17 목',theme:'경영 방향을 함께 공유합니다',span:'11:00 – 18:00',from:'11:00',to:'18:00',ev:[
+ {d:'2026-12-17',lab:'1일차',w:'12.17 목',theme:'경영 방향을 함께 공유합니다',span:'11:00 – 20:30',from:'11:00',to:'20:30',ev:[
   {s:'11:00',m:30,n:'체크인 · 워크숍 안내',by:'경영본부',p:'venue',x:true},
-  {s:'11:30',m:70,n:'점심 · 연곡꾹저구탕',by:'교육원에서 차로 약 6분',p:'guk',k:'meal'},
-  {s:'13:00',m:40,n:'다시경영 7년 돌아보며 · 스마트파워 미래를 준비한다',by:'CDO',p:'venue',back:true},
+  {s:'11:30',m:40,n:'다시경영 7년 돌아보며 · 스마트파워 미래를 준비한다',by:'CDO',p:'venue',back:true},
+  {s:'12:10',m:90,n:'점심 · 연곡꾹저구탕',by:'교육원에서 차로 약 5분',p:'guk',k:'meal'},
   {s:'13:40',m:30,n:'27년 튼튼경영 3개년 경영·재무·인사 전략',by:'김희섭'},
   {s:'14:10',m:20,n:'스마트파워 차세대문화 정착',by:'박정선 · 차세대 1기 리더'},
   {s:'14:30',m:10,n:'휴식',k:'soft'},
-  {s:'14:40',m:20,n:'동종업계 영업조직 분석 · 품목별 주력 5개 업체',by:'황종웅'},
-  {s:'15:00',m:20,n:'관급 3위까지 경영분석 · 기술동향, 스마트파워 인증',by:'심정욱'},
-  {s:'15:20',m:10,n:'휴식',k:'soft'},
-  {s:'15:30',m:120,n:'브레인스토밍 · 27년 관급시장의 흐름, 어떻게 리딩할 것인가',by:'박재성',topics:['영업정책','파트너운영','핵심인증','경영지원부문','인사운영','마케팅','일반의견']},
-  {s:'17:30',m:30,n:'1일차 마무리',k:'soft'}]},
- {d:'2026-12-18',lab:'2일차',w:'12.18 금',theme:'튼튼경영 3개년 방향을 확정합니다',span:'아점 10:00 · 발표 11:00 – 16:00',from:'10:00',to:'16:00',ev:[
-  {s:'10:00',m:50,n:'아점 · 크림하우스 브런치',by:'교육원 길 건너, 걸어서',p:'cream',k:'meal'},
-  {s:'11:00',n:'AI 에이전트 업무추진과 적용 방향성',by:'홍석재 · 경영 관점 / 주광희 · 영업승인 관점',p:'venue',back:true},
-  {n:'27년 바이럴 마케팅 전략 · 세렌디피티 키링 마일리지',by:'강소희 팀장'},
-  {n:'지붕일체형 BIPV 기술의 방향성과 표준화',by:'최현용'},
-  {n:'하이엔드 27년 배전반 기술과 BS.AS',by:'허명석'},
-  {n:'27년 영업부문 전략',by:'황종웅 · 관급 파트너 중심 / 주광희 · 직영영업 중심'},
-  {n:'27년 신사업 중심 영업전략',by:'박재성 · 건설사 컨소시엄, GEMS, 필리핀, 업파워링, 코레일태양광'},
-  {n:'K일렉 새로운 직류시대 표준기술 방향성',by:'이순형'},
+  {s:'14:40',m:30,n:'동종업계 영업조직 분석 · 품목별 주력 5개 업체',by:'황종웅'},
+  {s:'15:10',m:30,n:'관급 3위까지 경영분석 · 기술동향, 스마트파워 인증',by:'심정욱'},
+  {s:'15:40',m:10,n:'휴식',k:'soft'},
+  {s:'15:50',m:100,n:'브레인스토밍 · 27년 관급시장의 흐름, 어떻게 리딩할 것인가',by:'박재성',topics:['영업정책','파트너운영','핵심인증','경영지원부문','인사운영','마케팅','일반의견']},
+  {s:'17:30',m:30,n:'1일차 마무리',k:'soft'},
+  {s:'18:00',m:30,n:'객실 입실 · 휴식',by:'경영본부',p:'venue',k:'soft'},
+  {s:'18:30',m:120,n:'저녁 만찬',by:'1안 연곡 오리구이 / 2안 3대째 남애횟집',k:'meal'}]},
+ {d:'2026-12-18',lab:'2일차',w:'12.18 금',theme:'튼튼경영 3개년 방향을 확정합니다',span:'걷기 09:00 · 발표 11:00 – 16:00',from:'09:00',to:'16:00',ev:[
+  {s:'09:00',m:60,n:'소나무 해변 걷기 · 단체 촬영',by:'숙소 입구 집결',k:'soft'},
+  {s:'10:00',m:30,n:'아점 · 크림하우스 브런치',by:'교육원 길 건너, 걸어서',p:'cream',k:'meal'},
+  {s:'10:30',m:30,n:'체크아웃 · 짐 정리',by:'해양과학교육원',p:'venue',k:'soft'},
+  {s:'11:00',m:30,n:'AI 에이전트 업무추진과 적용 방향성 ① 경영 관점',by:'홍석재',p:'venue',back:true},
+  {s:'11:30',m:30,n:'AI 에이전트 업무추진과 적용 방향성 ② 영업승인 관점',by:'주광희 부장'},
+  {s:'12:00',m:20,n:'27년 바이럴 마케팅 전략 · 세렌디피티 키링 마일리지',by:'강소희 팀장'},
+  {s:'12:20',m:40,n:'중식',by:'식당 미정',k:'meal'},
+  {s:'13:00',m:25,n:'지붕일체형 BIPV 기술의 방향성과 표준화',by:'최현용'},
+  {s:'13:25',m:25,n:'하이엔드 27년 배전반 기술과 BS.AS',by:'허명석'},
+  {s:'13:50',m:35,n:'27년 영업부문 전략',by:'황종웅 · 관급 파트너 중심 / 주광희 · 직영영업 중심'},
+  {s:'14:25',m:10,n:'휴식',k:'soft'},
+  {s:'14:35',m:25,n:'27년 신사업 중심 영업전략',by:'박재성 · 건설사 컨소시엄, GEMS, 필리핀, 업파워링, 코레일태양광'},
+  {s:'15:00',m:30,n:'K일렉 새로운 직류시대 표준기술 방향성',by:'이순형'},
   {s:'15:30',m:30,n:'마치며 · 27년 바라보며, 스마트파워 미래는 무엇일까',by:'CDO'}]}
 ];
 
@@ -370,7 +377,7 @@ function renderLive(){const st=liveState();let h='';
     else if(block2){h=`<div class="lk"><i></i>2일차 발표 진행 중</div><div class="lt">발표 순서는 아래 순서표를 확인해 주십시오</div><div class="lm">15:30 마치며 · CDO</div>`}
     else if(n.m<toM(D.from)){h=`<div class="lk"><i class="off"></i>${D.lab} · 오늘</div><div class="lt">${esc(D.theme)}</div><div class="lm">${esc(D.span)}</div>`}
     else if(nxt){h=`<div class="lk"><i class="off"></i>잠시 후</div><div class="lt">${nxt.s} ${esc(nxt.n)}</div><div class="lm">${esc(nxt.by||'')}</div>`}
-    else{h=`<div class="lk"><i class="off"></i>${D.lab} 일정 종료</div><div class="lt">오늘 일정이 모두 끝났습니다</div><div class="lm">${di===0?'내일 10:00 크림하우스 아점으로 시작합니다':'함께해 주셔서 감사합니다'}</div>`}
+    else{h=`<div class="lk"><i class="off"></i>${D.lab} 일정 종료</div><div class="lt">오늘 일정이 모두 끝났습니다</div><div class="lm">${di===0?'내일 09:00 소나무 해변 걷기로 시작합니다':'함께해 주셔서 감사합니다'}</div>`}
     h+=rail(D,n,n.m>=toM(D.from));
     if(nxt&&(cur||block2))h+=`<div class="nx"><em>다음</em><span><b>${nxt.s}</b> ${esc(nxt.n)}</span></div>`;
     else if(n.m<toM(D.from)&&nxt)h+=`<div class="nx"><em>첫 일정</em><span><b>${nxt.s}</b> ${esc(nxt.n)}</span></div>`}
@@ -389,7 +396,7 @@ function renderDay(){const n=seoul(),D=DAYS[sel],today=n.d===D.d;
     const P=e.p?PLACES[e.p]:null;
     const pl=P?`<div class="pl"><span>${esc(e.back?'장소 · '+P.s:P.n)}<small>${esc(P.ad.replace('강원특별자치도 ',''))}</small></span>${tbtn(e.p)}</div>`:'';
     const tp=e.topics?`<div class="topics">${e.topics.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:'';
-    return `<div class="ev ${e.k==='soft'?'soft':''} ${isCur?'cur':''} ${past?'past':''}"><div class="tm num">${tm}</div><div><div class="nm">${esc(e.n)}</div>${e.by?`<div class="by">${esc(e.by)}</div>`:''}${tp}${pl}</div></div>`}).join('')}</div>${sel===1?'<p class="fine">2일차 발표는 11:00부터 순서대로 이어지며, 발표별 시각은 현장에서 안내드립니다</p>':''}`}
+    return `<div class="ev ${e.k==='soft'?'soft':''} ${isCur?'cur':''} ${past?'past':''}"><div class="tm num">${tm}</div><div><div class="nm">${esc(e.n)}</div>${e.by?`<div class="by">${esc(e.by)}</div>`:''}${tp}${pl}</div></div>`}).join('')}</div>${sel===1?'<p class="fine">2일차 중식 식당은 미정입니다 · 1일차 저녁은 1안 연곡 오리구이 / 2안 3대째 남애횟집 중 결정 예정입니다</p>':''}`}
 
 // 장소와 연락처
 $('#places').innerHTML=Object.entries(PLACES).map(([k,p])=>`<div class="place"><div class="tg">${p.tag}</div><h3>${p.n}</h3><div class="ad">${p.ad}</div><ul>${p.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="acts">${tbtn(k,'티맵 길찾기')}<button data-copy="${esc(p.ad)}">주소 복사</button><a href="tel:${p.tel.replace(/-/g,'')}">전화</a></div></div>`).join('');
