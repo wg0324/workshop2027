@@ -54,7 +54,7 @@ header::after{content:"";position:absolute;inset:auto -20% -60% 30%;height:220px
   <div class="ttl">
     <small>튼튼경영 3개년</small>
     <h1>2027 사업계획 워크숍</h1>
-    <p><b>12.17(목) – 12.18(금)</b> · 1박 2일<br>강원대학교 해양과학교육원 · 강릉</p>
+    <p><b>12.18(금) – 12.19(토)</b> · 1박 2일<br>강원대학교 해양과학교육원 · 강릉</p>
   </div>
 </header>
 
@@ -202,7 +202,7 @@ h2 small{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-to
     <p class="sign">경영본부 드림</p>
   </div>
   <h2>강릉 날씨<small id="wxs">행사 이틀간 사천면 예보</small></h2>
-  <div class="wx" id="wx"><div><small>12.17 목</small><b>–</b><span>예보를 불러오는 중</span></div><div><small>12.18 금</small><b>–</b><span>예보를 불러오는 중</span></div></div>
+  <div class="wx" id="wx"><div><small>12.18 금</small><b>–</b><span>예보를 불러오는 중</span></div><div><small>12.19 토</small><b>–</b><span>예보를 불러오는 중</span></div></div>
   <h2>챙겨 주시면 좋은 것</h2>
   <div class="tips">
     <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h10l-1 7H8zM8 10v11h8V10"/></svg><div><b>세면도구는 개인 지참</b>수건과 드라이어는 교육원에 있고, 칫솔·치약 같은 세면도구는 준비되어 있지 않습니다</div></div>
@@ -291,7 +291,7 @@ const PLACES={
  cream:{n:'크림하우스',s:'크림하우스',tag:'2일차 아점 10:00',ad:'강원특별자치도 강릉시 해안로 1173',q:'강원특별자치도 강릉시 해안로 1173',tel:'033-645-1173',li:['교육원 길 건너 바로 앞, 걸어서 이동','대형 베이커리 카페 · 브런치 메뉴, 루프탑','대표 메뉴 눈꽃커피(흑임자 라테) · 09:00–18:00']}
 };
 const DAYS=[
- {d:'2026-12-17',lab:'1일차',w:'12.17 목',theme:'경영 방향을 함께 공유합니다',span:'11:00 – 20:30',from:'11:00',to:'20:30',ev:[
+ {d:'2026-12-18',lab:'1일차',w:'12.18 금',theme:'경영 방향을 함께 공유합니다',span:'11:00 – 20:30',from:'11:00',to:'20:30',ev:[
   {s:'11:00',m:30,n:'체크인 · 워크숍 안내',by:'경영본부',p:'venue',x:true},
   {s:'11:30',m:40,n:'다시경영 7년 돌아보며 · 스마트파워 미래를 준비한다',by:'CDO',p:'venue',back:true},
   {s:'12:10',m:90,n:'점심 · 연곡꾹저구탕',by:'교육원에서 차로 약 5분',p:'guk',k:'meal'},
@@ -305,7 +305,7 @@ const DAYS=[
   {s:'17:30',m:30,n:'1일차 마무리',k:'soft'},
   {s:'18:00',m:30,n:'객실 입실 · 휴식',by:'경영본부',p:'venue',k:'soft'},
   {s:'18:30',m:120,n:'저녁 만찬',by:'1안 연곡 오리구이 / 2안 3대째 남애횟집',k:'meal'}]},
- {d:'2026-12-18',lab:'2일차',w:'12.18 금',theme:'튼튼경영 3개년 방향을 확정합니다',span:'걷기 09:00 · 발표 11:00 – 16:00',from:'09:00',to:'16:00',ev:[
+ {d:'2026-12-19',lab:'2일차',w:'12.19 토',theme:'튼튼경영 3개년 방향을 확정합니다',span:'걷기 09:00 · 발표 11:00 – 16:00',from:'09:00',to:'16:00',ev:[
   {s:'09:00',m:60,n:'소나무 해변 걷기 · 단체 촬영',by:'숙소 입구 집결',k:'soft'},
   {s:'10:00',m:30,n:'아점 · 크림하우스 브런치',by:'교육원 길 건너, 걸어서',p:'cream',k:'meal'},
   {s:'10:30',m:30,n:'체크아웃 · 짐 정리',by:'해양과학교육원',p:'venue',k:'soft'},
@@ -327,7 +327,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const toM=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
 function seoul(){const p={};new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return{d:`${p.year}-${p.month}-${p.day}`,m:+p.hour*60+ +p.minute,s:+p.second}}
 const dnum=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
-const START=Date.UTC(2026,11,17,2,0,0); // 12.17 11:00 KST
+const START=Date.UTC(2026,11,18,2,0,0); // 12.18 11:00 KST
 
 // 티맵: 주소를 티맵 통합검색으로 엽니다
 const isAndroid=/android/i.test(navigator.userAgent);
@@ -370,7 +370,7 @@ function rail(D,n,showNow){const a=toM(D.from),b=toM(D.to),W=b-a,x=m=>Math.max(0
   return `<div class="rail" aria-hidden="true"><div class="tr">${segs}</div>${showNow?`<div class="done" style="width:${nowp}%"></div><div class="now" style="left:${nowp}%"></div>`:''}${ticks}</div>`}
 function renderLive(){const st=liveState();let h='';
   if(st.k==='before'){const ms=Math.max(0,START-Date.now()),d=Math.floor(ms/864e5),hh=Math.floor(ms/36e5)%24,mm=Math.floor(ms/6e4)%60,ss=Math.floor(ms/1e3)%60;
-    h=`<div class="lk"><i class="off"></i>워크숍까지</div><div class="cd num"><div><b>${d}</b><span>일</span></div><div><b>${String(hh).padStart(2,'0')}</b><span>시간</span></div><div><b>${String(mm).padStart(2,'0')}</b><span>분</span></div><div><b>${String(ss).padStart(2,'0')}</b><span>초</span></div></div><div class="nx"><em>첫 일정</em><span><b>12.17(목) 11:00</b> 해양과학교육원 체크인</span></div>`}
+    h=`<div class="lk"><i class="off"></i>워크숍까지</div><div class="cd num"><div><b>${d}</b><span>일</span></div><div><b>${String(hh).padStart(2,'0')}</b><span>시간</span></div><div><b>${String(mm).padStart(2,'0')}</b><span>분</span></div><div><b>${String(ss).padStart(2,'0')}</b><span>초</span></div></div><div class="nx"><em>첫 일정</em><span><b>12.18(금) 11:00</b> 해양과학교육원 체크인</span></div>`}
   else if(st.k==='after'){h=`<div class="lk"><i class="off"></i>행사 종료</div><div class="lt">2027 사업계획 워크숍을 마쳤습니다</div><div class="lm">함께해 주셔서 감사합니다 · 경영본부</div>`}
   else{const{D,n,cur,nxt,block2,di}=st;
     if(cur){const left=toM(cur.s)+cur.m-n.m;h=`<div class="lk"><i></i>지금 진행 중 · ${left}분 남음</div><div class="lt">${esc(cur.n)}</div><div class="lm">${esc(cur.by||'')}</div>`}
@@ -406,9 +406,9 @@ if(HOST_TEL){$('#hostTel').textContent=HOST_TEL+' · 일정·이동·객실 등 
 
 // 날씨 (Open-Meteo, 열리지 않으면 기상청 링크)
 (async()=>{const box=$('#wx');const code=c=>c===0?'맑음':c<=2?'대체로 맑음':c===3?'흐림':c<=48?'안개':c<=67?'비':c<=77?'눈':c<=82?'소나기':c<=86?'눈 소나기':'뇌우';
-  try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=37.84&longitude=128.87&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&wind_speed_unit=ms&timezone=Asia%2FSeoul&start_date=2026-12-17&end_date=2026-12-18');
+  try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=37.84&longitude=128.87&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&wind_speed_unit=ms&timezone=Asia%2FSeoul&start_date=2026-12-18&end_date=2026-12-19');
     if(!r.ok)throw 0;const j=await r.json(),d=j.daily;
-    box.innerHTML=d.time.map((t,i)=>`<div><small>${i?'12.18 금':'12.17 목'}</small><b class="num">${Math.round(d.temperature_2m_min[i])}° / ${Math.round(d.temperature_2m_max[i])}°</b><span>${code(d.weather_code[i])} · 비·눈 ${d.precipitation_probability_max[i]??'–'}% · 바람 ${Math.round(d.wind_speed_10m_max[i])}m/s</span></div>`).join('');
+    box.innerHTML=d.time.map((t,i)=>`<div><small>${i?'12.19 토':'12.18 금'}</small><b class="num">${Math.round(d.temperature_2m_min[i])}° / ${Math.round(d.temperature_2m_max[i])}°</b><span>${code(d.weather_code[i])} · 비·눈 ${d.precipitation_probability_max[i]??'–'}% · 바람 ${Math.round(d.wind_speed_10m_max[i])}m/s</span></div>`).join('');
     $('#wxs').textContent='사천면 예보 · Open-Meteo · 앱을 열 때마다 새로 받습니다'}
   catch(e){box.innerHTML=`<div style="grid-column:1/-1"><span>예보를 불러오지 못했습니다 · <a href="https://www.weather.go.kr/w/index.do" target="_blank" rel="noopener" style="color:var(--navy);font-weight:700">기상청 날씨 보기</a></span></div>`}})();
 
