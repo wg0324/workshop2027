@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2027 사업계획 워크숍</title>
-<meta name="claude:search" content="1박 2일 회사 사업계획 워크숍의 일정, 장소, 안내, 연락처를 한 화면에 담은 모바일 행사 안내 앱입니다. 지금 진행 중인 순서와 남은 시간을 실시간으로 보여 주고, 각 장소 옆 버튼으로 내비게이션 앱에서 주소를 바로 검색하며, 전체 일정을 휴대폰 캘린더에 한 번에 담을 수 있습니다. 짙은 네이비 머리띠와 큰 시각이 걸린 순서표로 된 행사 프로그램북 같은 화면입니다.">
+<meta name="claude:search" content="1박 2일 회사 사업계획 워크숍의 일정, 장소, 안내, 연락처를 한 화면에 담은 모바일 행사 안내 앱입니다. 지금 진행 중인 순서와 남은 시간을 실시간으로 보여 주고, 각 장소 옆 버튼으로 내비게이션 앱에서 주소를 바로 검색할 수 있습니다. 짙은 네이비 머리띠와 큰 시각이 걸린 순서표로 된 행사 프로그램북 같은 화면입니다.">
 <meta name="theme-color" content="#0f2550">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -121,17 +121,12 @@ h2 small{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-to
 .inst img{width:46px;height:46px;border-radius:12px;flex:none}
 .inst b{display:block;font-size:16px}.inst span{font-size:13px;color:var(--sub)}
 .inst button{margin-left:auto;flex:none;min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--deep);color:#fff;font-weight:700;cursor:pointer}
-.cal{display:flex;align-items:center;gap:14px;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
-.cal svg{width:36px;height:36px;flex:none;color:var(--navy)}
-.cal b{display:block;font-size:16px}
-.cal span{font-size:13px;color:var(--sub)}
 </style>
 <section class="tab on" id="t-plan">
   <div class="inst" id="inst"><img src="icon-192.png" alt=""><div><b>휴대폰에 앱으로 설치</b><span>홈 화면 아이콘으로 앱처럼 바로 열립니다</span></div><button id="instBtn">설치</button></div>
   <h2>순서표<small>시간은 현장 사정에 따라 조금 달라질 수 있습니다</small></h2>
   <div class="seg" id="seg"></div>
   <div id="day"></div>
-  <a class="cal" href="workshop.ics" id="calBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v4M10 15h4"/></svg><div><b>내 캘린더에 일정 담기</b><span>이틀 일정 6건을 30분 전 알림과 함께 한 번에 추가</span></div></a>
 </section>
 
 <style>
@@ -150,7 +145,7 @@ h2 small{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-to
 .route b{font-size:16px}
 </style>
 <section class="tab" id="t-place">
-  <h2>이동 동선<small>모든 장소는 교육원에서 가깝습니다</small></h2>
+  <h2>이동 동선<small>교육원을 기준으로 한 거리입니다</small></h2>
   <div class="place">
     <div class="route">
       <i class="f"></i><b>해양과학교육원 <small style="font-weight:500;color:var(--sub)">숙박·교육</small></b>
@@ -161,6 +156,16 @@ h2 small{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-to
       <i class="f"></i><b>해양과학교육원</b>
       <em>길 건너 바로 앞 · 걸어서</em>
       <i></i><b>크림하우스 <small style="font-weight:500;color:var(--sub)">2일차 아점</small></b>
+    </div>
+    <div class="route" style="margin-top:14px">
+      <i class="f"></i><b>해양과학교육원</b>
+      <em>차로 약 20분 · 18:10 출발</em>
+      <i></i><b>3대째 남애횟집 <small style="font-weight:500;color:var(--sub)">1일차 저녁 만찬</small></b>
+    </div>
+    <div class="route" style="margin-top:14px">
+      <i class="f"></i><b>해양과학교육원</b>
+      <em>차로 약 5분</em>
+      <i></i><b>연곡 오리구이 <small style="font-weight:500;color:var(--sub)">2일차 중식</small></b>
     </div>
   </div>
   <h2>장소 안내</h2>
@@ -207,7 +212,7 @@ h2 small{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-to
   <div class="tips">
     <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h10l-1 7H8zM8 10v11h8V10"/></svg><div><b>세면도구는 개인 지참</b>수건과 드라이어는 교육원에 있고, 칫솔·치약 같은 세면도구는 준비되어 있지 않습니다</div></div>
     <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8c3-2 5 2 8 0s5-2 8 0M4 13c3-2 5 2 8 0s5-2 8 0M4 18c3-2 5 2 8 0s5-2 8 0"/></svg><div><b>바닷바람에 대비한 외투</b>교육원은 사천 바닷가에 있어 12월 바람이 차갑습니다<br>2일차 아점은 크림하우스까지 걸어서 이동합니다</div></div>
-    <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10 18h4"/></svg><div><b>이 화면을 홈 화면에</b>아이폰은 공유 버튼에서 '홈 화면에 추가', 안드로이드는 메뉴에서 '홈 화면에 추가'를 누르면 앱처럼 열리고 통신이 약한 곳에서도 열립니다</div></div>
+    <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10 18h4"/></svg><div><b>휴대폰에 앱으로 설치</b>안드로이드는 화면 위 '설치' 버튼을, 아이폰은 사파리 공유 버튼에서 '홈 화면에 추가'를 누르시면 앱처럼 열리고 통신이 약한 곳에서도 열립니다</div></div>
   </div>
   <h2>워크숍 키워드<small>튼튼 27년 사업계획 Smart 키워드</small></h2>
   <div class="kw">
@@ -354,7 +359,7 @@ const DAYS=[
   {s:'11:00',m:30,n:'AI 에이전트 업무추진과 적용 방향성 ① 경영 관점',by:'홍석재',p:'venue',back:true},
   {s:'11:30',m:30,n:'AI 에이전트 업무추진과 적용 방향성 ② 영업승인 관점',by:'주광희 부장'},
   {s:'12:00',m:20,n:'27년 바이럴 마케팅 전략 · 세렌디피티 키링 마일리지',by:'강소희 팀장'},
-  {s:'12:20',m:40,n:'중식 · 연곡 오리구이',by:'라스트오더 19:30',k:'meal'},
+  {s:'12:20',m:40,n:'중식 · 연곡 오리구이',by:'교육원에서 차로 약 5분',k:'meal'},
   {s:'13:00',m:25,n:'지붕일체형 BIPV 기술의 방향성과 표준화',by:'최현용'},
   {s:'13:25',m:25,n:'하이엔드 27년 배전반 기술과 BS.AS',by:'허명석'},
   {s:'13:50',m:35,n:'27년 영업부문 전략',by:'황종웅 · 관급 파트너 중심 / 주광희 · 직영영업 중심'},
@@ -403,8 +408,7 @@ function liveState(){const n=seoul(),di=DAYS.findIndex(d=>d.d===n.d);
   const D=DAYS[di],tm=D.ev.filter(e=>e.s&&e.m);
   const cur=tm.find(e=>n.m>=toM(e.s)&&n.m<toM(e.s)+e.m);
   const nxt=D.ev.find(e=>e.s&&toM(e.s)>n.m);
-  const block2=di===1&&n.m>=660&&n.m<930;
-  return{k:'day',di,D,n,cur,nxt,block2}}
+  return{k:'day',di,D,n,cur,nxt}}
 function rail(D,n,showNow){const a=toM(D.from),b=toM(D.to),W=b-a,x=m=>Math.max(0,Math.min(100,(m-a)/W*100));
   let segs='';D.ev.forEach(e=>{if(!e.s)return;const s=toM(e.s),m=e.m||(e.s==='11:00'&&D===DAYS[1]?270:0);if(!m)return;segs+=`<i class="${e.k==='meal'?'meal':''}" style="left:${x(s)}%;width:${x(s+m)-x(s)}%"></i>`});
   const nowp=x(n.m);
@@ -414,14 +418,13 @@ function renderLive(){const st=liveState();let h='';
   if(st.k==='before'){const ms=Math.max(0,START-Date.now()),d=Math.floor(ms/864e5),hh=Math.floor(ms/36e5)%24,mm=Math.floor(ms/6e4)%60,ss=Math.floor(ms/1e3)%60;
     h=`<div class="lk"><i class="off"></i>워크숍까지</div><div class="cd num"><div><b>${d}</b><span>일</span></div><div><b>${String(hh).padStart(2,'0')}</b><span>시간</span></div><div><b>${String(mm).padStart(2,'0')}</b><span>분</span></div><div><b>${String(ss).padStart(2,'0')}</b><span>초</span></div></div><div class="nx"><em>첫 일정</em><span><b>12.18(금) 11:00</b> 해양과학교육원 체크인</span></div>`}
   else if(st.k==='after'){h=`<div class="lk"><i class="off"></i>행사 종료</div><div class="lt">2027 사업계획 워크숍을 마쳤습니다</div><div class="lm">함께해 주셔서 감사합니다 · 경영본부</div>`}
-  else{const{D,n,cur,nxt,block2,di}=st;
+  else{const{D,n,cur,nxt,di}=st;
     if(cur){const left=toM(cur.s)+cur.m-n.m;h=`<div class="lk"><i></i>지금 진행 중 · ${left}분 남음</div><div class="lt">${esc(cur.n)}</div><div class="lm">${esc(cur.by||'')}</div>`}
-    else if(block2){h=`<div class="lk"><i></i>2일차 발표 진행 중</div><div class="lt">발표 순서는 아래 순서표를 확인해 주십시오</div><div class="lm">15:30 마치며 · CDO</div>`}
     else if(n.m<toM(D.from)){h=`<div class="lk"><i class="off"></i>${D.lab} · 오늘</div><div class="lt">${esc(D.theme)}</div><div class="lm">${esc(D.span)}</div>`}
     else if(nxt){h=`<div class="lk"><i class="off"></i>잠시 후</div><div class="lt">${nxt.s} ${esc(nxt.n)}</div><div class="lm">${esc(nxt.by||'')}</div>`}
     else{h=`<div class="lk"><i class="off"></i>${D.lab} 일정 종료</div><div class="lt">오늘 일정이 모두 끝났습니다</div><div class="lm">${di===0?'내일 09:00 소나무 해변 걷기로 시작합니다':'함께해 주셔서 감사합니다'}</div>`}
     h+=rail(D,n,n.m>=toM(D.from));
-    if(nxt&&(cur||block2))h+=`<div class="nx"><em>다음</em><span><b>${nxt.s}</b> ${esc(nxt.n)}</span></div>`;
+    if(nxt&&cur)h+=`<div class="nx"><em>다음</em><span><b>${nxt.s}</b> ${esc(nxt.n)}</span></div>`;
     else if(n.m<toM(D.from)&&nxt)h+=`<div class="nx"><em>첫 일정</em><span><b>${nxt.s}</b> ${esc(nxt.n)}</span></div>`}
   $('#live').innerHTML=h}
 
