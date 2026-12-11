@@ -1,5 +1,5 @@
 // 통신이 약한 곳에서도 열리도록 앱 화면을 휴대폰에 저장해 둠
-const CACHE = "ws27-gh18";
+const CACHE = "ws27-gh19";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

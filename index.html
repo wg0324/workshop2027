@@ -332,7 +332,7 @@ nav button.on{color:var(--navy);font-weight:700}
   <button data-t="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg>안내</button>
   <button data-t="call"><svg viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A16 16 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg>연락처</button>
 </nav>
-<div class="sheetbg" id="sheet"><div class="sh"><b id="sht">티맵이 열리지 않았나요</b><p id="shq">티맵이 설치되어 있지 않으면 아래 방법으로 찾아가실 수 있습니다</p><div class="acts"><button id="shCopy">주소 복사</button><a id="shKakao" href="#" target="_blank" rel="noopener">카카오맵으로 보기</a></div><div class="acts" style="grid-template-columns:1fr"><button id="shClose">닫기</button></div></div></div>
+<div class="sheetbg" id="sheet"><div class="sh"><b id="sht">TMAP이 열리지 않았나요</b><p id="shq">TMAP이 설치되어 있지 않으면 아래 방법으로 찾아가실 수 있습니다</p><div class="acts"><button id="shCopy">주소 복사</button><a id="shKakao" href="#" target="_blank" rel="noopener">카카오맵으로 보기</a></div><div class="acts" style="grid-template-columns:1fr"><button id="shClose">닫기</button></div></div></div>
 <div class="sheetbg" id="isheet"><div class="sh"><b id="ist">앱으로 설치하는 방법</b><p id="isq"></p><div class="acts" style="grid-template-columns:1fr"><button id="isCopy" hidden>주소 복사</button><button id="isClose">닫기</button></div></div></div>
 <div class="toast" id="toast"></div>
 </div>
@@ -399,7 +399,7 @@ const isAndroid=/android/i.test(navigator.userAgent);
 function tmapUrl(q){const e=encodeURIComponent(q);
   return isAndroid?`intent://search?name=${e}#Intent;scheme=tmap;S.browser_fallback_url=${encodeURIComponent('https://play.google.com/store/search?q=%ED%8B%B0%EB%A7%B5&c=apps')};end`:`tmap://search?name=${e}`}
 const T_ICON='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 15s-5-4.4-5-8a5 5 0 0 1 10 0c0 3.6-5 8-5 8z"/><circle cx="8" cy="7" r="1.6"/></svg>';
-const tbtn=(k,label='티맵')=>`<button class="tmap" data-p="${k}">${T_ICON}${label}</button>`;
+const tbtn=(k,label='TMAP')=>`<button class="tmap" data-p="${k}">${T_ICON}${label}</button>`;
 let curQ='';
 const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 function openTmap(k){const p=PLACES[k];curQ=p.q;
@@ -408,7 +408,7 @@ function openTmap(k){const p=PLACES[k];curQ=p.q;
   const cancel=()=>{if(document.visibilityState==='hidden')clearTimeout(t)};
   document.addEventListener('visibilitychange',cancel,{once:true});
   location.href=tmapUrl(p.q)}
-function showSheet(p,framed){$('#sht').textContent=framed?'미리보기 화면에서는 티맵이 열리지 않습니다':'티맵이 열리지 않았나요';$('#shq').textContent=(framed?'휴대폰 브라우저나 홈 화면 앱에서는 바로 열립니다 · ':'')+`${p.n} · ${p.ad}`;$('#shKakao').href='https://map.kakao.com/link/search/'+encodeURIComponent(p.q);$('#sheet').classList.add('on')}
+function showSheet(p,framed){$('#sht').textContent=framed?'미리보기 화면에서는 TMAP이 열리지 않습니다':'TMAP이 열리지 않았나요';$('#shq').textContent=(framed?'휴대폰 브라우저나 홈 화면 앱에서는 바로 열립니다 · ':'')+`${p.n} · ${p.ad}`;$('#shKakao').href='https://map.kakao.com/link/search/'+encodeURIComponent(p.q);$('#sheet').classList.add('on')}
 $('#shClose').onclick=()=>$('#sheet').classList.remove('on');
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').classList.remove('on')};
 $('#shCopy').onclick=()=>copy(curQ);
@@ -462,7 +462,7 @@ function renderDay(){const n=seoul(),D=DAYS[sel],today=n.d===D.d;
     return `<div class="ev ${e.k==='soft'?'soft':''} ${isCur?'cur':''} ${past?'past':''}"><div class="tm num">${tm}</div><div><div class="nm">${esc(e.n)}</div>${e.by?`<div class="by">${esc(e.by)}</div>`:''}${tp}${pl}</div></div>`}).join('')}</div>`}
 
 // 장소와 연락처
-$('#places').innerHTML=Object.entries(PLACES).map(([k,p])=>`<div class="place"><div class="tg">${p.tag}</div><h3>${p.n}</h3><div class="ad">${p.ad}</div><ul>${p.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="acts">${tbtn(k,'티맵 길찾기')}<button data-copy="${esc(p.ad)}">주소 복사</button><a href="tel:${p.tel.replace(/-/g,'')}">전화</a></div></div>`).join('');
+$('#places').innerHTML=Object.entries(PLACES).map(([k,p])=>`<div class="place"><div class="tg">${p.tag}</div><h3>${p.n}</h3><div class="ad">${p.ad}</div><ul>${p.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="acts">${tbtn(k,'TMAP 길찾기')}<button data-copy="${esc(p.ad)}">주소 복사</button><a href="tel:${p.tel.replace(/-/g,'')}">전화</a></div></div>`).join('');
 $('#tels').innerHTML=Object.values(PLACES).map(p=>`<div class="row"><div><b>${p.n}</b><small class="num">${p.tel}</small></div><a href="tel:${p.tel.replace(/-/g,'')}">전화</a></div>`).join('');
 if(HOST_TEL){$('#hostTel').textContent=HOST_TEL+' · 일정·이동·객실 등 무엇이든 편하게 말씀해 주십시오';const hb=$('#hostBtn');hb.href='tel:'+HOST_TEL.replace(/-/g,'');hb.hidden=false}
 {let h='';DAYS.forEach(D=>{let o=0;D.ev.forEach(e=>{if(e.k||e.x)return;o++;h+=`<div class="row"><div><b>${esc(e.n)}</b><small>${D.lab} ${o}번째 · ${esc(e.by)}</small></div></div>`})});$('#spk').innerHTML=h}
