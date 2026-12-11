@@ -304,7 +304,7 @@ const DAYS=[
   {s:'15:50',m:100,n:'브레인스토밍 · 27년 관급시장의 흐름, 어떻게 리딩할 것인가',by:'박재성',topics:['영업정책','파트너운영','핵심인증','경영지원부문','인사운영','마케팅','일반의견']},
   {s:'17:30',m:30,n:'1일차 마무리',k:'soft'},
   {s:'18:00',m:30,n:'객실 입실 · 휴식',by:'경영본부',p:'venue',k:'soft'},
-  {s:'18:30',m:120,n:'저녁 만찬',by:'1안 연곡 오리구이 / 2안 3대째 남애횟집',k:'meal'}]},
+  {s:'18:30',m:120,n:'저녁 만찬 · 3대째 남애횟집',by:'18:10 출발 · 이동 약 20분',k:'meal'}]},
  {d:'2026-12-19',lab:'2일차',w:'12.19 토',theme:'튼튼경영 3개년 방향을 확정합니다',span:'걷기 09:00 · 발표 11:00 – 16:00',from:'09:00',to:'16:00',ev:[
   {s:'09:00',m:60,n:'소나무 해변 걷기 · 단체 촬영',by:'숙소 입구 집결',k:'soft'},
   {s:'10:00',m:30,n:'아점 · 크림하우스 브런치',by:'교육원 길 건너, 걸어서',p:'cream',k:'meal'},
@@ -312,7 +312,7 @@ const DAYS=[
   {s:'11:00',m:30,n:'AI 에이전트 업무추진과 적용 방향성 ① 경영 관점',by:'홍석재',p:'venue',back:true},
   {s:'11:30',m:30,n:'AI 에이전트 업무추진과 적용 방향성 ② 영업승인 관점',by:'주광희 부장'},
   {s:'12:00',m:20,n:'27년 바이럴 마케팅 전략 · 세렌디피티 키링 마일리지',by:'강소희 팀장'},
-  {s:'12:20',m:40,n:'중식',by:'식당 미정',k:'meal'},
+  {s:'12:20',m:40,n:'중식 · 연곡 오리구이',by:'라스트오더 19:30',k:'meal'},
   {s:'13:00',m:25,n:'지붕일체형 BIPV 기술의 방향성과 표준화',by:'최현용'},
   {s:'13:25',m:25,n:'하이엔드 27년 배전반 기술과 BS.AS',by:'허명석'},
   {s:'13:50',m:35,n:'27년 영업부문 전략',by:'황종웅 · 관급 파트너 중심 / 주광희 · 직영영업 중심'},
@@ -396,7 +396,7 @@ function renderDay(){const n=seoul(),D=DAYS[sel],today=n.d===D.d;
     const P=e.p?PLACES[e.p]:null;
     const pl=P?`<div class="pl"><span>${esc(e.back?'장소 · '+P.s:P.n)}<small>${esc(P.ad.replace('강원특별자치도 ',''))}</small></span>${tbtn(e.p)}</div>`:'';
     const tp=e.topics?`<div class="topics">${e.topics.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:'';
-    return `<div class="ev ${e.k==='soft'?'soft':''} ${isCur?'cur':''} ${past?'past':''}"><div class="tm num">${tm}</div><div><div class="nm">${esc(e.n)}</div>${e.by?`<div class="by">${esc(e.by)}</div>`:''}${tp}${pl}</div></div>`}).join('')}</div>${sel===1?'<p class="fine">2일차 중식 식당은 미정입니다 · 1일차 저녁은 1안 연곡 오리구이 / 2안 3대째 남애횟집 중 결정 예정입니다</p>':''}`}
+    return `<div class="ev ${e.k==='soft'?'soft':''} ${isCur?'cur':''} ${past?'past':''}"><div class="tm num">${tm}</div><div><div class="nm">${esc(e.n)}</div>${e.by?`<div class="by">${esc(e.by)}</div>`:''}${tp}${pl}</div></div>`}).join('')}</div>`}
 
 // 장소와 연락처
 $('#places').innerHTML=Object.entries(PLACES).map(([k,p])=>`<div class="place"><div class="tg">${p.tag}</div><h3>${p.n}</h3><div class="ad">${p.ad}</div><ul>${p.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="acts">${tbtn(k,'티맵 길찾기')}<button data-copy="${esc(p.ad)}">주소 복사</button><a href="tel:${p.tel.replace(/-/g,'')}">전화</a></div></div>`).join('');
