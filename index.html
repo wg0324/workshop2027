@@ -476,10 +476,10 @@ if(HOST_TEL){$('#hostTel').textContent=HOST_TEL+' · 일정·이동·객실 등 
 // 탭
 // 객실 배정 (연락처 등 개인정보는 넣지 않음)
 const ROOMS=[
- {f:'3층',r:[['306','더블',['신항용']],['307','더블',['조일환']],['309','더블',['박두성']],['310','더블',['권순목']],['311','더블',['황종웅']]]},
- {f:'2층',r:[['207','온돌',['홍석재','배민혁']],['208','온돌',['강소희']],['209','트윈',['박기주']],['210','온돌',['박희정']],['211','더블',['박지희','이성진']],['212','온돌',['오세영']],['213','트윈',['주광희','우승']],['214','온돌',['심정욱']],['215','온돌',['김희섭']]]},
+ {f:'3층',r:[['306','더블',['신항용']],['307','더블',['조일환']],['309','더블',['박두성']],['310','더블',['배민혁']],['311','더블',['황종웅']]]},
+ {f:'2층',r:[['207','온돌',['홍석재']],['208','온돌',['강소희']],['209','트윈',['박기주']],['210','온돌',['박희정']],['211','더블',['박지희','이성진']],['212','온돌',['오세영']],['213','트윈',['주광희','우승']],['214','온돌',['심정욱']],['215','온돌',['김희섭']]]},
  {f:'1층',r:[['115','온돌',['허명석','박정선']],['116','온돌',['박재성','홍기훈']],['118','온돌',['최용석','최현용']],['119','온돌',['이순형']]]}];
-const OUTSIDE=[];
+const OUTSIDE=['권순목'];
 function renderRooms(hit){$('#floors').innerHTML=ROOMS.map(F=>`<div class="fl"><h3>${F.f}</h3>${F.r.map(([n,t,w])=>`<div class="rm ${w.includes(hit)?'hit':''}" id="rm${n}"><div class="n">${n}</div><div><div class="w">${w.map(esc).join(' · ')}</div><div class="t">${t}</div></div></div>`).join('')}</div>`).join('')}
 function findRoom(q){q=(q||'').replace(/\s/g,'');if(!q)return null;for(const F of ROOMS)for(const [n,t,w] of F.r)if(w.includes(q))return{n,t,f:F.f,w,q};if(OUTSIDE.includes(q))return{out:true,q};return{none:true,q}}
 function showMine(q,save){const R=findRoom(q),box=$('#rmMy');if(!R){box.classList.remove('on');renderRooms();return}
