@@ -283,7 +283,7 @@ h2 small{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-to
 .rm.hit{background:var(--livebg);margin:0 -18px;padding:12px 18px;border-radius:12px}
 </style>
 <section class="tab" id="t-room">
-  <h2>내 방 찾기<small>해양과학교육원 기숙동 · 12.18(금) 18:00 입실</small></h2>
+  <h2>내 방 찾기<small>해양과학교육원 기숙동 · 12.18(금) 11:00 입실</small></h2>
   <div class="me">
     <label for="rmq">이름을 입력하시면 객실을 바로 알려 드립니다</label>
     <div class="fld"><input id="rmq" type="search" placeholder="예: 홍석재" autocomplete="off" enterkeyhint="search"><button id="rmGo">찾기</button></div>
@@ -293,7 +293,7 @@ h2 small{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-to
   <div id="floors"></div>
   <h2>객실 이용 안내</h2>
   <div class="ct">
-    <div class="row"><div><b>입실 · 퇴실</b><small>1일차 18:00 입실 · 2일차 10:30 체크아웃</small></div></div>
+    <div class="row"><div><b>입실 · 퇴실</b><small>1일차 11:00 입실 · 2일차 10:30 체크아웃</small></div></div>
     <div class="row"><div><b>준비물</b><small>수건·드라이어는 비치되어 있고 세면도구는 개인 지참입니다</small></div></div>
     <div class="row"><div><b>전 객실 취사·흡연 금지</b><small>적발 시 퇴실 조치 및 이용이 제한됩니다</small></div></div>
     <div class="row"><div><b>쓰레기</b><small>기숙동 우측 뒤편 분리수거장에 버려 주십시오</small></div></div>
@@ -341,7 +341,7 @@ const PLACES={
 };
 const DAYS=[
  {d:'2026-12-18',lab:'1일차',w:'12.18 금',theme:'경영 방향을 함께 공유합니다',span:'11:00 – 20:50',from:'11:00',to:'20:50',ev:[
-  {s:'11:00',m:30,n:'체크인 · 워크숍 안내',by:'경영본부',p:'venue',x:true},
+  {s:'11:00',m:30,n:'체크인 · 객실 입실 · 워크숍 안내',by:'경영본부 · 방 번호는 객실 탭',p:'venue',x:true},
   {s:'11:30',m:40,n:'다시경영 7년 돌아보며 · 스마트파워 미래를 준비한다',by:'CDO',p:'venue',back:true},
   {s:'12:10',m:10,n:'이동 · 연곡꾹저구탕으로',by:'차로 약 5분 · 타고 내리는 시간 포함',p:'guk',k:'soft'},
   {s:'12:20',m:70,n:'점심 · 연곡꾹저구탕',by:'13:30 교육원으로 출발',k:'meal'},
@@ -354,7 +354,7 @@ const DAYS=[
   {s:'15:40',m:10,n:'휴식',k:'soft'},
   {s:'15:50',m:100,n:'브레인스토밍 · 27년 관급시장의 흐름, 어떻게 리딩할 것인가',by:'박재성',topics:['영업정책','파트너운영','핵심인증','경영지원부문','인사운영','마케팅','일반의견']},
   {s:'17:30',m:20,n:'1일차 마무리',k:'soft'},
-  {s:'17:50',m:20,n:'객실 입실 · 휴식',by:'18:10 숙소 입구 집결',p:'venue',back:true,k:'soft'},
+  {s:'17:50',m:20,n:'휴식 · 만찬 출발 준비',by:'18:10 숙소 입구 집결',p:'venue',back:true,k:'soft'},
   {s:'18:10',m:20,n:'이동 · 3대째 남애횟집으로',by:'숙소 입구 출발 · 차로 약 20분',p:'nam',k:'soft'},
   {s:'18:30',m:120,n:'저녁 만찬 · 3대째 남애횟집',by:'20:30 숙소로 출발',k:'meal'},
   {s:'20:30',m:20,n:'이동 · 숙소로',by:'차로 약 20분',p:'venue',back:true,k:'soft'}]},
@@ -424,7 +424,7 @@ function rail(D,n,showNow){const a=toM(D.from),b=toM(D.to),W=b-a,x=m=>Math.max(0
   return `<div class="rail" aria-hidden="true"><div class="tr">${segs}</div>${showNow?`<div class="done" style="width:${nowp}%"></div><div class="now" style="left:${nowp}%"></div>`:''}${ticks}</div>`}
 function renderLive(){const st=liveState();let h='';
   if(st.k==='before'){const ms=Math.max(0,START-Date.now()),d=Math.floor(ms/864e5),hh=Math.floor(ms/36e5)%24,mm=Math.floor(ms/6e4)%60,ss=Math.floor(ms/1e3)%60;
-    h=`<div class="lk"><i class="off"></i>워크숍까지</div><div class="cd num"><div><b>${d}</b><span>일</span></div><div><b>${String(hh).padStart(2,'0')}</b><span>시간</span></div><div><b>${String(mm).padStart(2,'0')}</b><span>분</span></div><div><b>${String(ss).padStart(2,'0')}</b><span>초</span></div></div><div class="nx"><em>첫 일정</em><span><b>12.18(금) 11:00</b> 해양과학교육원 체크인</span></div>`}
+    h=`<div class="lk"><i class="off"></i>워크숍까지</div><div class="cd num"><div><b>${d}</b><span>일</span></div><div><b>${String(hh).padStart(2,'0')}</b><span>시간</span></div><div><b>${String(mm).padStart(2,'0')}</b><span>분</span></div><div><b>${String(ss).padStart(2,'0')}</b><span>초</span></div></div><div class="nx"><em>첫 일정</em><span><b>12.18(금) 11:00</b> 해양과학교육원 체크인 · 객실 입실</span></div>`}
   else if(st.k==='after'){h=`<div class="lk"><i class="off"></i>행사 종료</div><div class="lt">2027 사업계획 워크숍을 마쳤습니다</div><div class="lm">함께해 주셔서 감사합니다 · 경영본부</div>`}
   else{const{D,n,cur,nxt,di}=st;
     if(cur){const left=toM(cur.s)+cur.m-n.m;h=`<div class="lk"><i></i>지금 진행 중 · ${left}분 남음</div><div class="lt">${esc(cur.n)}</div><div class="lm">${esc(cur.by||'')}</div>`}
