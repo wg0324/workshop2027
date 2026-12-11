@@ -255,7 +255,48 @@ h2 small{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-to
 </section>
 
 <style>
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:560px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:20}
+.me{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.me label{display:block;font-size:14px;font-weight:700;margin-bottom:10px}
+.me .fld{display:flex;gap:8px}
+.me input{flex:1;min-width:0;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:500 17px/1 inherit;padding:0 14px}
+.me input:focus{outline:2px solid var(--live);outline-offset:1px}
+.me button{flex:none;height:48px;padding:0 18px;border-radius:12px;border:0;background:var(--deep);color:#fff;font:700 15px/1 inherit;cursor:pointer}
+.my{display:none;margin-top:14px;padding:16px;border-radius:16px;background:var(--livebg)}
+.my.on{display:block}
+.my .k{font-size:13px;font-weight:700;color:var(--live)}
+.my .no{font-size:44px;font-weight:900;letter-spacing:-.03em;line-height:1.1;margin-top:2px}
+.my .no small{font-size:16px;font-weight:700;color:var(--sub);letter-spacing:0;margin-left:8px}
+.my .mt{font-size:14px;color:var(--sub);margin-top:4px}
+.my .x{background:none;border:0;color:var(--sub);font:500 13px/1 inherit;padding:10px 0 0;cursor:pointer;text-decoration:underline}
+.fl{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 18px;margin-bottom:12px}
+.fl h3{margin:12px 0 4px;font-size:14px;color:var(--navy);font-weight:900;letter-spacing:.02em}
+.rm{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.rm:first-of-type{border-top:0}
+.rm .n{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
+.rm .w{font-size:16px;font-weight:700}
+.rm .t{font-size:13px;color:var(--sub)}
+.rm.hit{background:var(--livebg);margin:0 -18px;padding:12px 18px;border-radius:12px}
+</style>
+<section class="tab" id="t-room">
+  <h2>내 방 찾기<small>해양과학교육원 기숙동 · 12.18(금) 18:00 입실</small></h2>
+  <div class="me">
+    <label for="rmq">이름을 입력하시면 객실을 바로 알려 드립니다</label>
+    <div class="fld"><input id="rmq" type="search" placeholder="예: 홍석재" autocomplete="off" enterkeyhint="search"><button id="rmGo">찾기</button></div>
+    <div class="my" id="rmMy" aria-live="polite"></div>
+  </div>
+  <h2>층별 객실</h2>
+  <div id="floors"></div>
+  <h2>객실 이용 안내</h2>
+  <div class="ct">
+    <div class="row"><div><b>입실 · 퇴실</b><small>1일차 18:00 입실 · 2일차 10:30 체크아웃</small></div></div>
+    <div class="row"><div><b>준비물</b><small>수건·드라이어는 비치되어 있고 세면도구는 개인 지참입니다</small></div></div>
+    <div class="row"><div><b>전 객실 취사·흡연 금지</b><small>적발 시 퇴실 조치 및 이용이 제한됩니다</small></div></div>
+    <div class="row"><div><b>쓰레기</b><small>기숙동 우측 뒤편 분리수거장에 버려 주십시오</small></div></div>
+  </div>
+</section>
+
+<style>
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:560px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:20}
 nav button{border:0;background:none;font-size:12px;font-weight:500;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:4px;min-height:54px;justify-content:center;cursor:pointer}
 nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}
 nav button.on{color:var(--navy);font-weight:700}
@@ -272,6 +313,7 @@ nav button.on{color:var(--navy);font-weight:700}
 <nav>
   <button data-t="plan" class="on"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>일정</button>
   <button data-t="place"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>장소</button>
+  <button data-t="room"><svg viewBox="0 0 24 24"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.8"/></svg>객실</button>
   <button data-t="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg>안내</button>
   <button data-t="call"><svg viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A16 16 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg>연락처</button>
 </nav>
@@ -413,7 +455,29 @@ if(HOST_TEL){$('#hostTel').textContent=HOST_TEL+' · 일정·이동·객실 등 
   catch(e){box.innerHTML=`<div style="grid-column:1/-1"><span>예보를 불러오지 못했습니다 · <a href="https://www.weather.go.kr/w/index.do" target="_blank" rel="noopener" style="color:var(--navy);font-weight:700">기상청 날씨 보기</a></span></div>`}})();
 
 // 탭
-const TABS=['plan','place','info','call'];
+// 객실 배정 (연락처 등 개인정보는 넣지 않음)
+const ROOMS=[
+ {f:'3층',r:[['306','더블',['신항용']],['307','더블',['조일환']],['309','더블',['박두성']],['310','더블',['황종웅']],['311','더블',['박재성']]]},
+ {f:'2층',r:[['207','온돌',['홍석재']],['208','온돌',['주광희']],['209','트윈',['허명석']],['210','온돌',['최현용']],['211','더블',['박지희','이성진']],['212','온돌',['오세영']],['213','트윈',['강소희','박희정']],['214','온돌',['심정욱']],['215','온돌',['우승']]]},
+ {f:'1층',r:[['115','온돌',['최용석']],['116','온돌',['홍기훈']],['118','온돌',['박정선']],['119','온돌',['배민혁']]]}];
+const OUTSIDE=['박기주','김희섭','권순목','이순형'];
+function renderRooms(hit){$('#floors').innerHTML=ROOMS.map(F=>`<div class="fl"><h3>${F.f}</h3>${F.r.map(([n,t,w])=>`<div class="rm ${w.includes(hit)?'hit':''}" id="rm${n}"><div class="n">${n}</div><div><div class="w">${w.map(esc).join(' · ')}</div><div class="t">${t}</div></div></div>`).join('')}</div>`).join('')}
+function findRoom(q){q=(q||'').replace(/\s/g,'');if(!q)return null;for(const F of ROOMS)for(const [n,t,w] of F.r)if(w.includes(q))return{n,t,f:F.f,w,q};if(OUTSIDE.includes(q))return{out:true,q};return{none:true,q}}
+function showMine(q,save){const R=findRoom(q),box=$('#rmMy');if(!R){box.classList.remove('on');renderRooms();return}
+  let h='';
+  if(R.none)h=`<div class="k">찾지 못했습니다</div><div class="mt">${esc(R.q)} 님의 객실 정보가 없습니다 · 연락처 탭의 행사 총괄에게 문의해 주십시오</div>`;
+  else if(R.out)h=`<div class="k">${esc(R.q)} 님</div><div class="mt">별도 숙소로 따로 안내드립니다</div>`;
+  else{const mate=R.w.filter(x=>x!==R.q);h=`<div class="k">${esc(R.q)} 님의 객실</div><div class="no">${R.n}호<small>${R.f} · ${R.t}</small></div><div class="mt">${mate.length?'같은 방 · '+mate.map(esc).join(', '):'1인실'}</div>`}
+  h+='<button class="x" id="rmClear">다른 이름으로 찾기</button>';
+  box.innerHTML=h;box.classList.add('on');renderRooms(R.q);
+  if(save&&!R.none){try{localStorage.setItem('ws27-me',R.q)}catch(e){}}
+  $('#rmClear').onclick=()=>{try{localStorage.removeItem('ws27-me')}catch(e){}$('#rmq').value='';box.classList.remove('on');renderRooms();$('#rmq').focus()};
+  if(!R.none&&!R.out){const el=$('#rm'+R.n);if(el&&save)el.scrollIntoView({block:'center',behavior:'smooth'})}}
+$('#rmGo').onclick=()=>showMine($('#rmq').value,true);
+$('#rmq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();showMine($('#rmq').value,true);$('#rmq').blur()}});
+renderRooms();
+try{const me=localStorage.getItem('ws27-me');if(me){$('#rmq').value=me;showMine(me,false)}}catch(e){}
+const TABS=['plan','place','room','info','call'];
 function show(t){if(!TABS.includes(t))t='plan';document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('on',s.id==='t-'+t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#live').style.display=t==='plan'?'':'none';document.body.classList.toggle('nolive',t!=='plan');if(location.hash!=='#'+t)history.replaceState(null,'','#'+t)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{show(b.dataset.t);scrollTo(0,0)});
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
