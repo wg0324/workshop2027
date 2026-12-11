@@ -1,5 +1,5 @@
 // 통신이 약한 곳에서도 열리도록 앱 화면을 휴대폰에 저장해 둠
-const CACHE = "ws27-gh10";
+const CACHE = "ws27-gh11";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -17,8 +17,8 @@ self.addEventListener("fetch", e => {
     })));
     return;
   }
-  if (u.origin === location.origin) { // 앱 화면: 최신 우선, 안 되면 저장본
-    e.respondWith(fetch(e.request).then(res => {
+  if (u.origin === location.origin) { // 앱 화면: 최신 우선(브라우저 임시 저장 무시), 안 되면 저장본
+    e.respondWith(fetch(e.request, { cache: "no-cache" }).then(res => {
       const cp = res.clone(); caches.open(CACHE).then(c => c.put(e.request, cp)); return res;
     }).catch(() => caches.match(e.request).then(r => r || caches.match("./index.html"))));
   }

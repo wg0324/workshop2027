@@ -526,7 +526,7 @@ addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'
  $('#isheet').onclick=e=>{if(e.target.id==='isheet')$('#isheet').classList.remove('on')};}
 
 // 홈 화면 앱: 한 번 열면 통신이 약한 곳에서도 열리도록 저장
-if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}catch(e){}}
 }
 </script>
 </body>
