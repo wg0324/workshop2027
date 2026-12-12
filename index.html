@@ -137,7 +137,7 @@ h2 small{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-to
 .place ul{margin:12px 0 0;padding-left:18px;font-size:15px;line-height:1.65}
 .acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
 .acts>*{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:14px;font-weight:700;cursor:pointer;color:var(--navy);text-align:center;padding:0 6px}
-.acts .tmap{width:100%;justify-content:center;border:0;color:#fff}
+.acts .tmap{width:100%;display:flex;align-items:center;justify-content:center;gap:6px;border:0;color:#fff;background:var(--deep)}
 .route{display:grid;grid-template-columns:18px minmax(0,1fr);gap:2px 12px;align-items:center}
 .route i{width:12px;height:12px;border-radius:50%;border:3px solid var(--navy);justify-self:center}
 .route i.f{background:var(--navy)}
@@ -147,6 +147,33 @@ h2 small{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-to
 .place>.tg{margin-bottom:12px}
 </style>
 <section class="tab" id="t-place">
+  <h2>기차로 오시는 분<small>서울역 → 강릉역 KTX, 약 2시간</small></h2>
+  <div class="place">
+    <div class="tg">1일차 · 12.18 금 · 11:00 체크인에 맞는 열차</div>
+    <div class="route" style="margin-top:12px">
+      <i class="f"></i><b><span class="num rt">07:59</span>서울역 출발 <small style="font-weight:500;color:var(--sub)">KTX 805 · 가장 늦게 타도 되는 열차</small></b>
+      <em>약 2시간</em>
+      <i></i><b><span class="num rt">10:04</span>강릉역 도착</b>
+      <em>택시 약 20~25분 · 아래 TMAP으로 확인</em>
+      <i></i><b><span class="num rt">10:30</span>해양과학교육원 <small style="font-weight:500;color:var(--sub)">무렵 도착</small></b>
+    </div>
+    <ul>
+      <li>더 이른 열차는 05:06(KTX 801), 05:40(KTX 803)입니다</li>
+      <li>08:57(KTX 807)은 강릉역 10:58 도착이라 체크인에 20분쯤 늦습니다</li>
+      <li>요금은 일반실 편도 27,600원 · 승차권은 코레일톡 앱에서 예매하세요</li>
+    </ul>
+    <div class="acts" style="grid-template-columns:1fr"><button class="tmap" data-p="venue"><span class="ti"></span>강릉역에서 교육원까지 TMAP</button></div>
+  </div>
+  <div class="place">
+    <div class="tg">2일차 · 12.19 토 · 16:00 마친 뒤 돌아가는 열차</div>
+    <ul style="margin-top:8px">
+      <li><b>16:45</b> 강릉역 출발 → 서울역 18:44 (KTX 818) · 교육원에서 16:15 전에 출발해야 해서 빠듯합니다</li>
+      <li><b>17:01</b> 강릉역 출발 → 서울역 19:13 (KTX 820) · 여유 있게 탈 수 있습니다</li>
+      <li><b>18:48</b> 강릉역 출발 → 서울역 21:00 (KTX 822)</li>
+    </ul>
+    <div class="acts" style="grid-template-columns:1fr"><button class="tmap" data-p="gst"><span class="ti"></span>교육원에서 강릉역까지 TMAP</button></div>
+    <p class="fine" style="margin-top:12px">열차 시간: 공공데이터포털 한국철도공사 시간표(2026.12.12 조회) · 택시 시간은 거리로 잡은 대략치 · 시간표는 바뀔 수 있으니 예매 때 코레일톡으로 확인해 주세요</p>
+  </div>
   <h2>이동 동선<small>시간 순서대로 따라가면 됩니다</small></h2>
   <div class="place">
     <div class="tg">1일차 · 12.18 금</div>
@@ -399,10 +426,12 @@ const isAndroid=/android/i.test(navigator.userAgent);
 function tmapUrl(q){const e=encodeURIComponent(q);
   return isAndroid?`intent://search?name=${e}#Intent;scheme=tmap;S.browser_fallback_url=${encodeURIComponent('https://play.google.com/store/search?q=%ED%8B%B0%EB%A7%B5&c=apps')};end`:`tmap://search?name=${e}`}
 const T_ICON='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 15s-5-4.4-5-8a5 5 0 0 1 10 0c0 3.6-5 8-5 8z"/><circle cx="8" cy="7" r="1.6"/></svg>';
+document.querySelectorAll('.tmap .ti').forEach(x=>x.outerHTML=T_ICON);
 const tbtn=(k,label='TMAP')=>`<button class="tmap" data-p="${k}">${T_ICON}${label}</button>`;
 let curQ='';
 const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
-function openTmap(k){const p=PLACES[k];curQ=p.q;
+const EXTRA={gst:{n:'강릉역',s:'강릉역',ad:'강릉역 (KTX)',q:'강릉역'}};
+function openTmap(k){const p=PLACES[k]||EXTRA[k];curQ=p.q;
   if(inFrame){showSheet(p,true);return}
   const t=setTimeout(()=>{if(document.visibilityState==='visible')showSheet(p)},1600);
   const cancel=()=>{if(document.visibilityState==='hidden')clearTimeout(t)};
