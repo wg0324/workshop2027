@@ -488,7 +488,7 @@ function renderDay(){const n=seoul(),D=DAYS[sel],today=n.d===D.d;
     return `<div class="ev ${e.k==='soft'?'soft':''} ${isCur?'cur':''} ${past?'past':''}"><div class="tm num">${tm}</div><div><div class="nm">${esc(e.n)}</div>${e.by?`<div class="by">${esc(e.by)}</div>`:''}${tp}${pl}</div></div>`}).join('')}</div>`}
 
 // 장소와 연락처
-$('#places').innerHTML=Object.entries(PLACES).map(([k,p])=>`<div class="place"><div class="tg">${p.tag}</div><h3>${p.n}</h3><div class="ad">${p.ad}</div><ul>${p.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="acts">${tbtn(k,'TMAP 길찾기')}<button data-copy="${esc(p.ad)}">주소 복사</button><a href="tel:${p.tel.replace(/-/g,'')}">전화</a></div></div>`).join('');
+$('#places').innerHTML=Object.entries(PLACES).map(([k,p])=>`<div class="place"><div class="tg">${p.tag}</div><h3>${p.n}</h3><div class="ad">${p.ad}</div><ul>${p.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="acts">${tbtn(k,'TMAP')}<button data-copy="${esc(p.ad)}">주소 복사</button><a href="tel:${p.tel.replace(/-/g,'')}">전화</a></div></div>`).join('');
 $('#tels').innerHTML=Object.values(PLACES).map(p=>`<div class="row"><div><b>${p.n}</b><small class="num">${p.tel}</small></div><a href="tel:${p.tel.replace(/-/g,'')}">전화</a></div>`).join('');
 if(HOST_TEL){$('#hostTel').textContent=HOST_TEL+' · 일정·이동·객실 등 무엇이든 편하게 말씀해 주십시오';const hb=$('#hostBtn');hb.href='tel:'+HOST_TEL.replace(/-/g,'');hb.hidden=false}
 {let h='';DAYS.forEach(D=>{let o=0;D.ev.forEach(e=>{if(e.k||e.x)return;o++;h+=`<div class="row"><div><b>${esc(e.n)}</b><small>${D.lab} ${o}번째 · ${esc(e.by)}</small></div></div>`})});$('#spk').innerHTML=h}
