@@ -520,7 +520,7 @@ function showMine(q,save){const R=findRoom(q),box=$('#rmMy');if(!R){box.classLis
   else if(R.out)h=`<div class="k">${esc(R.q)} 님</div><div class="mt">별도 숙소로 따로 안내드립니다</div>`;
   else if(R.a&&R.b&&R.a.n===R.b.n)h=`<div class="k">${esc(R.q)} 님의 객실 · 18~19일 밤</div><div class="no">${R.a.n}호<small>${R.a.f} · ${R.a.t} · 2박</small></div><div class="mt">18일 밤 · ${mates(R.a.w)}</div><div class="mt">19일 밤 · ${mates(R.b.w)}</div>`;
   else if(R.a&&R.b)h=`<div class="k">${esc(R.q)} 님은 19일에 방을 옮깁니다</div><div class="no">${R.a.n}호 → ${R.b.n}호<small>18일 밤 ${R.a.f} · 19일 밤 ${R.b.f}</small></div><div class="mt">18일 밤 · ${mates(R.a.w)}</div><div class="mt">19일 밤 · ${mates(R.b.w)} · 19일 체크아웃 때 짐을 옮겨 주십시오</div>`;
-  else if(R.a)h=`<div class="k">${esc(R.q)} 님의 객실</div><div class="no">${R.a.n}호<small>${R.a.f} · ${R.a.t}</small></div><div class="mt">${R.a.w.length>1?'같은 방 · '+mates(R.a.w):'1인실'}</div>`;
+  else if(R.a)h=`<div class="k">${esc(R.q)} 님의 객실</div><div class="no">${R.a.n}호<small>${R.a.f} · ${R.a.t}</small></div><div class="mt">${mates(R.a.w)}</div>`;
   else h=`<div class="k">${esc(R.q)} 님의 객실 · 19일 밤 (3일차)</div><div class="no">${R.b.n}호<small>${R.b.f} · ${R.b.t} · 20일 체크아웃</small></div><div class="mt">${mates(R.b.w)}</div>`;
   h+='<button class="x" id="rmClear">다른 이름으로 찾기</button>';
   box.innerHTML=h;box.classList.add('on');renderRooms(R.q);
