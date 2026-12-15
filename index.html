@@ -176,11 +176,11 @@ h2 small{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-to
   <div class="place">
     <div class="tg">1일차 · 12.18 금</div>
     <div class="route">
-      <i class="f"></i><b><span class="num rt">11:00</span>해양과학교육원 <small style="font-weight:500;color:var(--sub)">체크인·입실 · 발표</small></b>
+      <i class="f"></i><b><span class="num rt">11:00</span>해양과학교육원 <small style="font-weight:500;color:var(--sub)">체크인·입실 · 발표 교육동 102호</small></b>
       <em>12:00 출발 · 차로 약 5분</em>
       <i></i><b><span class="num rt">12:10</span>연곡꾹저구탕 <small style="font-weight:500;color:var(--sub)">점심</small></b>
       <em>13:10 출발 · 차로 약 5분</em>
-      <i></i><b><span class="num rt">13:20</span>해양과학교육원 <small style="font-weight:500;color:var(--sub)">발표 · 브레인스토밍</small></b>
+      <i></i><b><span class="num rt">13:20</span>해양과학교육원 <small style="font-weight:500;color:var(--sub)">교육동 102호 · 발표 · 브레인스토밍</small></b>
       <em>18:20 숙소 입구 출발 · 차로 약 5분</em>
       <i></i><b><span class="num rt">18:30</span>연곡유정오리 <small style="font-weight:500;color:var(--sub)">저녁 만찬</small></b>
       <em>21:00 출발 · 차로 약 5분</em>
@@ -194,7 +194,7 @@ h2 small{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-to
       <em>걸어서 · 교육원 길 건너</em>
       <i></i><b><span class="num rt">10:00</span>크림하우스 <small style="font-weight:500;color:var(--sub)">브런치</small></b>
       <em>걸어서</em>
-      <i></i><b><span class="num rt">11:20</span>해양과학교육원 <small style="font-weight:500;color:var(--sub)">발표 · 15:50 워크숍 마침</small></b>
+      <i></i><b><span class="num rt">11:20</span>해양과학교육원 <small style="font-weight:500;color:var(--sub)">교육동 102호 · 발표 · 15:50 워크숍 마침</small></b>
       <em>18:10 출발 · 차로 약 20분 · 연구소 회의 참석자</em>
       <i></i><b><span class="num rt">18:30</span>3대째 남애횟집 <small style="font-weight:500;color:var(--sub)">만찬</small></b>
       <em>21:00 출발 · 차로 약 20분</em>
@@ -377,7 +377,7 @@ nav button.on{color:var(--navy);font-weight:700}
 const HOST_TEL='010-5025-5522';
 
 const PLACES={
- venue:{n:'강원대학교 해양과학교육원',s:'해양과학교육원',tag:'숙박·교육 · 1~2일차',ad:'강원특별자치도 강릉시 사천면 해안로 1166',q:'강원특별자치도 강릉시 사천면 해안로 1166',tel:'033-610-2010',li:['행정실 033-610-2010 · 033-610-2005','수건·드라이어 비치, 세면도구는 개인 지참','옛 국립강릉원주대 시설 · 2026년 3월 강원대학교로 통합']},
+ venue:{n:'강원대학교 해양과학교육원',s:'해양과학교육원',tag:'숙박·교육 · 1~2일차',ad:'강원특별자치도 강릉시 사천면 해안로 1166',q:'강원특별자치도 강릉시 사천면 해안로 1166',tel:'033-610-2010',li:['발표 장소 · 교육동 102호','행정실 033-610-2010 · 033-610-2005','수건·드라이어 비치, 세면도구는 개인 지참','옛 국립강릉원주대 시설 · 2026년 3월 강원대학교로 통합']},
  guk:{n:'연곡꾹저구탕',s:'연곡꾹저구탕',tag:'1일차 점심 12:10',ad:'강원특별자치도 강릉시 연곡면 진고개로 2679',q:'강원특별자치도 강릉시 연곡면 진고개로 2679',tel:'010-3398-9097',li:['교육원에서 차로 약 5분','민물고기 매운탕에 감자밥과 수제비가 함께 나오는 강릉 향토 음식','곁들임 은어튀김 · 주차 가능']},
  duck:{n:'연곡유정오리',s:'연곡유정오리',tag:'1일차 저녁 만찬 18:30 – 21:00',ad:'강원특별자치도 강릉시 연곡면 성안길 49',q:'강원특별자치도 강릉시 연곡면 성안길 49',tel:'033-662-7770',li:['교육원에서 차로 약 5분 · 18:20 숙소 입구에서 출발','오리로스·주물럭 · 단체 이용 가능']},
  cream:{n:'크림하우스',s:'크림하우스',tag:'2일차 아점 10:00',ad:'강원특별자치도 강릉시 해안로 1173',q:'강원특별자치도 강릉시 해안로 1173',tel:'033-645-1173',li:['교육원 길 건너 바로 앞, 걸어서 이동','대형 베이커리 카페 · 브런치 메뉴, 루프탑','대표 메뉴 눈꽃커피(흑임자 라테) · 09:00–18:00']},
@@ -387,10 +387,10 @@ const PLACES={
 const DAYS=[
  {d:'2026-12-18',lab:'1일차',w:'12.18 금',theme:'경영 방향을 함께 공유합니다',span:'11:00 – 21:10',from:'11:00',to:'21:10',ev:[
   {s:'11:00',m:20,n:'튼튼 경영워크숍 일정 안내 · 체크인 · 객실 입실',by:'경영본부 · 방 번호는 객실 탭',p:'venue',x:true},
-  {s:'11:20',m:40,n:'[기조발언] 세렌디피티 · 준비된 자에게 오는 필연적 미래 · 튼튼경영 3개년 방향성',by:'CDO 주관',p:'venue',back:true},
+  {s:'11:20',m:40,n:'[기조발언] 세렌디피티 · 준비된 자에게 오는 필연적 미래 · 튼튼경영 3개년 방향성',by:'CDO 주관',p:'venue',back:true,rm:'교육동 102호'},
   {s:'12:00',m:10,n:'이동 · 연곡꾹저구탕으로',by:'차로 약 5분 · 타고 내리는 시간 포함',p:'guk',k:'soft'},
   {s:'12:10',m:60,n:'점심 · 연곡꾹저구탕',by:'13:10 교육원으로 출발',k:'meal'},
-  {s:'13:10',m:10,n:'이동 · 교육원으로',by:'차로 약 5분',p:'venue',back:true,k:'soft'},
+  {s:'13:10',m:10,n:'이동 · 교육원으로',by:'차로 약 5분',p:'venue',back:true,rm:'교육동 102호',k:'soft'},
   {s:'13:20',m:40,n:'27년 COO 경영조직·인재육성·복지제도·역량평가·업무 방향성',by:'배민혁 상무'},
   {s:'14:00',m:20,n:'2기 차세대 스마트파워 리더 · 스마트 화랑인재 선정과 정책목표 및 미션 보고',by:'최현용 실장'},
   {s:'14:20',m:20,n:'휴식',k:'soft'},
@@ -407,7 +407,7 @@ const DAYS=[
   {s:'08:30',m:30,n:'체크아웃 준비',k:'soft'},
   {s:'09:00',m:60,n:'바닷가 백사장 걷기 · 단체 촬영',by:'숙소 입구 집결 · C&D 연구원 09:00 정문 합류',k:'soft'},
   {s:'10:00',m:70,n:'브런치 · 크림하우스',by:'교육원 길 건너, 걸어서',p:'cream',k:'meal'},
-  {s:'11:10',m:10,n:'이동 · 교육원으로',by:'걸어서',p:'venue',back:true,k:'soft'},
+  {s:'11:10',m:10,n:'이동 · 교육원으로',by:'걸어서',p:'venue',back:true,rm:'교육동 102호',k:'soft'},
   {s:'11:20',m:40,n:'[특별강연] 미래의 전기, 이제는 직류시대, 무엇이 달라질 것인가?',by:'이순형 연구원장'},
   {s:'12:00',m:30,n:'[신상품 비즈전략] 3세대 태양광발전 · 블랙박스 피지컬유닛 · 지붕일체형 BIPV',by:'박기주'},
   {s:'12:30',m:20,n:'[개발상품보고] 이중화 RSD 태양광 · B형 ELR 멀티12ch+단품형 · 피지컬AI DC IMD',by:'홍기훈'},
@@ -506,7 +506,7 @@ function renderDay(){const n=seoul(),D=DAYS[sel],today=n.d===D.d;
     if(!e.k&&!e.x)order++;
     const tm=e.s?`${e.s}${e.m?`<small>${e.m}분</small>`:''}`:`<span style="font-size:15px;color:var(--sub)">${order}번째</span>`;
     const P=e.p?PLACES[e.p]:null;
-    const pl=P?`<div class="pl"><span>${esc(e.back?'장소 · '+P.s:P.n)}<small>${esc(P.ad.replace('강원특별자치도 ',''))}</small></span>${tbtn(e.p)}</div>`:'';
+    const pl=P?`<div class="pl"><span>${esc((e.back?'장소 · '+P.s:P.n)+(e.rm?' '+e.rm:''))}<small>${esc(P.ad.replace('강원특별자치도 ',''))}</small></span>${tbtn(e.p)}</div>`:'';
     const tp=e.topics?`<div class="topics">${e.topics.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:'';
     return `<div class="ev ${e.k==='soft'?'soft':''} ${isCur?'cur':''} ${past?'past':''}"><div class="tm num">${tm}</div><div><div class="nm">${esc(e.n)}</div>${e.by?`<div class="by">${esc(e.by)}</div>`:''}${tp}${pl}</div></div>`}).join('')}</div>`}
 
