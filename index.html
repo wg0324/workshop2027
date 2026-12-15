@@ -208,10 +208,11 @@ h2 small{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-to
       <em>이동</em>
       <i></i><b><span class="num rt">09:40</span>강릉 사천 백업센터 <small style="font-weight:500;color:var(--sub)">개발·협력사 회의 · 11:40 마침</small></b>
     </div>
+    <div class="acts" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="tmap" data-p="backup"><span class="ti"></span>백업센터 TMAP</button><button data-copy="강원특별자치도 강릉시 사천면 노동리 1067-2 강릉 사천 백업센터">주소 복사</button></div>
   </div>
   <h2>장소 안내</h2>
   <div id="places"></div>
-  <p class="fine">주소와 전화: 강원대학교 공지(해양과학교육원), 한국관광공사 대한민국 구석구석(크림하우스·연곡꾹저구탕), 네이버 지도(연곡유정오리), 강원특별자치도 응급의료기관 현황 · 차로 걸리는 시간은 대표님 일정 기준 · 옛 국립강릉원주대 시설로 2026년 3월 강원대학교로 통합</p>
+  <p class="fine">주소와 전화: 강원대학교 공지(해양과학교육원), 한국관광공사 대한민국 구석구석(크림하우스·연곡꾹저구탕), 네이버 지도(연곡유정오리), 경영본부(강릉 사천 백업센터), 강원특별자치도 응급의료기관 현황 · 차로 걸리는 시간은 대표님 일정 기준 · 옛 국립강릉원주대 시설로 2026년 3월 강원대학교로 통합</p>
 </section>
 
 <style>
@@ -380,7 +381,8 @@ const PLACES={
  guk:{n:'연곡꾹저구탕',s:'연곡꾹저구탕',tag:'1일차 점심 12:10',ad:'강원특별자치도 강릉시 연곡면 진고개로 2679',q:'강원특별자치도 강릉시 연곡면 진고개로 2679',tel:'010-3398-9097',li:['교육원에서 차로 약 5분','민물고기 매운탕에 감자밥과 수제비가 함께 나오는 강릉 향토 음식','곁들임 은어튀김 · 주차 가능']},
  duck:{n:'연곡유정오리',s:'연곡유정오리',tag:'1일차 저녁 만찬 18:30 – 21:00',ad:'강원특별자치도 강릉시 연곡면 성안길 49',q:'강원특별자치도 강릉시 연곡면 성안길 49',tel:'033-662-7770',li:['교육원에서 차로 약 5분 · 18:20 숙소 입구에서 출발','오리로스·주물럭 · 단체 이용 가능']},
  cream:{n:'크림하우스',s:'크림하우스',tag:'2일차 아점 10:00',ad:'강원특별자치도 강릉시 해안로 1173',q:'강원특별자치도 강릉시 해안로 1173',tel:'033-645-1173',li:['교육원 길 건너 바로 앞, 걸어서 이동','대형 베이커리 카페 · 브런치 메뉴, 루프탑','대표 메뉴 눈꽃커피(흑임자 라테) · 09:00–18:00']},
- nam:{n:'3대째 남애횟집',s:'3대째 남애횟집',tag:'2일차 만찬 18:30 · 연구소 주관',ad:'강원특별자치도 양양군 현남면 안남애길 45-3',q:'강원특별자치도 양양군 현남면 안남애길 45-3',tel:'033-671-7265',li:['교육원에서 차로 약 20분 · 18:10 숙소 입구에서 출발','개발·협력사 회의 참석자 만찬 · 생선회']}
+ nam:{n:'3대째 남애횟집',s:'3대째 남애횟집',tag:'2일차 만찬 18:30 · 연구소 주관',ad:'강원특별자치도 양양군 현남면 안남애길 45-3',q:'강원특별자치도 양양군 현남면 안남애길 45-3',tel:'033-671-7265',li:['교육원에서 차로 약 20분 · 18:10 숙소 입구에서 출발','개발·협력사 회의 참석자 만찬 · 생선회']},
+ backup:{n:'강릉 사천 백업센터',s:'백업센터',tag:'3일차 회의 09:40 · 연구소 주관',ad:'강원특별자치도 강릉시 사천면 노동리 1067-2',q:'강원특별자치도 강릉시 사천면 노동리 1067-2',li:['20일 08:30 교육원 체크아웃 후 이동','개발·협력사 회의 09:40 – 11:40','지번 주소라 TMAP에서 위치가 맞는지 한 번 확인해 주세요']},
 };
 const DAYS=[
  {d:'2026-12-18',lab:'1일차',w:'12.18 금',theme:'경영 방향을 함께 공유합니다',span:'11:00 – 21:10',from:'11:00',to:'21:10',ev:[
@@ -425,8 +427,8 @@ const DAYS=[
   {s:'18:30',m:150,n:'만찬 · 3대째 남애횟집',by:'21:00 숙소로 출발',k:'meal'},
   {s:'21:00',m:20,n:'이동 · 숙소로',by:'차로 약 20분',p:'venue',back:true,k:'soft'}]},
  {d:'2026-12-20',lab:'3일차',w:'12.20 일',theme:'개발·협력사 회의 · 연구소 주관',span:'08:30 – 11:40',from:'08:30',to:'11:40',ev:[
-  {s:'08:30',m:70,n:'체크아웃 · 조식 · 이동',k:'soft'},
-  {s:'09:40',m:30,n:'C&D 내부실증 · 공인시험 · 특허',by:'심정욱 · 강릉 사천 백업센터',x:true},
+  {s:'08:30',m:70,n:'체크아웃 · 조식 · 이동',by:'강릉 사천 백업센터로',p:'backup',k:'soft'},
+  {s:'09:40',m:30,n:'C&D 내부실증 · 공인시험 · 특허',by:'심정욱',p:'backup',back:true,x:true},
   {s:'10:10',m:60,n:'[제품별 융합전략] 3대 상품화 VE 전략',by:'박기주',topics:['이중화 RSD + 옵티머','블랙박스 + 피지컬','GEMS'],x:true},
   {s:'11:10',m:30,n:'자유토론',by:'강릉 사천 백업센터 · 11:40 마침',k:'soft'}]}
 ];
@@ -509,8 +511,8 @@ function renderDay(){const n=seoul(),D=DAYS[sel],today=n.d===D.d;
     return `<div class="ev ${e.k==='soft'?'soft':''} ${isCur?'cur':''} ${past?'past':''}"><div class="tm num">${tm}</div><div><div class="nm">${esc(e.n)}</div>${e.by?`<div class="by">${esc(e.by)}</div>`:''}${tp}${pl}</div></div>`}).join('')}</div>`}
 
 // 장소와 연락처
-$('#places').innerHTML=Object.entries(PLACES).map(([k,p])=>`<div class="place"><div class="tg">${p.tag}</div><h3>${p.n}</h3><div class="ad">${p.ad}</div><ul>${p.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="acts">${tbtn(k,'TMAP')}<button data-copy="${esc(p.ad)}">주소 복사</button><a href="tel:${p.tel.replace(/-/g,'')}">전화</a></div></div>`).join('');
-$('#tels').innerHTML=Object.values(PLACES).map(p=>`<div class="row"><div><b>${p.n}</b><small class="num">${p.tel}</small></div><a href="tel:${p.tel.replace(/-/g,'')}">전화</a></div>`).join('');
+$('#places').innerHTML=Object.entries(PLACES).map(([k,p])=>`<div class="place"><div class="tg">${p.tag}</div><h3>${p.n}</h3><div class="ad">${p.ad}</div><ul>${p.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="acts"${p.tel?'':' style="grid-template-columns:repeat(2,minmax(0,1fr))"'}>${tbtn(k,'TMAP')}<button data-copy="${esc(p.ad)}">주소 복사</button>${p.tel?`<a href="tel:${p.tel.replace(/-/g,'')}">전화</a>`:''}</div></div>`).join('');
+$('#tels').innerHTML=Object.values(PLACES).filter(p=>p.tel).map(p=>`<div class="row"><div><b>${p.n}</b><small class="num">${p.tel}</small></div><a href="tel:${p.tel.replace(/-/g,'')}">전화</a></div>`).join('');
 if(HOST_TEL){$('#hostTel').textContent=HOST_TEL+' · 일정·이동·객실 등 무엇이든 편하게 말씀해 주십시오';const hb=$('#hostBtn');hb.href='tel:'+HOST_TEL.replace(/-/g,'');hb.hidden=false}
 {let h='';DAYS.forEach(D=>{let o=0;D.ev.forEach(e=>{if(e.k||e.x||e.hd)return;o++;h+=`<div class="row"><div><b>${esc(e.n)}</b><small>${D.lab} ${o}번째 · ${esc(e.by)}</small></div></div>`})});$('#spk').innerHTML=h}
 
