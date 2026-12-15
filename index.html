@@ -29,6 +29,8 @@ body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Noto Sans 
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
 .wrap{max-width:560px;margin:0 auto;background:var(--paper);min-height:100vh;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sg{display:inline-block;max-width:100%}
+body span.sg,body span.sgw{font-size:inherit;color:inherit;line-height:inherit;font-weight:inherit;padding:0;border:0;background:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -115,7 +117,7 @@ h2 small{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-to
 .tmap svg{width:14px;height:14px}
 .evh{padding:16px 16px 12px;background:var(--bg);border-top:2px solid var(--navy)}.evh b{display:block;font-size:15px;color:var(--navy)}.evh small{display:block;margin-top:4px;font-size:13px;line-height:1.5;color:var(--sub)}
 .topics{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.topics span{font-size:13px;padding:4px 10px;border-radius:20px;border:1px solid var(--line);background:var(--card)}
+.topics>span{font-size:13px;padding:4px 10px;border-radius:20px;border:1px solid var(--line);background:var(--card)}
 .fine{font-size:13px;color:var(--sub);margin:12px 6px 0;line-height:1.6}
 .inst{display:none;align-items:center;gap:14px;margin:18px 0 0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
 .inst.on{display:flex}
@@ -312,7 +314,9 @@ h2 small{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-to
 .my.on{display:block}
 .my .k{font-size:13px;font-weight:700;color:var(--live)}
 .my .no{font-size:44px;font-weight:900;letter-spacing:-.03em;line-height:1.1;margin-top:2px}
-.my .no small{font-size:16px;font-weight:700;color:var(--sub);letter-spacing:0;margin-left:8px}
+.my .no{white-space:nowrap}
+.my .no.mv{font-size:min(44px,10vw)}
+.my .no small{display:block;white-space:normal;font-size:16px;font-weight:700;color:var(--sub);letter-spacing:0;margin-top:4px}
 .my .mt{font-size:14px;color:var(--sub);margin-top:4px}
 .my .x{background:none;border:0;color:var(--sub);font:500 13px/1 inherit;padding:10px 0 0;cursor:pointer;text-decoration:underline}
 .fl{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 18px;margin-bottom:12px}
@@ -373,6 +377,32 @@ nav button.on{color:var(--navy);font-weight:700}
 
 <script>
 {
+// 줄바꿈 정리: ' · '로 나뉜 덩어리는 중간에서 끊지 않고 통째로 다음 줄로 · 번지·호실·'약 5분'은 붙여 씀
+const NB=t=>t.replace(/(\S(?:로|길|리|동))\s(\d)/g,'$1 $2').replace(/(약|각)\s(\d)/g,'$1 $2');
+const SKIP='.sg,.sgw,.topics,script,style,textarea,button,nav,svg,title';
+function tidyNode(tn){const p=tn.parentNode;if(!p||p.nodeType!==1||p.closest(SKIP))return;
+  const t=NB(tn.data),parts=t.split(' · ');
+  // 작은 글씨의 짧은 덧붙임(예: 사천면 해안로 1166)은 한 덩어리로
+  const whole=parts.length<2&&p.tagName==='SMALL'&&t.trim().length>0&&t.trim().length<=24;
+  if(parts.length<2&&!whole){if(t!==tn.data)tn.data=t;return}
+  const flex=/flex|grid/.test(getComputedStyle(p).display);
+  const box=flex?Object.assign(document.createElement('span'),{className:'sgw'}):document.createDocumentFragment();
+  const last=parts.length-1;
+  parts.forEach((x,i)=>{let lead='',tail='';
+    if(i===0){const m=x.match(/^\s+/);if(m){lead=m[0];x=x.slice(lead.length)}}
+    if(i===last){const m=x.match(/\s+$/);if(m){tail=m[0];x=x.slice(0,-tail.length)}}
+    if(lead)box.append(lead);if(i)box.append(' ');
+    const v=x+(i<last?'\u00a0·':'');
+    if(x.trim()){const sp=document.createElement('span');sp.className='sg';sp.textContent=v;box.append(sp)}else box.append(v);
+    if(tail)box.append(tail)});
+  p.replaceChild(box,tn)}
+const tidy=r=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),a=[];while(w.nextNode())a.push(w.currentNode);a.forEach(tidyNode)};
+new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(n=>n.nodeType===3?tidyNode(n):n.nodeType===1&&tidy(n))}).observe(document.body,{childList:true,subtree:true});
+tidy(document.body);
+}
+</script>
+<script>
+{
 // 행사 총괄 연락처: 번호를 넣으면 연락처 탭에 전화 버튼이 생깁니다 (예: '010-0000-0000')
 const HOST_TEL='010-5025-5522';
 
@@ -382,7 +412,7 @@ const PLACES={
  duck:{n:'연곡유정오리',s:'연곡유정오리',tag:'1일차 저녁 만찬 18:30 – 21:00',ad:'강원특별자치도 강릉시 연곡면 성안길 49',q:'강원특별자치도 강릉시 연곡면 성안길 49',tel:'033-662-7770',li:['교육원에서 차로 약 5분 · 18:20 숙소 입구에서 출발','오리로스·주물럭 · 단체 이용 가능']},
  cream:{n:'크림하우스',s:'크림하우스',tag:'2일차 아점 10:00',ad:'강원특별자치도 강릉시 해안로 1173',q:'강원특별자치도 강릉시 해안로 1173',tel:'033-645-1173',li:['교육원 길 건너 바로 앞, 걸어서 이동','대형 베이커리 카페 · 브런치 메뉴, 루프탑','대표 메뉴 눈꽃커피(흑임자 라테) · 09:00–18:00']},
  nam:{n:'3대째 남애횟집',s:'3대째 남애횟집',tag:'2일차 만찬 18:30 · 연구소 주관',ad:'강원특별자치도 양양군 현남면 안남애길 45-3',q:'강원특별자치도 양양군 현남면 안남애길 45-3',tel:'033-671-7265',li:['교육원에서 차로 약 20분 · 18:10 숙소 입구에서 출발','개발·협력사 회의 참석자 만찬 · 생선회']},
- backup:{n:'강릉 사천 백업센터',s:'백업센터',tag:'3일차 회의 09:40 · 연구소 주관',ad:'강원특별자치도 강릉시 사천면 노동리 1067-2',q:'강원특별자치도 강릉시 사천면 노동리 1067-2',li:['20일 08:30 교육원 체크아웃 후 이동','개발·협력사 회의 09:40 – 11:40','지번 주소라 TMAP에서 위치가 맞는지 한 번 확인해 주세요']},
+ backup:{n:'강릉 사천 백업센터',s:'백업센터',tag:'3일차 회의 09:40 · 연구소 주관',ad:'강원특별자치도 강릉시 사천면 노동리 1067-2',q:'강원특별자치도 강릉시 사천면 노동리 1067-2',li:['20일 08:30 교육원 체크아웃 후 이동','개발·협력사 회의 09:40 – 11:40','지번 주소라 TMAP 위치를 미리 확인해 주세요']},
 };
 const DAYS=[
  {d:'2026-12-18',lab:'1일차',w:'12.18 금',theme:'경영 방향을 함께 공유합니다',span:'11:00 – 21:10',from:'11:00',to:'21:10',ev:[
@@ -506,7 +536,7 @@ function renderDay(){const n=seoul(),D=DAYS[sel],today=n.d===D.d;
     if(!e.k&&!e.x)order++;
     const tm=e.s?`${e.s}${e.m?`<small>${e.m}분</small>`:''}`:`<span style="font-size:15px;color:var(--sub)">${order}번째</span>`;
     const P=e.p?PLACES[e.p]:null;
-    const pl=P?`<div class="pl"><span>${esc((e.back?'장소 · '+P.s:P.n)+(e.rm?' '+e.rm:''))}<small>${esc(P.ad.replace('강원특별자치도 ',''))}</small></span>${tbtn(e.p)}</div>`:'';
+    const pl=P?`<div class="pl"><span>${esc(e.rm||(e.back?P.s:P.n))}${e.rm?`<small>${esc(P.s)}</small>`:''}<small>${esc(P.ad.replace('강원특별자치도 ',''))}</small></span>${tbtn(e.p)}</div>`:'';
     const tp=e.topics?`<div class="topics">${e.topics.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:'';
     return `<div class="ev ${e.k==='soft'?'soft':''} ${isCur?'cur':''} ${past?'past':''}"><div class="tm num">${tm}</div><div><div class="nm">${esc(e.n)}</div>${e.by?`<div class="by">${esc(e.by)}</div>`:''}${tp}${pl}</div></div>`}).join('')}</div>`}
 
@@ -544,7 +574,7 @@ function showMine(q,save){const R=findRoom(q),box=$('#rmMy');if(!R){box.classLis
   else if(R.nostay)h=`<div class="k">${esc(R.q)} 님</div><div class="mt">1일차(18일)만 참석하시고 숙박 없이 당일 복귀하십니다</div>`;
   else if(R.out)h=`<div class="k">${esc(R.q)} 님</div><div class="mt">별도 숙소로 따로 안내드립니다</div>`;
   else if(R.a&&R.b&&R.a.n===R.b.n)h=`<div class="k">${esc(R.q)} 님의 객실 · 18~19일 밤</div><div class="no">${R.a.n}호<small>${R.a.f} · ${R.a.t} · 2박</small></div><div class="mt">18일 밤 · ${mates(R.a.w)}</div><div class="mt">19일 밤 · ${mates(R.b.w)}</div>`;
-  else if(R.a&&R.b)h=`<div class="k">${esc(R.q)} 님은 19일에 방을 옮깁니다</div><div class="no">${R.a.n}호 → ${R.b.n}호<small>18일 밤 ${R.a.f} · 19일 밤 ${R.b.f}</small></div><div class="mt">18일 밤 · ${mates(R.a.w)}</div><div class="mt">19일 밤 · ${mates(R.b.w)} · 19일 체크아웃 때 짐을 옮겨 주십시오</div>`;
+  else if(R.a&&R.b)h=`<div class="k">${esc(R.q)} 님은 19일에 방을 옮깁니다</div><div class="no mv">${R.a.n}호 → ${R.b.n}호<small>18일 밤 ${R.a.f} · 19일 밤 ${R.b.f}</small></div><div class="mt">18일 밤 · ${mates(R.a.w)}</div><div class="mt">19일 밤 · ${mates(R.b.w)} · 19일 체크아웃 때 짐을 옮겨 주십시오</div>`;
   else if(R.a)h=`<div class="k">${esc(R.q)} 님의 객실</div><div class="no">${R.a.n}호<small>${R.a.f} · ${R.a.t}</small></div><div class="mt">${mates(R.a.w)}</div>`;
   else h=`<div class="k">${esc(R.q)} 님의 객실 · 19일 밤 (3일차)</div><div class="no">${R.b.n}호<small>${R.b.f} · ${R.b.t} · 20일 체크아웃</small></div><div class="mt">${mates(R.b.w)}</div>`;
   h+='<button class="x" id="rmClear">다른 이름으로 찾기</button>';
