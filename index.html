@@ -526,18 +526,20 @@ if(HOST_TEL){$('#hostTel').textContent=HOST_TEL+' · 일정·이동·객실 등 
 // 객실 배정 (연락처 등 개인정보는 넣지 않음)
 const ROOMS=[
  {f:'3층',r:[['306','더블',['신항용']],['307','더블',['조일환']],['309','더블',['박두성']],['310','더블',['배민혁','권순목']],['311','더블',['황종웅']]]},
- {f:'2층',r:[['207','온돌',['홍석재']],['208','온돌',['강소희','구본희']],['209','트윈',['홍기훈'],['홍기훈']],['210','온돌',['박희정']],['211','더블',['우승']],['212','온돌',['오세영'],['박이락','류인기']],['213','트윈',['주광희']],['214','온돌',['심정욱','허명석'],['심정욱','허명석']],['215','온돌',['김희섭'],['김희섭']]]},
- {f:'1층',r:[['115','온돌',['박정선','최용석']],['116','온돌',['박재성']],['118','온돌',['최현용','오경만']],['119','온돌',['박지희','이성진'],['이성진']]]}];
+ {f:'2층',r:[['207','온돌',['홍석재']],['208','온돌',['강소희','구본희']],['209','트윈',['허명석'],['허명석']],['210','온돌',['박희정']],['211','더블',['우승']],['212','온돌',['오세영'],['박이락','류인기']],['213','트윈',['주광희']],['214','온돌',['심정욱'],['심정욱','홍기훈']],['215','온돌',['김희섭'],['김희섭']]]},
+ {f:'1층',r:[['115','온돌',['박정선','최용석']],['116','온돌',['홍기훈']],['118','온돌',['최현용','오경만']],['119','온돌',['박지희','이성진'],['이성진']]]}];
 const OUTSIDE=['박기주','이순형'];
+const NOSTAY=['박재성']; // 1일차만 참석 · 숙박 없음
 const DAY3=['박이락','류인기']; // 3일차에만 오는 분 · 이름을 ( )로 표시
 const nm=x=>DAY3.includes(x)?`(${esc(x)})`:esc(x);
 function renderRooms(hit){$('#floors').innerHTML=ROOMS.map(F=>`<div class="fl"><h3>${F.f}</h3>${F.r.map(([n,t,w,w19])=>`<div class="rm ${(w.includes(hit)||(w19||[]).includes(hit))?'hit':''}" id="rm${n}"><div class="n">${n}</div><div><div class="w">${w.map(esc).join(' · ')}${w19?'<span class="two">2박</span>':''}</div>${w19?`<div class="n19">19일 밤 · ${w19.map(nm).join(' · ')}</div>`:''}<div class="t">${t}${w19?' · 20일 체크아웃':''}</div></div></div>`).join('')}</div>`).join('')}
 function findRoom(q){q=(q||'').replace(/\s/g,'');if(!q)return null;let a=null,b=null;
   for(const F of ROOMS)for(const [n,t,w,w19] of F.r){if(w.includes(q))a={n,t,f:F.f,w,two:!!w19};if(w19&&w19.includes(q))b={n,t,f:F.f,w:w19}}
-  if(a||b)return{q,a,b,n:(a||b).n};if(OUTSIDE.includes(q))return{out:true,q};return{none:true,q}}
+  if(a||b)return{q,a,b,n:(a||b).n};if(OUTSIDE.includes(q))return{out:true,q};if(NOSTAY.includes(q))return{nostay:true,q};return{none:true,q}}
 function showMine(q,save){const R=findRoom(q),box=$('#rmMy');if(!R){box.classList.remove('on');renderRooms();return}
   let h='';const mates=(w)=>{const m=w.filter(x=>x!==R.q);return m.length?'같은 방 · '+m.map(nm).join(', '):'1인실'};
   if(R.none)h=`<div class="k">찾지 못했습니다</div><div class="mt">${esc(R.q)} 님의 객실 정보가 없습니다 · 연락처 탭의 행사 총괄에게 문의해 주십시오</div>`;
+  else if(R.nostay)h=`<div class="k">${esc(R.q)} 님</div><div class="mt">1일차(18일)만 참석하시고 숙박 없이 당일 복귀하십니다</div>`;
   else if(R.out)h=`<div class="k">${esc(R.q)} 님</div><div class="mt">별도 숙소로 따로 안내드립니다</div>`;
   else if(R.a&&R.b&&R.a.n===R.b.n)h=`<div class="k">${esc(R.q)} 님의 객실 · 18~19일 밤</div><div class="no">${R.a.n}호<small>${R.a.f} · ${R.a.t} · 2박</small></div><div class="mt">18일 밤 · ${mates(R.a.w)}</div><div class="mt">19일 밤 · ${mates(R.b.w)}</div>`;
   else if(R.a&&R.b)h=`<div class="k">${esc(R.q)} 님은 19일에 방을 옮깁니다</div><div class="no">${R.a.n}호 → ${R.b.n}호<small>18일 밤 ${R.a.f} · 19일 밤 ${R.b.f}</small></div><div class="mt">18일 밤 · ${mates(R.a.w)}</div><div class="mt">19일 밤 · ${mates(R.b.w)} · 19일 체크아웃 때 짐을 옮겨 주십시오</div>`;
