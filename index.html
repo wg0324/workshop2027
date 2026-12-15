@@ -86,6 +86,25 @@ header::after{content:"";position:absolute;inset:auto -20% -60% 30%;height:220px
 .nx b{font-weight:700}
 </style>
 <section class="live" id="live" aria-live="polite"></section>
+<style>
+.upd{margin:14px 16px 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px 16px;box-shadow:0 1px 3px rgba(15,37,80,.06)}
+.upd[hidden]{display:none}
+.uh{display:flex;align-items:center;gap:8px}
+.ub{font-size:12px;font-weight:800;color:#fff;background:var(--live);border-radius:999px;padding:3px 9px;letter-spacing:.02em}
+.ud{font-size:13px;font-weight:700;color:var(--sub)}
+.ut{display:block;font-size:17px;font-weight:900;line-height:1.4;margin:10px 0 10px;letter-spacing:-.01em}
+.upd ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.upd li{display:flex;gap:10px;font-size:14px;line-height:1.5}
+.upd li em{flex:none;font-style:normal;font-size:12px;font-weight:800;color:var(--navy);background:var(--livebg);border-radius:6px;padding:1px 7px;align-self:flex-start;margin-top:1px}
+.um{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--livebg)}
+.um small{display:block;font-size:12px;font-weight:800;color:var(--live);margin-bottom:3px}
+.um b{font-size:15px;font-weight:800;line-height:1.45}
+.ua{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.ua button{font:inherit;font-size:15px;font-weight:800;border-radius:12px;padding:11px 8px;border:0;cursor:pointer}
+.ua .go{background:var(--deep);color:#fff}
+.ua .ok{background:var(--paper);color:var(--ink)}
+</style>
+<section class="upd" id="upd" hidden aria-live="polite"></section>
 
 <style>
 .tab{display:none;padding:8px 16px 8px}.tab.on{display:block}
@@ -568,6 +587,7 @@ function renderRooms(hit){$('#floors').innerHTML=ROOMS.map(F=>`<div class="fl"><
 function findRoom(q){q=(q||'').replace(/\s/g,'');if(!q)return null;let a=null,b=null;
   for(const F of ROOMS)for(const [n,t,w,w19] of F.r){if(w.includes(q))a={n,t,f:F.f,w,two:!!w19};if(w19&&w19.includes(q))b={n,t,f:F.f,w:w19}}
   if(a||b)return{q,a,b,n:(a||b).n};if(OUTSIDE.includes(q))return{out:true,q};if(NOSTAY.includes(q))return{nostay:true,q};return{none:true,q}}
+const snap=R=>R?[R.a?R.a.n+':'+R.a.w.join(','):'',R.b?R.b.n+':'+R.b.w.join(','):'',R.out?'out':'',R.nostay?'ns':''].join('|'):'';
 function showMine(q,save){const R=findRoom(q),box=$('#rmMy');if(!R){box.classList.remove('on');renderRooms();return}
   let h='';const mates=(w)=>{const m=w.filter(x=>x!==R.q);return m.length?'같은 방 · '+m.map(nm).join(', '):'1인실'};
   if(R.none)h=`<div class="k">찾지 못했습니다</div><div class="mt">${esc(R.q)} 님의 객실 정보가 없습니다 · 연락처 탭의 행사 총괄에게 문의해 주십시오</div>`;
@@ -579,7 +599,7 @@ function showMine(q,save){const R=findRoom(q),box=$('#rmMy');if(!R){box.classLis
   else h=`<div class="k">${esc(R.q)} 님의 객실 · 19일 밤 (3일차)</div><div class="no">${R.b.n}호<small>${R.b.f} · ${R.b.t} · 20일 체크아웃</small></div><div class="mt">${mates(R.b.w)}</div>`;
   h+='<button class="x" id="rmClear">다른 이름으로 찾기</button>';
   box.innerHTML=h;box.classList.add('on');renderRooms(R.q);
-  if(save&&!R.none){try{localStorage.setItem('ws27-me',R.q)}catch(e){}}
+  if(save&&!R.none){try{localStorage.setItem('ws27-me',R.q);localStorage.setItem('ws27-snap',JSON.stringify({q:R.q,s:snap(R)}))}catch(e){}}
   $('#rmClear').onclick=()=>{try{localStorage.removeItem('ws27-me')}catch(e){}$('#rmq').value='';box.classList.remove('on');renderRooms();$('#rmq').focus()};
   if(R.n){const el=$('#rm'+R.n);if(el&&save)el.scrollIntoView({block:'center',behavior:'smooth'})}}
 $('#rmGo').onclick=()=>showMine($('#rmq').value,true);
@@ -596,6 +616,30 @@ renderLive();renderDay();show(location.hash.slice(1));
 setInterval(()=>{renderLive()},1000);
 setInterval(()=>{if($('#t-plan.on'))renderDay()},30000);
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){renderLive();renderDay()}});
+
+// 변경 안내: 마지막으로 연 뒤 바뀐 내용을 맨 위에 한 번 보여 줌 · 내 이름으로 찾은 객실이 바뀌면 따로 알려 줌
+{const U={id:'1215',d:'12.15(화)',t:'일정과 숙소 배정이 변경되었습니다',
+  li:[['일정','대표님 최종본 반영 · 2일차 발표 11:20 시작 · 15:50 종료'],['숙소','1인실을 늘리면서 일부 객실이 바뀌었습니다'],['장소','발표장 교육동 102호 · 20일 강릉 사천 백업센터 추가']],
+  rm:['박재성','허명석','심정욱','홍기훈','주광희','최현용','오경만','최용석','박정선','홍석재']};
+ let seen=null,me=null,sn=null;try{seen=localStorage.getItem('ws27-upd');me=localStorage.getItem('ws27-me');sn=JSON.parse(localStorage.getItem('ws27-snap')||'null')}catch(e){}
+ const R=me?findRoom(me):null,ok=R&&!R.none,cur=ok?snap(R):'';
+ const mine=ok&&(sn&&sn.q===me?sn.s!==cur:seen!==U.id&&U.rm.includes(me));
+ const desc=R=>{if(R.nostay)return '숙박 없음 · 1일차만 참석';if(R.out)return '별도 숙소 · 따로 안내드립니다';
+   const m=w=>{const o=w.filter(x=>x!==R.q);return o.length?o.join(' · ')+' 님과 같은 방':'1인실'};
+   if(R.a&&R.b&&R.a.n!==R.b.n)return `18일 ${R.a.n}호 → 19일 ${R.b.n}호 · 19일 밤 ${m(R.b.w)}`;
+   if(R.a)return `${R.a.n}호 · ${m(R.a.w)}`;return `19일 밤 ${R.b.n}호 · ${m(R.b.w)}`};
+ const box=$('#upd'),all=seen!==U.id;
+ if(all||mine){
+  let h=`<div class="uh"><span class="ub">업데이트</span><span class="ud">${all?U.d:'객실'}</span></div>`;
+  h+=`<b class="ut">${all?U.t:esc(me)+' 님의 객실 배정이 바뀌었습니다'}</b>`;
+  if(all)h+='<ul>'+U.li.map(([k,v])=>`<li><em>${k}</em><span>${esc(v)}</span></li>`).join('')+'</ul>';
+  if(mine)h+=`<div class="um"><small>${esc(me)} 님 객실 · 지금 배정</small><b>${esc(desc(R))}</b></div>`;
+  h+=`<div class="ua"><button class="go" type="button">${me?'내 객실 보기':'내 객실 찾기'}</button><button class="ok" type="button">확인</button></div>`;
+  box.innerHTML=h;box.hidden=false;
+  const done=()=>{box.hidden=true;try{localStorage.setItem('ws27-upd',U.id);if(ok)localStorage.setItem('ws27-snap',JSON.stringify({q:me,s:cur}))}catch(e){}};
+  box.querySelector('.ok').onclick=done;
+  box.querySelector('.go').onclick=()=>{done();show('room');scrollTo(0,0);if(!me)setTimeout(()=>$('#rmq').focus(),50)};
+ }}
 
 // 앱으로 설치: 안드로이드는 브라우저 설치 창을 바로 띄우고, 아이폰은 방법을 안내
 {const ua=navigator.userAgent,isIOS=/iphone|ipad|ipod/i.test(ua),isAnd=/android/i.test(ua);
