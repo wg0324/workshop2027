@@ -1,5 +1,5 @@
 // 통신이 약한 곳에서도 열리도록 앱 화면을 휴대폰에 저장해 둠
-const CACHE = "ws27-gh50";
+const CACHE = "ws27-gh51";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -32,7 +32,7 @@ self.addEventListener("push", e => {
   const title = n.title || d.title || "2027 사업계획 워크숍";
   const body = n.body || d.body || "앱에서 새 안내를 확인해 주세요";
   const url = d.url || (j.fcmOptions && j.fcmOptions.link) || "./";
-  e.waitUntil(self.registration.showNotification(title, { body, icon: "icon-192.png", badge: "icon-192.png", tag: "ws27", renotify: true, data: { url } }));
+  e.waitUntil(self.registration.showNotification(title, { body, icon: "icon-192.png", badge: "badge-96.png", tag: "ws27", renotify: true, data: { url } }));
 });
 self.addEventListener("notificationclick", e => {
   e.notification.close();
