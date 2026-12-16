@@ -656,13 +656,18 @@ addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'
  const showTok=async()=>{if(!test)return;try{const L=await load(),tk=await L.token(await reg());
    box.insertAdjacentHTML('beforeend',`<div class="tok">토큰 · ${esc(tk.slice(0,24))}…</div><div class="ua"><button class="go" type="button" id="pkCopy">토큰 복사</button><button class="ok" type="button" id="pkClose">닫기</button></div>`);
    $('#pkCopy').onclick=()=>{try{navigator.clipboard.writeText(tk).then(()=>toast('토큰을 복사했습니다'))}catch(e){toast('복사하지 못했습니다')}};$('#pkClose').onclick=()=>box.hidden=true}catch(e){box.insertAdjacentHTML('beforeend',`<div class="tok">토큰을 받지 못했습니다 · ${esc(String(e&&e.message||e))}</div>`)}};
- const on=async()=>{const b=box.querySelector('.go');if(b){b.disabled=true;b.textContent='켜는 중…'}
-   try{const r=await Notification.requestPermission();
-     if(r!=='granted'){card('알림이 꺼져 있습니다','휴대폰 설정에서 이 앱(또는 브라우저)의 알림을 허용해 주세요');return}
-     const L=await load();if(!(await L.supported()))throw new Error('이 휴대폰에서는 알림을 받을 수 없습니다');
-     await L.token(await reg());toast('알림이 켜졌습니다');
+ const T=(pr,ms,step)=>Promise.race([pr,new Promise((_,no)=>setTimeout(()=>no(new Error(step+' 단계에서 응답이 없습니다')),ms))]);
+ const on=async()=>{const b=box.querySelector('.go');const st=t=>{if(b){b.disabled=true;b.textContent=t}};let step='';
+   try{step='1 · 알림 허용';st('허용 확인 중…');
+     const r=Notification.permission==='granted'?'granted':await T(Notification.requestPermission(),45000,step);
+     if(r!=='granted'){card('알림이 꺼져 있습니다','휴대폰 설정에서 이 앱(또는 브라우저)의 알림을 허용해 주세요 · 상태 '+esc(r));return}
+     step='2 · 앱 준비';st('앱 준비 중…');const R=await T(reg(),15000,step);
+     step='3 · 알림 모듈';st('불러오는 중…');const L=await T(load(),20000,step);if(!(await L.supported()))throw new Error('이 휴대폰에서는 알림을 받을 수 없습니다');
+     step='4 · 구글 연결';st('연결 중…');await T(L.token(R),30000,step);toast('알림이 켜졌습니다');
      if(test){card('알림이 켜졌습니다','Firebase 콘솔의 테스트 메시지에 아래 토큰을 넣어 보내 보세요');showTok()}else box.hidden=true;
-   }catch(e){card('알림을 켜지 못했습니다',esc(String(e&&e.message||e))+' · 잠시 뒤 다시 시도해 주세요','<div class="ua"><button class="go" type="button">다시 시도</button><button class="ok" type="button">닫기</button></div>');box.querySelector('.go').onclick=on;box.querySelector('.ok').onclick=()=>box.hidden=true}};
+   }catch(e){const m=String(e&&e.message||e);
+     const hint=step.startsWith('1')?' · 화면에 알림 허용 창이 떴는지 확인해 주세요 · 창이 없었다면 크롬 ⋮ → 설정 → 사이트 설정 → 알림에서 이 주소를 허용해 주세요':'';
+     card('알림을 켜지 못했습니다',esc(step)+' · '+esc(m)+hint+(test?' · 권한 상태 '+esc(Notification.permission):''),'<div class="ua"><button class="go" type="button">다시 시도</button><button class="ok" type="button">닫기</button></div>');box.querySelector('.go').onclick=on;box.querySelector('.ok').onclick=()=>box.hidden=true}};
  const ask=()=>{card('알림 받기','일정·숙소가 바뀌면 바로 알려 드립니다','<div class="ua"><button class="go" type="button">알림 켜기</button><button class="ok" type="button">나중에</button></div>');
    box.querySelector('.go').onclick=on;box.querySelector('.ok').onclick=()=>{box.hidden=true;try{sessionStorage.setItem('ws27-pushlater','1')}catch(e){}}};
  const start=()=>{if(!has)return;
