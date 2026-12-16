@@ -658,7 +658,9 @@ addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'
    $('#pkCopy').onclick=()=>{try{navigator.clipboard.writeText(tk).then(()=>toast('토큰을 복사했습니다'))}catch(e){toast('복사하지 못했습니다')}};$('#pkClose').onclick=()=>box.hidden=true}catch(e){box.insertAdjacentHTML('beforeend',`<div class="tok">토큰을 받지 못했습니다 · ${esc(String(e&&e.message||e))}</div>`)}};
  const isSam=/SamsungBrowser/i.test(navigator.userAgent),fromSam=/[?&]from=sam/.test(location.search);
  const doneCard=()=>{card('알림이 켜졌습니다','이제 크롬은 닫고 원래 앱을 쓰시면 됩니다 · 알림은 크롬을 통해 옵니다','<div class="ua" style="grid-template-columns:1fr"><button class="go" type="button">확인</button></div>');box.querySelector('.go').onclick=()=>box.hidden=true};
- const toChrome=()=>{location.href='intent://'+location.host+location.pathname+(test?'?push=1&from=sam':'?from=sam')+'#Intent;scheme=https;package=com.android.chrome;end'};
+ const toChrome=()=>{try{localStorage.setItem('ws27-viachrome','1')}catch(e){}
+   const back=()=>{if(document.visibilityState==='visible'){box.hidden=true;document.removeEventListener('visibilitychange',back)}};setTimeout(()=>document.addEventListener('visibilitychange',back),300);
+   location.href='intent://'+location.host+location.pathname+(test?'?push=1&from=sam':'?from=sam')+'#Intent;scheme=https;package=com.android.chrome;end'};
  const samCard=()=>{card('삼성 브라우저에서는 알림을 켤 수 없습니다','크롬에서 이 앱을 열어 알림을 켜 주세요 · 일정과 객실 확인은 지금 앱 그대로 쓰시면 됩니다','<div class="ua"><button class="go" type="button">크롬에서 열기</button><button class="ok" type="button">주소 복사</button></div>');box.querySelector('.go').onclick=toChrome;box.querySelector('.ok').onclick=()=>copy(location.origin+location.pathname)};
  const T=(pr,ms,step)=>Promise.race([pr,new Promise((_,no)=>setTimeout(()=>no(new Error(step+' 단계에서 응답이 없습니다')),ms))]);
  const on=async()=>{const b=box.querySelector('.go');const st=t=>{if(b){b.disabled=true;b.textContent=t}};let step='';
@@ -678,6 +680,7 @@ addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'
  const start=()=>{if(!has)return;
    if(Notification.permission==='granted'){load().then(L=>L.supported().then(ok=>ok&&reg().then(r=>L.token(r)))).catch(()=>{});if(test){card('알림이 켜져 있습니다','시험용 토큰입니다');showTok()}else if(fromSam)doneCard();return}
    if(!(ALL||test))return;
+   let via=null;try{via=localStorage.getItem('ws27-viachrome')}catch(e){}if(isSam&&via&&!test)return; // 이미 크롬으로 넘겨 알림을 켠 삼성 브라우저 앱은 다시 묻지 않음
    if(Notification.permission==='denied'){if(test)card('알림이 꺼져 있습니다','휴대폰 설정에서 이 앱(또는 브라우저)의 알림을 허용해 주세요');return}
    let later=null;try{later=sessionStorage.getItem('ws27-pushlater')}catch(e){}if(!later||test)ask()};
  // 설치된 앱에서 시험 모드 켜기: 상단 SMART POWER 로고를 다섯 번 누름
