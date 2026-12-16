@@ -646,7 +646,7 @@ addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'
  }}
 
 // 휴대폰 알림 받기 (Firebase 클라우드 메시징) · ALL=false 동안은 시험 모드에서만 보임
-{const ALL=false;
+{const ALL=true;
  const box=$('#push');let test=false;
  try{if(/[?&]push=1/.test(location.search))localStorage.setItem('ws27-pushtest','1');test=localStorage.getItem('ws27-pushtest')==='1'}catch(e){}
  const has='Notification' in window&&'serviceWorker' in navigator&&'PushManager' in window&&!inFrame;
