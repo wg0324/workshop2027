@@ -629,8 +629,9 @@ addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'
    const m=w=>{const o=w.filter(x=>x!==R.q);return o.length?o.join(' · ')+' 님과 같은 방':'1인실'};
    if(R.a&&R.b&&R.a.n!==R.b.n)return `18일 ${R.a.n}호 → 19일 ${R.b.n}호 · 19일 밤 ${m(R.b.w)}`;
    if(R.a)return `${R.a.n}호 · ${m(R.a.w)}`;return `19일 밤 ${R.b.n}호 · ${m(R.b.w)}`};
+ const ON=false; // 변경 안내 배너 사용 여부 (12.16 석재님 요청으로 끔)
  const box=$('#upd'),all=seen!==U.id;
- if(all||mine){
+ if(ON&&(all||mine)){
   let h=`<div class="uh"><span class="ub">업데이트</span><span class="ud">${all?U.d:'객실'}</span></div>`;
   h+=`<b class="ut">${all?U.t:esc(me)+' 님의 객실 배정이 바뀌었습니다'}</b>`;
   if(all)h+='<ul>'+U.li.map(([k,v])=>`<li><em>${k}</em><span>${esc(v)}</span></li>`).join('')+'</ul>';
