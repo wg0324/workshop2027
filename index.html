@@ -534,7 +534,7 @@ const DAYS=[
   {s:'13:10',m:20,n:'AI 에이전트와 방향성',by:'홍석재 팀장',deck:'aiagent'},
   {s:'13:30',m:20,n:'AI 에이전트와 기본 영업승인 절차의 개선',by:'주광희 실장'},
   {s:'13:50',m:20,n:'바이럴 마케팅 전략 · 세렌디피티 키링 마케팅 전략',by:'강소희 팀장'},
-  {s:'14:10',m:20,n:'지붕일체형 기술의 방향성과 표준화',by:'최현용 실장'},
+  {s:'14:10',m:20,n:'지붕일체형 기술의 방향성과 표준화',by:'최현용 실장',deck:'bipv'},
   {s:'14:30',m:20,n:'휴식',k:'soft'},
   {s:'14:50',m:20,n:'하이엔드 2027년 스마트파워 기술과 품질혁신 서비스',by:'허명석 전무',deck:'quality'},
   {s:'15:10',m:40,n:'2027년 영업부문 4대 지표 · 파트너운영 / 직영영업',by:'황종웅 이사 · 주광희 실장 (각 20분)'},
@@ -561,7 +561,8 @@ const DECKS={
   fusion:{t:'2027년 차세대 융합기술 종합 방향성 보고',by:'연구소 · 2일차 16:00',n:10},
   quality:{t:'2027년 하이엔드 스마트파워 기술과 품질혁신 서비스',by:'허명석 전무 · 2일차 14:50',n:30,v:2},
   aiagent:{t:'“다시 해!” 엑셀에서 AI까지, 10년 동안 바뀌지 않은 한 가지',by:'홍석재 팀장 · 2일차 13:10',n:19},
-  coo:{t:'스마트파워 경영본부 2027년 경영계획',by:'배민혁 상무 · 1일차 13:20',n:18}};
+  coo:{t:'스마트파워 경영본부 2027년 경영계획',by:'배민혁 상무 · 1일차 13:20',n:18},
+  bipv:{t:'스마트파워 지붕일체형 BIPV 시스템 종합 기술분석',by:'최현용 실장 · 2일차 14:10',n:16}};
 const toM=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
 function seoul(){const p={};new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return{d:`${p.year}-${p.month}-${p.day}`,m:+p.hour*60+ +p.minute,s:+p.second}}
 const dnum=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
