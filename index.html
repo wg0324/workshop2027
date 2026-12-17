@@ -510,7 +510,7 @@ const DAYS=[
   {s:'12:00',m:10,n:'이동 · 연곡꾹저구탕으로',by:'차로 약 5분 · 타고 내리는 시간 포함',p:'guk',k:'soft'},
   {s:'12:10',m:60,n:'점심 · 연곡꾹저구탕',by:'13:10 교육원으로 출발',k:'meal'},
   {s:'13:10',m:10,n:'이동 · 교육원으로',by:'차로 약 5분',p:'venue',back:true,rm:'교육동 102호',k:'soft'},
-  {s:'13:20',m:30,n:'27년 COO 경영조직·인재육성·복지제도·역량평가·업무 방향성',by:'배민혁 상무'},
+  {s:'13:20',m:30,n:'27년 COO 경영조직·인재육성·복지제도·역량평가·업무 방향성',by:'배민혁 상무',deck:'coo'},
   {s:'13:50',m:20,n:'2기 차세대 스마트파워 리더 · 스마트 화랑인재 선정과 정책목표 및 미션 보고',by:'최현용 실장'},
   {s:'14:10',m:20,n:'휴식',k:'soft'},
   {s:'14:30',m:30,n:'27년 스마트연구원 집중인증 방향성과 분기별 세부인증 배수진 전략',by:'심정욱 원장'},
@@ -560,7 +560,8 @@ const DECKS={
   newbiz:{t:'2027 신상품 공공시장 진입 비즈니스 전략',by:'박기주 의장 · 2일차 12:00',n:12},
   fusion:{t:'2027년 차세대 융합기술 종합 방향성 보고',by:'연구소 · 2일차 16:00',n:10},
   quality:{t:'2027년 하이엔드 스마트파워 기술과 품질혁신 서비스',by:'허명석 전무 · 2일차 14:50',n:30,v:2},
-  aiagent:{t:'“다시 해!” 엑셀에서 AI까지, 10년 동안 바뀌지 않은 한 가지',by:'홍석재 팀장 · 2일차 13:10',n:19}};
+  aiagent:{t:'“다시 해!” 엑셀에서 AI까지, 10년 동안 바뀌지 않은 한 가지',by:'홍석재 팀장 · 2일차 13:10',n:19},
+  coo:{t:'스마트파워 경영본부 2027년 경영계획',by:'배민혁 상무 · 1일차 13:20',n:18}};
 const toM=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
 function seoul(){const p={};new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return{d:`${p.year}-${p.month}-${p.day}`,m:+p.hour*60+ +p.minute,s:+p.second}}
 const dnum=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
