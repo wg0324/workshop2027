@@ -515,7 +515,7 @@ const DAYS=[
   {s:'12:00',m:30,n:'[신상품 비즈전략] 3세대 태양광발전 · 블랙박스 피지컬유닛 · 지붕일체형 BIPV',by:'박기주',deck:'newbiz'},
   {s:'12:30',m:20,n:'[개발상품보고] 이중화 RSD 태양광 · B형 ELR 멀티12ch+단품형 · 피지컬AI DC IMD',by:'홍기훈'},
   {s:'12:50',m:20,n:'체크아웃 준비',by:'1진',k:'soft'},
-  {s:'13:10',m:20,n:'AI 에이전트와 방향성',by:'홍석재 팀장'},
+  {s:'13:10',m:20,n:'AI 에이전트와 방향성',by:'홍석재 팀장',deck:'aiagent'},
   {s:'13:30',m:20,n:'AI 에이전트와 기본 영업승인 절차의 개선',by:'주광희 실장'},
   {s:'13:50',m:20,n:'바이럴 마케팅 전략 · 세렌디피티 키링 마케팅 전략',by:'강소희 팀장'},
   {s:'14:10',m:20,n:'지붕일체형 기술의 방향성과 표준화',by:'최현용 실장'},
@@ -543,7 +543,8 @@ const DECKS={
   serendipity:{t:'세렌디피티: 준비된 자에게 오는 필연적 미래',by:'박기주 의장 · 1일차 11:20 기조발언',n:24},
   newbiz:{t:'2027 신상품 공공시장 진입 비즈니스 전략',by:'박기주 의장 · 2일차 12:00',n:12},
   fusion:{t:'2027년 차세대 융합기술 종합 방향성 보고',by:'연구소 · 2일차 16:00',n:10},
-  quality:{t:'2027년 하이엔드 스마트파워 기술과 품질혁신 서비스',by:'허명석 전무 · 2일차 14:50',n:30,v:2}};
+  quality:{t:'2027년 하이엔드 스마트파워 기술과 품질혁신 서비스',by:'허명석 전무 · 2일차 14:50',n:30,v:2},
+  aiagent:{t:'“다시 해!” 엑셀에서 AI까지, 10년 동안 바뀌지 않은 한 가지',by:'홍석재 팀장 · 2일차 13:10',n:19}};
 const toM=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
 function seoul(){const p={};new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return{d:`${p.year}-${p.month}-${p.day}`,m:+p.hour*60+ +p.minute,s:+p.second}}
 const dnum=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
