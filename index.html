@@ -803,7 +803,7 @@ addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'
    let last=ld('ws27-pos:'+id,1);if(!(last>=1))last=Math.floor((last||0)*D.n)+1;go(Math.round(last));
    if(push)try{history.pushState({dv:id},'')}catch(e){}
    if(!ld('ws27-dvtip',0)){sv('ws27-dvtip',1);setTimeout(()=>toast('옆으로 밀면 쪽이 넘어가고, 화면을 누르면 메뉴가 나옵니다'),600)}};
- const close=()=>{if(!cur)return;unland();$('#toast').classList.remove('rot');dv.hidden=true;document.body.style.overflow='';img.removeAttribute('src');cur=null;D=null};
+ const close=()=>{if(!cur)return;stop();S.querySelectorAll('.dvp:not(#dvP)').forEach(x=>x.remove());unland();$('#toast').classList.remove('rot');dv.hidden=true;document.body.style.overflow='';img.removeAttribute('src');cur=null;D=null};
  const setPen=(v,q)=>{pen=v;if(!pen)showUI(true);dv.classList.toggle('pen',pen);$('#dvPen').classList.toggle('on',pen);$('#dvPen').textContent=pen?'펜 끄기':'펜';
    if(pen){zoom=1;px=py=0;apply();draw();if(!q)toast('펜을 켜는 동안에는 쪽이 넘어가지 않습니다')}};
  // 그리기: offsetX는 돌리거나 키운 화면에서도 쪽 기준 좌표로 들어온다
@@ -811,6 +811,22 @@ addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'
  cv.addEventListener('pointerdown',e=>{if(!pen)return;e.preventDefault();cv.setPointerCapture(e.pointerId);st={c:col,p:[pt(e)]};(ink[pg]=ink[pg]||[]).push(st);draw()});
  cv.addEventListener('pointermove',e=>{if(!st)return;e.preventDefault();const q=pt(e),l=st.p[st.p.length-1];if(Math.hypot(q[0]-l[0],q[1]-l[1])<.002)return;st.p.push(q);draw()});
  const end=()=>{if(!st)return;hist.push(1);st=null;sv('ws27-ink:'+cur,ink)};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+ // 쪽 넘김 효과: 지금 쪽은 밀려 나가고 다음 쪽이 옆에서 이어 들어온다 (손가락을 따라 움직임)
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,EASE='cubic-bezier(.22,.61,.36,1)';let run=[];
+ const stop=()=>{run.forEach(a=>{try{a.finish()}catch(e){}});run=[]};
+ const ready=()=>new Promise(r=>{if(img.complete&&img.naturalWidth)return r();const t=setTimeout(r,900);
+   img.addEventListener('load',()=>{clearTimeout(t);r()},{once:true});img.addEventListener('error',()=>{clearTimeout(t);r()},{once:true})});
+ const back=from=>{if(!from)return;const a=P.animate([{transform:`translate(${from}px,0)`},{transform:'translate(0,0)'}],{duration:260,easing:EASE});run.push(a);a.onfinish=()=>{run=run.filter(x=>x!==a)}};
+ const slideTo=(i,from=0)=>{stop();if(!D||i<1||i>D.n||i===pg){P.style.transform='';apply();back(from);return}
+   if(RM){go(i);return}
+   const dir=i>pg?1:-1,gap=P.offsetWidth+28,old=P.cloneNode(true);old.removeAttribute('id');
+   old.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));const oc=old.querySelector('canvas');oc.width=cv.width;oc.height=cv.height;
+   try{oc.getContext('2d').drawImage(cv,0,0)}catch(e){}old.style.transform=`translate(${from}px,0)`;old.style.pointerEvents='none';S.appendChild(old);
+   P.style.opacity='0';go(i);
+   ready().then(()=>{layout();P.style.opacity='';const d=Math.max(220,Math.min(380,340*(1-Math.abs(from)/gap)+120));
+     const a=old.animate([{transform:`translate(${from}px,0)`,opacity:1},{transform:`translate(${from-dir*gap}px,0) scale(.97)`,opacity:.35}],{duration:d,easing:EASE,fill:'forwards'});
+     const b=P.animate([{transform:`translate(${from+dir*gap}px,0)`},{transform:'translate(0,0)'}],{duration:d,easing:EASE});
+     run.push(a,b);a.onfinish=()=>{old.remove();run=run.filter(x=>x!==a)};b.onfinish=()=>{run=run.filter(x=>x!==b)}})};
  // 넘기기·확대·이동: 화면을 돌렸을 때는 손가락 움직임도 돌려서 계산
  const loc=(dx,dy)=>rot?[dy,-dx]:[dx,dy];const pts=new Map();let g0=null;
  S.addEventListener('pointerdown',e=>{if(pen||e.target.closest('button'))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -819,12 +835,14 @@ addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'
  S.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId)||!g0)return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
    if(g0.pinch&&pts.size===2){const [a,b]=[...pts.values()];zoom=Math.min(4,Math.max(1,g0.z*Math.hypot(a.x-b.x,a.y-b.y)/g0.pinch));if(zoom===1)px=py=0;clamp();apply();return}
    const [dx,dy]=loc(e.clientX-g0.x,e.clientY-g0.y);if(Math.hypot(dx,dy)>8)g0.moved=true;
-   if(zoom>1){px=g0.px+dx;py=g0.py+dy;clamp();apply()}});
+   if(zoom>1){px=g0.px+dx;py=g0.py+dy;clamp();apply()}
+   else if(g0.moved&&Math.abs(dx)>Math.abs(dy)){if(!g0.drag){g0.drag=true;stop()}const edge=(dx>0&&pg<=1)||(dx<0&&pg>=D.n);g0.dx=edge?dx*.3:dx;P.style.transform=`translate(${g0.dx}px,0)`}});
  const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(!g0)return;
    if(g0.pinch){if(!pts.size){g0=null;draw()}return}
    const [dx,dy]=loc(e.clientX-g0.x,e.clientY-g0.y),dt=Date.now()-g0.t;
-   if(zoom===1&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.2)go(pg+(dx<0?1:-1));
-   else if(!g0.moved&&dt<350)showUI(!ui);g0=null};
+   const off=g0.drag?g0.dx:0,fast=Math.abs(dx)/Math.max(dt,1)>.45;
+   if(zoom===1&&(Math.abs(dx)>60||(fast&&Math.abs(dx)>25))&&Math.abs(dx)>Math.abs(dy)*1.2)slideTo(pg+(dx<0?1:-1),off);
+   else{if(off){P.style.transform='';apply();back(off)}if(!g0.moved&&dt<350)showUI(!ui)}g0=null};
  S.addEventListener('pointerup',up);S.addEventListener('pointercancel',up);
  // 메모
  const memoOpen=()=>{$('#dvMT').textContent=pg+'쪽 메모';$('#dvMS').textContent=(rot?'휴대폰을 세로로 들고 쓰시면 편합니다 · ':'')+'이 휴대폰에만 저장됩니다';$('#dvTa').value=memo[pg]||'';$('#dvM').hidden=false;setTimeout(()=>$('#dvTa').focus(),50)};
@@ -839,12 +857,12 @@ addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'
  document.querySelectorAll('.dvbot .c').forEach(b=>b.onclick=()=>{col=b.dataset.c;document.querySelectorAll('.dvbot .c').forEach(x=>x.classList.toggle('on',x===b))});
  $('#dvUndo').onclick=()=>{if(!(ink[pg]||[]).length){toast('이 쪽에 되돌릴 펜 자국이 없습니다');return}ink[pg].pop();sv('ws27-ink:'+cur,ink);draw()};
  $('#dvIn').onclick=()=>{zoom=Math.min(4,zoom+.5);clamp();apply();draw()};$('#dvOut').onclick=()=>{zoom=Math.max(1,zoom-.5);if(zoom===1)px=py=0;clamp();apply();draw()};
- $('#dvPv').onclick=()=>go(pg-1);$('#dvNx').onclick=()=>go(pg+1);
+ $('#dvPv').onclick=()=>slideTo(pg-1);$('#dvNx').onclick=()=>slideTo(pg+1);
  $('#dvRot').onclick=()=>{const p=!port();sv('ws27-dvport',p?1:0);if(p)unland();else land();zoom=1;px=py=0;layout()};
  $('#dvBack').onclick=()=>{if(history.state&&history.state.dv)history.back();else close()};
  addEventListener('popstate',()=>{if(cur)close()});
  addEventListener('resize',()=>{if(cur)layout()});
- addEventListener('keydown',e=>{if(!cur||!$('#dvM').hidden)return;if(e.key==='ArrowRight'||e.key==='PageDown')go(pg+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')go(pg-1);else if(e.key==='Escape')$('#dvBack').click()});
+ addEventListener('keydown',e=>{if(!cur||!$('#dvM').hidden)return;if(e.key==='ArrowRight'||e.key==='PageDown')slideTo(pg+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')slideTo(pg-1);else if(e.key==='Escape')$('#dvBack').click()});
  document.addEventListener('click',e=>{const b=e.target.closest('[data-deck]');if(b){e.preventDefault();open(b.dataset.deck)}});
  $('#decks').innerHTML=Object.entries(DECKS).map(([k,D])=>`<div class="row"><div><b>${esc(D.t)}</b><small>${esc(D.by)} · ${D.n}쪽</small></div><button type="button" data-deck="${k}">보기</button></div>`).join('');
 }
