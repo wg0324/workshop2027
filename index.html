@@ -793,10 +793,8 @@ addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'
    img.onload=()=>layout();img.src=src(pg);if(img.complete&&img.naturalWidth)layout();else{apply();draw()}
    if(ui)showUI(true);[pg+1,pg-1].forEach(j=>{if(j>=1&&j<=D.n){const im=new Image();im.src=src(j)}});note();sv('ws27-pos:'+cur,pg)};
  let ht;const showUI=v=>{ui=v;dv.classList.toggle('hideui',!ui);clearTimeout(ht);if(ui)ht=setTimeout(()=>{if(cur&&!pen&&$('#dvM').hidden)showUI(false)},3500)};
- // 안드로이드: 전체 화면으로 열고 가로로 고정해 본다 (안 되면 화면을 돌려서 보여 준다)
- const land=()=>{if(port())return;const el=document.documentElement;
-   if(!el.requestFullscreen||!screen.orientation||!screen.orientation.lock)return;
-   el.requestFullscreen({navigationUI:'hide'}).then(()=>{fs=true;return screen.orientation.lock('landscape')}).catch(()=>{}).finally(()=>setTimeout(layout,300))};
+ // 가로 보기는 화면을 돌려서 보여 준다 (전체 화면 전환은 크롬 안내 문구가 떠서 쓰지 않음)
+ const land=()=>{};
  const unland=()=>{try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});fs=false};
  const open=(id,push=true)=>{D=DECKS[id];if(!D)return;cur=id;ink=ld('ws27-ink:'+id,{});memo=ld('ws27-memo:'+id,{});
    $('#dvT').innerHTML=esc(D.t)+'<small>'+esc(D.by)+'</small>';setPen(false,true);showUI(true);$('#dvM').hidden=true;
