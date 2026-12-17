@@ -271,6 +271,8 @@ h2 small{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-to
     <p>편안하게 다녀가실 수 있도록 세심하게 챙기겠습니다</p>
     <p class="sign">경영본부 드림</p>
   </div>
+  <h2>발표자료<small>펜과 메모는 이 휴대폰에만 저장됩니다</small></h2>
+  <div id="decks"></div>
   <h2>강릉 날씨<small id="wxs">행사 이틀간 사천면 예보</small></h2>
   <div class="wx" id="wx"><div><small>12.18 금</small><b>–</b><span>예보를 불러오는 중</span></div><div><small>12.19 토</small><b>–</b><span>예보를 불러오는 중</span></div></div>
   <h2>챙겨 주시면 좋은 것</h2>
@@ -384,6 +386,56 @@ nav button.on{color:var(--navy);font-weight:700}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#101828;color:#fff;font-size:14px;padding:10px 16px;border-radius:20px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
 .toast.on{opacity:1}
 </style>
+<style>
+.deckbtn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--navy);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.deckbtn svg{width:18px;height:18px;flex:none}
+.deckbtn small{font-size:12px;font-weight:600;color:var(--sub)}
+#decks .row button{flex:none;min-width:68px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--navy);font:inherit;font-size:14px;font-weight:700}
+#dv{position:fixed;inset:0;z-index:200;background:#11151f;display:flex;flex-direction:column;color:#fff}
+#dv[hidden]{display:none}
+.dvh{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:#0b0f18;border-bottom:1px solid #222a38}
+.dvh button{flex:none;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #2c3548;background:#1a2130;color:#fff;font:inherit;font-size:14px;font-weight:800}
+.dvt{min-width:0;flex:1}
+.dvt b{display:block;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dvt small{display:block;font-size:12px;color:#9aa6bd}
+#dvPages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 10px 24px}
+.pg{margin:0 auto 18px}
+.pgw{position:relative;line-height:0;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.pgw img{width:100%;height:auto;display:block}
+.pgw canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;touch-action:auto}
+#dv.pen .pgw canvas{pointer-events:auto;touch-action:none}
+.pgf{display:flex;align-items:center;justify-content:space-between;margin-top:6px;font-size:12px;color:#9aa6bd}
+.pgf button{min-height:32px;padding:0 10px;border-radius:8px;border:1px solid #2c3548;background:#1a2130;color:#cfd7e6;font:inherit;font-size:12px;font-weight:700}
+.pgf button.has{border-color:#5b8cff;color:#fff}
+.pg textarea{display:block;width:100%;margin-top:6px;min-height:72px;padding:10px;border-radius:10px;border:1px solid #2c3548;background:#0b0f18;color:#fff;font:inherit;font-size:14px;line-height:1.5;resize:vertical}
+.pg textarea[hidden]{display:none}
+.dvbar{display:flex;align-items:center;gap:6px;padding:8px 10px calc(env(safe-area-inset-bottom) + 8px);background:#0b0f18;border-top:1px solid #222a38;overflow-x:auto}
+.dvbar button{flex:none;min-width:40px;min-height:40px;padding:0 10px;border-radius:10px;border:1px solid #2c3548;background:#1a2130;color:#fff;font:inherit;font-size:14px;font-weight:800}
+.dvbar button.on{background:#fff;color:#0b0f18}
+.dvbar .z{min-width:46px;text-align:center;font-size:13px;color:#cfd7e6}
+.dvbar .sp{flex:1}
+.dvbar .c{width:40px;padding:0;display:grid;place-items:center}
+.dvbar .c i{width:18px;height:18px;border-radius:50%;display:block}
+.dvbar .c.on{outline:2px solid #fff;outline-offset:1px;background:#1a2130}
+.dvbar .pens{display:flex;gap:6px}
+.dvbar .pens[hidden],#dv.pen .zm{display:none}
+.dvbar .zm{display:flex;align-items:center;gap:6px}
+</style>
+<div id="dv" hidden role="dialog" aria-modal="true" aria-label="발표자료">
+  <div class="dvh"><button type="button" id="dvBack">← 돌아가기</button><div class="dvt"><b id="dvT"></b><small id="dvS"></small></div></div>
+  <div id="dvPages"></div>
+  <div class="dvbar">
+    <span class="zm" id="dvZm"><button type="button" id="dvOut" aria-label="작게">−</button><span class="z num" id="dvZ">100%</span><button type="button" id="dvIn" aria-label="크게">+</button></span>
+    <span class="sp"></span>
+    <span class="pens" id="dvPens" hidden>
+      <button type="button" class="c on" data-c="r" aria-label="빨간 펜"><i style="background:#e5484d"></i></button>
+      <button type="button" class="c" data-c="b" aria-label="파란 펜"><i style="background:#3d7bff"></i></button>
+      <button type="button" class="c" data-c="h" aria-label="형광펜"><i style="background:#ffd60a"></i></button>
+      <button type="button" id="dvUndo">되돌리기</button>
+    </span>
+    <button type="button" id="dvPen">펜</button>
+  </div>
+</div>
 <nav>
   <button data-t="plan" class="on"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>일정</button>
   <button data-t="place"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>장소</button>
@@ -438,7 +490,7 @@ const PLACES={
 const DAYS=[
  {d:'2026-12-18',lab:'1일차',w:'12.18 금',theme:'경영 방향을 함께 공유합니다',span:'11:00 – 21:10',from:'11:00',to:'21:10',ev:[
   {s:'11:00',m:20,n:'튼튼 경영워크숍 일정 안내 · 체크인 · 객실 입실',by:'경영본부 · 방 번호는 객실 탭',p:'venue',x:true},
-  {s:'11:20',m:40,n:'[기조발언] 세렌디피티 · 준비된 자에게 오는 필연적 미래 · 튼튼경영 3개년 방향성',by:'CDO 주관',p:'venue',back:true,rm:'교육동 102호'},
+  {s:'11:20',m:40,n:'[기조발언] 세렌디피티 · 준비된 자에게 오는 필연적 미래 · 튼튼경영 3개년 방향성',by:'CDO 주관',p:'venue',back:true,rm:'교육동 102호',deck:'serendipity'},
   {s:'12:00',m:10,n:'이동 · 연곡꾹저구탕으로',by:'차로 약 5분 · 타고 내리는 시간 포함',p:'guk',k:'soft'},
   {s:'12:10',m:60,n:'점심 · 연곡꾹저구탕',by:'13:10 교육원으로 출발',k:'meal'},
   {s:'13:10',m:10,n:'이동 · 교육원으로',by:'차로 약 5분',p:'venue',back:true,rm:'교육동 102호',k:'soft'},
@@ -460,7 +512,7 @@ const DAYS=[
   {s:'10:00',m:70,n:'브런치 · 크림하우스',by:'교육원 길 건너, 걸어서',p:'cream',k:'meal'},
   {s:'11:10',m:10,n:'이동 · 교육원으로',by:'걸어서',p:'venue',back:true,rm:'교육동 102호',k:'soft'},
   {s:'11:20',m:40,n:'[특별강연] 미래의 전기, 이제는 직류시대, 무엇이 달라질 것인가?',by:'이순형 연구원장'},
-  {s:'12:00',m:30,n:'[신상품 비즈전략] 3세대 태양광발전 · 블랙박스 피지컬유닛 · 지붕일체형 BIPV',by:'박기주'},
+  {s:'12:00',m:30,n:'[신상품 비즈전략] 3세대 태양광발전 · 블랙박스 피지컬유닛 · 지붕일체형 BIPV',by:'박기주',deck:'newbiz'},
   {s:'12:30',m:20,n:'[개발상품보고] 이중화 RSD 태양광 · B형 ELR 멀티12ch+단품형 · 피지컬AI DC IMD',by:'홍기훈'},
   {s:'12:50',m:20,n:'체크아웃 준비',by:'1진',k:'soft'},
   {s:'13:10',m:20,n:'AI 에이전트와 방향성',by:'홍석재 팀장'},
@@ -472,7 +524,7 @@ const DAYS=[
   {s:'15:10',m:40,n:'2027년 영업부문 4대 지표 · 파트너운영 / 직영영업',by:'황종웅 이사 · 주광희 실장 (각 20분)'},
   {s:'15:50',m:10,n:'임직원 1진 퇴실 · 워크숍 종료',by:'15:50 종료',k:'soft'},
   {hd:'개발·협력사 회의 · 연구소 주관',sub:'필수 참석 · 박기주 · (박이락) · (류인기) · 이순형 · 심정욱 · 김희섭 · 홍기훈 · 허명석 · 이성진',x:true},
-  {s:'16:00',m:90,n:'2027년 차세대 융합기술 종합 방향성 보고',by:'CDO 주관',topics:['스트링 옵티머','B형 ELR 제품군','이중화 RSD 컨트롤러','블랙박스 & 피지컬AI','GEMS 믹스'],x:true},
+  {s:'16:00',m:90,n:'2027년 차세대 융합기술 종합 방향성 보고',by:'CDO 주관',topics:['스트링 옵티머','B형 ELR 제품군','이중화 RSD 컨트롤러','블랙박스 & 피지컬AI','GEMS 믹스'],x:true,deck:'fusion'},
   {s:'17:30',m:30,n:'필수 인증 일정 · 스마트웨이 플랫폼 전략',by:'홍기훈',x:true},
   {s:'18:00',m:20,n:'휴식 · 만찬 출발 준비',by:'18:20 숙소 입구 집결',p:'venue',back:true,k:'soft'},
   {s:'18:20',m:10,n:'이동 · 연곡유정오리로',by:'숙소 입구 출발 · 차로 약 5분',p:'duck',k:'soft'},
@@ -487,6 +539,10 @@ const DAYS=[
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DECKS={
+  serendipity:{t:'세렌디피티: 준비된 자에게 오는 필연적 미래',by:'박기주 의장 · 1일차 11:20 기조발언',n:24},
+  newbiz:{t:'2027 신상품 공공시장 진입 비즈니스 전략',by:'박기주 의장 · 2일차 12:00',n:12},
+  fusion:{t:'2027년 차세대 융합기술 종합 방향성 보고',by:'연구소 · 2일차 16:00',n:10}};
 const toM=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
 function seoul(){const p={};new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return{d:`${p.year}-${p.month}-${p.day}`,m:+p.hour*60+ +p.minute,s:+p.second}}
 const dnum=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
@@ -560,7 +616,8 @@ function renderDay(){const n=seoul(),D=DAYS[sel],today=n.d===D.d;
     const P=e.p?PLACES[e.p]:null;
     const pl=P?`<div class="pl"><span>${esc(e.rm||(e.back?P.s:P.n))}${e.rm?`<small>${esc(P.s)}</small>`:''}<small>${esc(P.ad.replace('강원특별자치도 ',''))}</small></span>${tbtn(e.p)}</div>`:'';
     const tp=e.topics?`<div class="topics">${e.topics.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:'';
-    return `<div class="ev ${e.k==='soft'?'soft':''} ${isCur?'cur':''} ${past?'past':''}"><div class="tm num">${tm}</div><div><div class="nm">${esc(e.n)}</div>${e.by?`<div class="by">${esc(e.by)}</div>`:''}${tp}${pl}</div></div>`}).join('')}</div>`}
+    const dk=e.deck&&DECKS[e.deck]?`<button class="deckbtn" type="button" data-deck="${e.deck}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>발표자료 보기<small>${DECKS[e.deck].n}쪽</small></button>`:'';
+    return `<div class="ev ${e.k==='soft'?'soft':''} ${isCur?'cur':''} ${past?'past':''}"><div class="tm num">${tm}</div><div><div class="nm">${esc(e.n)}</div>${e.by?`<div class="by">${esc(e.by)}</div>`:''}${tp}${dk}${pl}</div></div>`}).join('')}</div>`}
 
 // 장소와 연락처
 $('#places').innerHTML=Object.entries(PLACES).map(([k,p])=>`<div class="place"><div class="tg">${p.tag}</div><h3>${p.n}</h3><div class="ad">${p.ad}</div><ul>${p.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="acts"${p.tel?'':' style="grid-template-columns:repeat(2,minmax(0,1fr))"'}>${tbtn(k,'TMAP')}<button data-copy="${esc(p.ad)}">주소 복사</button>${p.tel?`<a href="tel:${p.tel.replace(/-/g,'')}">전화</a>`:''}</div></div>`).join('');
@@ -690,6 +747,56 @@ addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'
  // 설치된 앱에서 시험 모드 켜기: 상단 SMART POWER 로고를 다섯 번 누름
  let n=0,tm;document.querySelector('header .brand').addEventListener('click',()=>{n++;clearTimeout(tm);tm=setTimeout(()=>n=0,1500);if(n>=5){n=0;test=!test;try{test?localStorage.setItem('ws27-pushtest','1'):localStorage.removeItem('ws27-pushtest')}catch(e){}toast(test?'알림 시험 모드를 켰습니다':'알림 시험 모드를 껐습니다');box.hidden=true;start()}});
  start();}
+
+// 발표자료 보기: 쪽 그림 + 펜(그리기) + 쪽마다 글 메모 · 펜과 메모는 이 휴대폰(localStorage)에만 저장
+{const dv=$('#dv'),pages=$('#dvPages');let cur=null,zoom=1,pen=false,col='r',ink={},memo={},hist=[];
+ const COL={r:'#e5484d',b:'#3d7bff',h:'rgba(255,214,10,.45)'},WID={r:.0035,b:.0035,h:.02};
+ const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+ const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast('휴대폰 저장 공간이 부족해 저장하지 못했습니다')}};
+ const draw=(cv,i)=>{const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1,w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(!w||!h)return;
+   if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}const g=cv.getContext('2d');g.clearRect(0,0,w,h);g.lineCap='round';g.lineJoin='round';
+   (ink[i]||[]).forEach(st=>{g.strokeStyle=COL[st.c];g.lineWidth=WID[st.c]*w;g.beginPath();st.p.forEach(([x,y],j)=>j?g.lineTo(x*w,y*h):g.moveTo(x*w,y*h));if(st.p.length===1)g.lineTo(st.p[0][0]*w+.1,st.p[0][1]*h);g.stroke()})};
+ const redraw=()=>pages.querySelectorAll('canvas').forEach(cv=>draw(cv,cv.dataset.pg));
+ const setZoom=z=>{const top=pages.scrollTop/(pages.scrollHeight||1);zoom=Math.min(3,Math.max(1,z));
+   pages.querySelectorAll('.pg').forEach(p=>p.style.width=(zoom*100)+'%');$('#dvZ').textContent=Math.round(zoom*100)+'%';
+   requestAnimationFrame(()=>{pages.scrollTop=top*pages.scrollHeight;redraw()})};
+ const open=(id,push=true)=>{const D=DECKS[id];if(!D)return;cur=id;ink=ld('ws27-ink:'+id,{});memo=ld('ws27-memo:'+id,{});hist=[];
+   $('#dvT').textContent=D.t;$('#dvS').textContent=D.by+' · '+D.n+'쪽 · 펜과 메모는 이 휴대폰에만 저장됩니다';
+   let h='';for(let i=1;i<=D.n;i++){const nn=String(i).padStart(2,'0'),m=memo[i]||'';
+     h+=`<div class="pg" data-pg="${i}"><div class="pgw"><img src="decks/${id}/${nn}.webp" alt="${i}쪽" ${i>3?'loading="lazy"':''} decoding="async"><canvas data-pg="${i}"></canvas></div>
+       <div class="pgf"><span class="num">${i} / ${D.n}</span><button type="button" class="mbtn${m?' has':''}" data-pg="${i}">${m?'메모 보기':'메모'}</button></div>
+       <textarea data-pg="${i}" ${m?'':'hidden'} placeholder="${i}쪽에 남길 메모">${esc(m)}</textarea></div>`}
+   pages.innerHTML=h;pages.querySelectorAll('img').forEach(im=>im.addEventListener('load',()=>draw(im.nextElementSibling,im.nextElementSibling.dataset.pg)));
+   setPen(false);dv.hidden=false;document.body.style.overflow='hidden';setZoom(1);
+   const last=ld('ws27-pos:'+id,0);pages.scrollTop=0;if(last)setTimeout(()=>{pages.scrollTop=last*pages.scrollHeight},150);
+   if(push)try{history.pushState({dv:id},'')}catch(e){}};
+ const close=()=>{if(!cur)return;sv('ws27-pos:'+cur,pages.scrollTop/(pages.scrollHeight||1));dv.hidden=true;document.body.style.overflow='';pages.innerHTML='';cur=null};
+ const setPen=v=>{pen=v;dv.classList.toggle('pen',pen);$('#dvPen').classList.toggle('on',pen);$('#dvPen').textContent=pen?'펜 끄기':'펜';$('#dvPens').hidden=!pen;if(pen)toast('펜을 켜면 화면이 움직이지 않습니다 · 넘길 때는 펜을 꺼 주세요')};
+ // 그리기
+ let st=null,sc=null;
+ pages.addEventListener('pointerdown',e=>{const cv=e.target.closest('canvas');if(!pen||!cv)return;e.preventDefault();cv.setPointerCapture(e.pointerId);
+   const r=cv.getBoundingClientRect();st={c:col,p:[[+((e.clientX-r.left)/r.width).toFixed(4),+((e.clientY-r.top)/r.height).toFixed(4)]]};sc=cv;(ink[cv.dataset.pg]=ink[cv.dataset.pg]||[]).push(st);draw(cv,cv.dataset.pg)});
+ pages.addEventListener('pointermove',e=>{if(!st||!sc)return;e.preventDefault();const r=sc.getBoundingClientRect(),x=+((e.clientX-r.left)/r.width).toFixed(4),y=+((e.clientY-r.top)/r.height).toFixed(4),l=st.p[st.p.length-1];
+   if(Math.hypot(x-l[0],y-l[1])<.002)return;st.p.push([x,y]);draw(sc,sc.dataset.pg)});
+ const end=()=>{if(!st)return;hist.push(sc.dataset.pg);st=null;sc=null;sv('ws27-ink:'+cur,ink)};
+ pages.addEventListener('pointerup',end);pages.addEventListener('pointercancel',end);
+ // 메모
+ pages.addEventListener('click',e=>{const b=e.target.closest('.mbtn');if(!b)return;const t=pages.querySelector(`textarea[data-pg="${b.dataset.pg}"]`);t.hidden=!t.hidden;if(!t.hidden)t.focus()});
+ pages.addEventListener('input',e=>{const t=e.target.closest('textarea');if(!t)return;const i=t.dataset.pg,v=t.value;if(v.trim())memo[i]=v;else delete memo[i];sv('ws27-memo:'+cur,memo);
+   const b=pages.querySelector(`.mbtn[data-pg="${i}"]`);b.classList.toggle('has',!!v.trim());b.textContent=v.trim()?'메모 보기':'메모'});
+ // 도구
+ $('#dvPen').onclick=()=>setPen(!pen);
+ $('#dvPens').querySelectorAll('.c').forEach(b=>b.onclick=()=>{col=b.dataset.c;$('#dvPens').querySelectorAll('.c').forEach(x=>x.classList.toggle('on',x===b))});
+ $('#dvUndo').onclick=()=>{let i=hist.pop();if(!i){const ks=Object.keys(ink).filter(k=>ink[k].length);if(!ks.length){toast('되돌릴 펜 자국이 없습니다');return}
+     const top=pages.scrollTop;i=ks.map(k=>[k,Math.abs(pages.querySelector(`.pg[data-pg="${k}"]`).offsetTop-top)]).sort((a,b)=>a[1]-b[1])[0][0]}
+   (ink[i]||[]).pop();sv('ws27-ink:'+cur,ink);draw(pages.querySelector(`canvas[data-pg="${i}"]`),i)};
+ $('#dvIn').onclick=()=>setZoom(zoom+.5);$('#dvOut').onclick=()=>setZoom(zoom-.5);
+ $('#dvBack').onclick=()=>{if(history.state&&history.state.dv)history.back();else close()};
+ addEventListener('popstate',()=>{if(cur)close()});
+ addEventListener('resize',()=>{if(cur)redraw()});
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-deck]');if(b){e.preventDefault();open(b.dataset.deck)}});
+ $('#decks').innerHTML=Object.entries(DECKS).map(([k,D])=>`<div class="row"><div><b>${esc(D.t)}</b><small>${esc(D.by)} · ${D.n}쪽</small></div><button type="button" data-deck="${k}">보기</button></div>`).join('');
+}
 
 // 앱으로 설치: 안드로이드는 브라우저 설치 창을 바로 띄우고, 아이폰은 방법을 안내
 {const ua=navigator.userAgent,isIOS=/iphone|ipad|ipod/i.test(ua),isAnd=/android/i.test(ua);
