@@ -543,7 +543,7 @@ const DECKS={
   serendipity:{t:'세렌디피티: 준비된 자에게 오는 필연적 미래',by:'박기주 의장 · 1일차 11:20 기조발언',n:24},
   newbiz:{t:'2027 신상품 공공시장 진입 비즈니스 전략',by:'박기주 의장 · 2일차 12:00',n:12},
   fusion:{t:'2027년 차세대 융합기술 종합 방향성 보고',by:'연구소 · 2일차 16:00',n:10},
-  quality:{t:'2027년 하이엔드 스마트파워 기술과 품질혁신 서비스',by:'허명석 전무 · 2일차 14:50',n:30}};
+  quality:{t:'2027년 하이엔드 스마트파워 기술과 품질혁신 서비스',by:'허명석 전무 · 2일차 14:50',n:30,v:2}};
 const toM=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
 function seoul(){const p={};new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return{d:`${p.year}-${p.month}-${p.day}`,m:+p.hour*60+ +p.minute,s:+p.second}}
 const dnum=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
@@ -764,7 +764,7 @@ addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'
  const open=(id,push=true)=>{const D=DECKS[id];if(!D)return;cur=id;ink=ld('ws27-ink:'+id,{});memo=ld('ws27-memo:'+id,{});hist=[];
    $('#dvT').textContent=D.t;$('#dvS').textContent=D.by+' · '+D.n+'쪽 · 펜과 메모는 이 휴대폰에만 저장됩니다';
    let h='';for(let i=1;i<=D.n;i++){const nn=String(i).padStart(2,'0'),m=memo[i]||'';
-     h+=`<div class="pg" data-pg="${i}"><div class="pgw"><img src="decks/${id}/${nn}.webp" alt="${i}쪽" ${i>3?'loading="lazy"':''} decoding="async"><canvas data-pg="${i}"></canvas></div>
+     h+=`<div class="pg" data-pg="${i}"><div class="pgw"><img src="decks/${id}/${nn}.webp${D.v?'?v='+D.v:''}" alt="${i}쪽" ${i>3?'loading="lazy"':''} decoding="async"><canvas data-pg="${i}"></canvas></div>
        <div class="pgf"><span class="num">${i} / ${D.n}</span><button type="button" class="mbtn${m?' has':''}" data-pg="${i}">${m?'메모 보기':'메모'}</button></div>
        <textarea data-pg="${i}" ${m?'':'hidden'} placeholder="${i}쪽에 남길 메모">${esc(m)}</textarea></div>`}
    pages.innerHTML=h;pages.querySelectorAll('img').forEach(im=>im.addEventListener('load',()=>draw(im.nextElementSibling,im.nextElementSibling.dataset.pg)));
