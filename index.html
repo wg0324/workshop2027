@@ -391,50 +391,66 @@ nav button.on{color:var(--navy);font-weight:700}
 .deckbtn svg{width:18px;height:18px;flex:none}
 .deckbtn small{font-size:12px;font-weight:600;color:var(--sub)}
 #decks .row button{flex:none;min-width:68px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--navy);font:inherit;font-size:14px;font-weight:700}
-#dv{position:fixed;inset:0;z-index:200;background:#11151f;display:flex;flex-direction:column;color:#fff}
+#dv{position:fixed;inset:0;z-index:200;background:#0b0f18;color:#fff;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
 #dv[hidden]{display:none}
-.dvh{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:#0b0f18;border-bottom:1px solid #222a38}
-.dvh button{flex:none;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #2c3548;background:#1a2130;color:#fff;font:inherit;font-size:14px;font-weight:800}
-.dvt{min-width:0;flex:1}
-.dvt b{display:block;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dvt small{display:block;font-size:12px;color:#9aa6bd}
-#dvPages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 10px 24px}
-.pg{margin:0 auto 18px}
-.pgw{position:relative;line-height:0;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.4)}
-.pgw img{width:100%;height:auto;display:block}
-.pgw canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;touch-action:auto}
-#dv.pen .pgw canvas{pointer-events:auto;touch-action:none}
-.pgf{display:flex;align-items:center;justify-content:space-between;margin-top:6px;font-size:12px;color:#9aa6bd}
-.pgf button{min-height:32px;padding:0 10px;border-radius:8px;border:1px solid #2c3548;background:#1a2130;color:#cfd7e6;font:inherit;font-size:12px;font-weight:700}
-.pgf button.has{border-color:#5b8cff;color:#fff}
-.pg textarea{display:block;width:100%;margin-top:6px;min-height:72px;padding:10px;border-radius:10px;border:1px solid #2c3548;background:#0b0f18;color:#fff;font:inherit;font-size:14px;line-height:1.5;resize:vertical}
-.pg textarea[hidden]{display:none}
-.dvbar{display:flex;align-items:center;gap:6px;padding:8px 10px calc(env(safe-area-inset-bottom) + 8px);background:#0b0f18;border-top:1px solid #222a38;overflow-x:auto}
-.dvbar button{flex:none;min-width:40px;min-height:40px;padding:0 10px;border-radius:10px;border:1px solid #2c3548;background:#1a2130;color:#fff;font:inherit;font-size:14px;font-weight:800}
-.dvbar button.on{background:#fff;color:#0b0f18}
-.dvbar .z{min-width:46px;text-align:center;font-size:13px;color:#cfd7e6}
-.dvbar .sp{flex:1}
-.dvbar .c{width:40px;padding:0;display:grid;place-items:center}
-.dvbar .c i{width:18px;height:18px;border-radius:50%;display:block}
-.dvbar .c.on{outline:2px solid #fff;outline-offset:1px;background:#1a2130}
-.dvbar .pens{display:flex;gap:6px}
-.dvbar .pens[hidden],#dv.pen .zm{display:none}
-.dvbar .zm{display:flex;align-items:center;gap:6px}
+.toast{z-index:400}
+.toast.rot{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%) rotate(90deg);max-width:70vh;text-align:center}
+.dvr{position:absolute;left:0;top:0;transform-origin:0 0}
+.dvs{position:absolute;inset:0;overflow:hidden}
+.dvp{position:absolute;line-height:0;background:#fff;transform-origin:50% 50%;box-shadow:0 0 24px rgba(0,0,0,.5)}
+.dvp img{width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none}
+.dvp canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#dv.pen .dvp canvas{pointer-events:auto}
+.dvui{transition:opacity .2s}
+#dv.hideui .dvui{opacity:0;pointer-events:none}
+#dv.pen .dvui{opacity:1;pointer-events:auto}
+.dvtop{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:8px 10px;padding-top:max(8px,var(--sat,0px));background:linear-gradient(rgba(11,15,24,.92),rgba(11,15,24,.75))}
+.dvtop .t{min-width:0;flex:1;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#dfe5f0}
+.dvtop .t small{font-weight:600;color:#9aa6bd;margin-left:6px}
+#dv button{flex:none;min-width:40px;min-height:38px;padding:0 11px;border-radius:10px;border:1px solid #2c3548;background:#1a2130;color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+#dv button.on{background:#fff;color:#0b0f18}
+#dv button.has::after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff8a4c;margin-left:5px;vertical-align:middle}
+.dvcnt{font-size:13px;font-weight:700;color:#cfd7e6;min-width:46px;text-align:center}
+.dvnav{position:absolute;top:calc(50% - 32px);width:44px;height:64px;min-height:64px!important;padding:0!important;display:grid;place-items:center;font-size:24px!important;line-height:1;background:rgba(26,33,48,.72)!important}
+#dvPv{left:8px}#dvNx{right:8px}
+.dvnav[disabled]{opacity:.25}
+.dvbot{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;padding:6px;border-radius:14px;background:rgba(11,15,24,.85)}
+.dvbot .c{width:38px;padding:0!important;display:grid;place-items:center}
+.dvbot .c i{width:16px;height:16px;border-radius:50%;display:block}
+.dvbot .c.on{outline:2px solid #fff;outline-offset:1px;background:#1a2130!important}
+.dvbot .pens{display:none;gap:6px}
+#dv.pen .dvbot .pens{display:flex}
+#dv.pen .dvbot .zm{display:none}
+.dvbot .zm{display:flex;align-items:center;gap:6px}
+.dvbot .z{font-size:12px;color:#cfd7e6;min-width:40px;text-align:center}
+.dvnote{position:absolute;left:10px;bottom:10px;max-width:46%;padding:8px 12px;border-radius:12px;background:rgba(255,214,10,.95);color:#111;font-size:13px;line-height:1.45;font-weight:600;white-space:pre-wrap;max-height:30%;overflow:hidden;cursor:pointer}
+.dvnote[hidden]{display:none}
+.dvm{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.55);padding:16px}
+.dvm[hidden]{display:none}
+.dvm .box{width:min(520px,100%);background:#141a26;border:1px solid #2c3548;border-radius:16px;padding:14px}
+.dvm .box b{display:block;font-size:15px;margin-bottom:8px}
+.dvm .box small{display:block;font-size:12px;color:#9aa6bd;margin-bottom:8px}
+.dvm textarea{display:block;width:100%;min-height:120px;padding:10px;border-radius:10px;border:1px solid #2c3548;background:#0b0f18;color:#fff;font:inherit;font-size:15px;line-height:1.5;resize:vertical;-webkit-user-select:text;user-select:text}
+.dvm .row2{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
 </style>
 <div id="dv" hidden role="dialog" aria-modal="true" aria-label="발표자료">
-  <div class="dvh"><button type="button" id="dvBack">← 돌아가기</button><div class="dvt"><b id="dvT"></b><small id="dvS"></small></div></div>
-  <div id="dvPages"></div>
-  <div class="dvbar">
-    <span class="zm" id="dvZm"><button type="button" id="dvOut" aria-label="작게">−</button><span class="z num" id="dvZ">100%</span><button type="button" id="dvIn" aria-label="크게">+</button></span>
-    <span class="sp"></span>
-    <span class="pens" id="dvPens" hidden>
-      <button type="button" class="c on" data-c="r" aria-label="빨간 펜"><i style="background:#e5484d"></i></button>
-      <button type="button" class="c" data-c="b" aria-label="파란 펜"><i style="background:#3d7bff"></i></button>
-      <button type="button" class="c" data-c="h" aria-label="형광펜"><i style="background:#ffd60a"></i></button>
-      <button type="button" id="dvUndo">되돌리기</button>
-    </span>
-    <button type="button" id="dvPen">펜</button>
+  <div class="dvr" id="dvR">
+    <div class="dvs" id="dvS"><div class="dvp" id="dvP"><img id="dvImg" alt=""><canvas id="dvCv"></canvas></div></div>
+    <button type="button" class="dvnav dvui" id="dvPv" aria-label="이전 쪽">‹</button>
+    <button type="button" class="dvnav dvui" id="dvNx" aria-label="다음 쪽">›</button>
+    <div class="dvnote dvui" id="dvNote" hidden></div>
+    <div class="dvtop dvui"><button type="button" id="dvBack">← 돌아가기</button><div class="t" id="dvT"></div><span class="dvcnt num" id="dvCnt"></span><button type="button" id="dvMemoB">메모</button><button type="button" id="dvPen">펜</button><button type="button" id="dvRot" aria-label="화면 방향 바꾸기">세로로</button></div>
+    <div class="dvbot dvui">
+      <span class="zm"><button type="button" id="dvOut" aria-label="작게">−</button><span class="z num" id="dvZ">100%</span><button type="button" id="dvIn" aria-label="크게">+</button></span>
+      <span class="pens">
+        <button type="button" class="c on" data-c="r" aria-label="빨간 펜"><i style="background:#e5484d"></i></button>
+        <button type="button" class="c" data-c="b" aria-label="파란 펜"><i style="background:#3d7bff"></i></button>
+        <button type="button" class="c" data-c="h" aria-label="형광펜"><i style="background:#ffd60a"></i></button>
+        <button type="button" id="dvUndo">되돌리기</button>
+      </span>
+    </div>
   </div>
+  <div class="dvm" id="dvM" hidden><div class="box"><b id="dvMT"></b><small id="dvMS">이 휴대폰에만 저장됩니다</small><textarea id="dvTa" placeholder="이 쪽에 남길 메모"></textarea><div class="row2"><button type="button" id="dvMDel">지우기</button><button type="button" id="dvMOk" class="on">완료</button></div></div></div>
 </div>
 <nav>
   <button data-t="plan" class="on"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>일정</button>
@@ -751,55 +767,87 @@ addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'
  start();}
 
 // 발표자료 보기: 쪽 그림 + 펜(그리기) + 쪽마다 글 메모 · 펜과 메모는 이 휴대폰(localStorage)에만 저장
-{const dv=$('#dv'),pages=$('#dvPages');let cur=null,zoom=1,pen=false,col='r',ink={},memo={},hist=[];
+{const dv=$('#dv'),R=$('#dvR'),S=$('#dvS'),P=$('#dvP'),img=$('#dvImg'),cv=$('#dvCv');
+ let cur=null,D=null,pg=1,zoom=1,px=0,py=0,pen=false,col='r',ink={},memo={},hist=[],rot=false,fs=false,ui=true;
  const COL={r:'#e5484d',b:'#3d7bff',h:'rgba(255,214,10,.45)'},WID={r:.0035,b:.0035,h:.02};
- const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+ const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
  const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast('휴대폰 저장 공간이 부족해 저장하지 못했습니다')}};
- const draw=(cv,i)=>{const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1,w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(!w||!h)return;
+ const port=()=>ld('ws27-dvport',0)===1; // 사용자가 세로 보기를 고른 경우
+ const src=i=>`decks/${cur}/${String(i).padStart(2,'0')}.webp${D.v?'?v='+D.v:''}`;
+ // 화면 배치: 휴대폰이 세로 화면이면 내용을 90도 돌려 가로 화면처럼 보여 준다
+ const layout=()=>{if(!cur)return;const W=innerWidth,H=innerHeight;rot=!port()&&H>W;
+   const w=rot?H:W,h=rot?W:H;R.style.width=w+'px';R.style.height=h+'px';R.style.transform=rot?`translate(${W}px,0) rotate(90deg)`:'none';
+   $('#dvRot').textContent=port()?'가로로':'세로로';$('#toast').classList.toggle('rot',rot);
+   const ar=(img.naturalWidth&&img.naturalHeight)?img.naturalWidth/img.naturalHeight:16/9;
+   let pw=w,ph=w/ar;if(ph>h){ph=h;pw=h*ar}
+   P.style.width=pw+'px';P.style.height=ph+'px';P.style.left=(w-pw)/2+'px';P.style.top=(h-ph)/2+'px';clamp();apply();draw()};
+ const clamp=()=>{const w=S.clientWidth,h=S.clientHeight,pw=P.offsetWidth*zoom,ph=P.offsetHeight*zoom,mx=Math.max(0,(pw-w)/2),my=Math.max(0,(ph-h)/2);px=Math.min(mx,Math.max(-mx,px));py=Math.min(my,Math.max(-my,py))};
+ const apply=()=>{P.style.transform=`translate(${px}px,${py}px) scale(${zoom})`;$('#dvZ').textContent=Math.round(zoom*100)+'%'};
+ const draw=()=>{const dpr=devicePixelRatio||1,k=Math.min(zoom,2.5),w=Math.round(P.offsetWidth*dpr*k),h=Math.round(P.offsetHeight*dpr*k);if(!w||!h)return;
    if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}const g=cv.getContext('2d');g.clearRect(0,0,w,h);g.lineCap='round';g.lineJoin='round';
-   (ink[i]||[]).forEach(st=>{g.strokeStyle=COL[st.c];g.lineWidth=WID[st.c]*w;g.beginPath();st.p.forEach(([x,y],j)=>j?g.lineTo(x*w,y*h):g.moveTo(x*w,y*h));if(st.p.length===1)g.lineTo(st.p[0][0]*w+.1,st.p[0][1]*h);g.stroke()})};
- const redraw=()=>pages.querySelectorAll('canvas').forEach(cv=>draw(cv,cv.dataset.pg));
- const setZoom=z=>{const top=pages.scrollTop/(pages.scrollHeight||1);zoom=Math.min(3,Math.max(1,z));
-   pages.querySelectorAll('.pg').forEach(p=>p.style.width=(zoom*100)+'%');$('#dvZ').textContent=Math.round(zoom*100)+'%';
-   requestAnimationFrame(()=>{pages.scrollTop=top*pages.scrollHeight;redraw()})};
- const open=(id,push=true)=>{const D=DECKS[id];if(!D)return;cur=id;ink=ld('ws27-ink:'+id,{});memo=ld('ws27-memo:'+id,{});hist=[];
-   $('#dvT').textContent=D.t;$('#dvS').textContent=D.by+' · '+D.n+'쪽 · 펜과 메모는 이 휴대폰에만 저장됩니다';
-   let h='';for(let i=1;i<=D.n;i++){const nn=String(i).padStart(2,'0'),m=memo[i]||'';
-     h+=`<div class="pg" data-pg="${i}"><div class="pgw"><img src="decks/${id}/${nn}.webp${D.v?'?v='+D.v:''}" alt="${i}쪽" ${i>3?'loading="lazy"':''} decoding="async"><canvas data-pg="${i}"></canvas></div>
-       <div class="pgf"><span class="num">${i} / ${D.n}</span><button type="button" class="mbtn${m?' has':''}" data-pg="${i}">${m?'메모 보기':'메모'}</button></div>
-       <textarea data-pg="${i}" ${m?'':'hidden'} placeholder="${i}쪽에 남길 메모">${esc(m)}</textarea></div>`}
-   pages.innerHTML=h;pages.querySelectorAll('img').forEach(im=>im.addEventListener('load',()=>draw(im.nextElementSibling,im.nextElementSibling.dataset.pg)));
-   setPen(false);dv.hidden=false;document.body.style.overflow='hidden';setZoom(1);
-   const last=ld('ws27-pos:'+id,0);pages.scrollTop=0;if(last)setTimeout(()=>{pages.scrollTop=last*pages.scrollHeight},150);
-   if(push)try{history.pushState({dv:id},'')}catch(e){}};
- const close=()=>{if(!cur)return;sv('ws27-pos:'+cur,pages.scrollTop/(pages.scrollHeight||1));dv.hidden=true;document.body.style.overflow='';pages.innerHTML='';cur=null};
- const setPen=v=>{pen=v;dv.classList.toggle('pen',pen);$('#dvPen').classList.toggle('on',pen);$('#dvPen').textContent=pen?'펜 끄기':'펜';$('#dvPens').hidden=!pen;if(pen)toast('펜을 켜면 화면이 움직이지 않습니다 · 넘길 때는 펜을 꺼 주세요')};
- // 그리기
- let st=null,sc=null;
- pages.addEventListener('pointerdown',e=>{const cv=e.target.closest('canvas');if(!pen||!cv)return;e.preventDefault();cv.setPointerCapture(e.pointerId);
-   const r=cv.getBoundingClientRect();st={c:col,p:[[+((e.clientX-r.left)/r.width).toFixed(4),+((e.clientY-r.top)/r.height).toFixed(4)]]};sc=cv;(ink[cv.dataset.pg]=ink[cv.dataset.pg]||[]).push(st);draw(cv,cv.dataset.pg)});
- pages.addEventListener('pointermove',e=>{if(!st||!sc)return;e.preventDefault();const r=sc.getBoundingClientRect(),x=+((e.clientX-r.left)/r.width).toFixed(4),y=+((e.clientY-r.top)/r.height).toFixed(4),l=st.p[st.p.length-1];
-   if(Math.hypot(x-l[0],y-l[1])<.002)return;st.p.push([x,y]);draw(sc,sc.dataset.pg)});
- const end=()=>{if(!st)return;hist.push(sc.dataset.pg);st=null;sc=null;sv('ws27-ink:'+cur,ink)};
- pages.addEventListener('pointerup',end);pages.addEventListener('pointercancel',end);
+   (ink[pg]||[]).forEach(st=>{g.strokeStyle=COL[st.c];g.lineWidth=WID[st.c]*w;g.beginPath();st.p.forEach(([x,y],j)=>j?g.lineTo(x*w,y*h):g.moveTo(x*w,y*h));if(st.p.length===1)g.lineTo(st.p[0][0]*w+.1,st.p[0][1]*h);g.stroke()})};
+ const note=()=>{const m=memo[pg]||'',n=$('#dvNote');n.hidden=!m;n.textContent=m;$('#dvMemoB').classList.toggle('has',!!m)};
+ const go=i=>{if(!D)return;i=Math.min(D.n,Math.max(1,i));pg=i;zoom=1;px=py=0;hist=[];
+   $('#dvCnt').textContent=pg+' / '+D.n;$('#dvPv').disabled=pg<=1;$('#dvNx').disabled=pg>=D.n;
+   img.onload=()=>layout();img.src=src(pg);if(img.complete&&img.naturalWidth)layout();else{apply();draw()}
+   if(ui)showUI(true);[pg+1,pg-1].forEach(j=>{if(j>=1&&j<=D.n){const im=new Image();im.src=src(j)}});note();sv('ws27-pos:'+cur,pg)};
+ let ht;const showUI=v=>{ui=v;dv.classList.toggle('hideui',!ui);clearTimeout(ht);if(ui)ht=setTimeout(()=>{if(cur&&!pen&&$('#dvM').hidden)showUI(false)},3500)};
+ // 안드로이드: 전체 화면으로 열고 가로로 고정해 본다 (안 되면 화면을 돌려서 보여 준다)
+ const land=()=>{if(port())return;const el=document.documentElement;
+   if(!el.requestFullscreen||!screen.orientation||!screen.orientation.lock)return;
+   el.requestFullscreen({navigationUI:'hide'}).then(()=>{fs=true;return screen.orientation.lock('landscape')}).catch(()=>{}).finally(()=>setTimeout(layout,300))};
+ const unland=()=>{try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});fs=false};
+ const open=(id,push=true)=>{D=DECKS[id];if(!D)return;cur=id;ink=ld('ws27-ink:'+id,{});memo=ld('ws27-memo:'+id,{});
+   $('#dvT').innerHTML=esc(D.t)+'<small>'+esc(D.by)+'</small>';setPen(false,true);showUI(true);$('#dvM').hidden=true;
+   dv.hidden=false;document.body.style.overflow='hidden';land();
+   let last=ld('ws27-pos:'+id,1);if(!(last>=1))last=Math.floor((last||0)*D.n)+1;go(Math.round(last));
+   if(push)try{history.pushState({dv:id},'')}catch(e){}
+   if(!ld('ws27-dvtip',0)){sv('ws27-dvtip',1);setTimeout(()=>toast('옆으로 밀면 쪽이 넘어가고, 화면을 누르면 메뉴가 나옵니다'),600)}};
+ const close=()=>{if(!cur)return;unland();$('#toast').classList.remove('rot');dv.hidden=true;document.body.style.overflow='';img.removeAttribute('src');cur=null;D=null};
+ const setPen=(v,q)=>{pen=v;if(!pen)showUI(true);dv.classList.toggle('pen',pen);$('#dvPen').classList.toggle('on',pen);$('#dvPen').textContent=pen?'펜 끄기':'펜';
+   if(pen){zoom=1;px=py=0;apply();draw();if(!q)toast('펜을 켜는 동안에는 쪽이 넘어가지 않습니다')}};
+ // 그리기: offsetX는 돌리거나 키운 화면에서도 쪽 기준 좌표로 들어온다
+ let st=null;const pt=e=>[+(e.offsetX/cv.offsetWidth).toFixed(4),+(e.offsetY/cv.offsetHeight).toFixed(4)];
+ cv.addEventListener('pointerdown',e=>{if(!pen)return;e.preventDefault();cv.setPointerCapture(e.pointerId);st={c:col,p:[pt(e)]};(ink[pg]=ink[pg]||[]).push(st);draw()});
+ cv.addEventListener('pointermove',e=>{if(!st)return;e.preventDefault();const q=pt(e),l=st.p[st.p.length-1];if(Math.hypot(q[0]-l[0],q[1]-l[1])<.002)return;st.p.push(q);draw()});
+ const end=()=>{if(!st)return;hist.push(1);st=null;sv('ws27-ink:'+cur,ink)};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+ // 넘기기·확대·이동: 화면을 돌렸을 때는 손가락 움직임도 돌려서 계산
+ const loc=(dx,dy)=>rot?[dy,-dx]:[dx,dy];const pts=new Map();let g0=null;
+ S.addEventListener('pointerdown',e=>{if(pen||e.target.closest('button'))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(pts.size===1)g0={x:e.clientX,y:e.clientY,t:Date.now(),px,py,moved:false};
+   else if(pts.size===2){const [a,b]=[...pts.values()];g0={pinch:Math.hypot(a.x-b.x,a.y-b.y),z:zoom,moved:true}}});
+ S.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId)||!g0)return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(g0.pinch&&pts.size===2){const [a,b]=[...pts.values()];zoom=Math.min(4,Math.max(1,g0.z*Math.hypot(a.x-b.x,a.y-b.y)/g0.pinch));if(zoom===1)px=py=0;clamp();apply();return}
+   const [dx,dy]=loc(e.clientX-g0.x,e.clientY-g0.y);if(Math.hypot(dx,dy)>8)g0.moved=true;
+   if(zoom>1){px=g0.px+dx;py=g0.py+dy;clamp();apply()}});
+ const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(!g0)return;
+   if(g0.pinch){if(!pts.size){g0=null;draw()}return}
+   const [dx,dy]=loc(e.clientX-g0.x,e.clientY-g0.y),dt=Date.now()-g0.t;
+   if(zoom===1&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.2)go(pg+(dx<0?1:-1));
+   else if(!g0.moved&&dt<350)showUI(!ui);g0=null};
+ S.addEventListener('pointerup',up);S.addEventListener('pointercancel',up);
  // 메모
- pages.addEventListener('click',e=>{const b=e.target.closest('.mbtn');if(!b)return;const t=pages.querySelector(`textarea[data-pg="${b.dataset.pg}"]`);t.hidden=!t.hidden;if(!t.hidden)t.focus()});
- pages.addEventListener('input',e=>{const t=e.target.closest('textarea');if(!t)return;const i=t.dataset.pg,v=t.value;if(v.trim())memo[i]=v;else delete memo[i];sv('ws27-memo:'+cur,memo);
-   const b=pages.querySelector(`.mbtn[data-pg="${i}"]`);b.classList.toggle('has',!!v.trim());b.textContent=v.trim()?'메모 보기':'메모'});
+ const memoOpen=()=>{$('#dvMT').textContent=pg+'쪽 메모';$('#dvMS').textContent=(rot?'휴대폰을 세로로 들고 쓰시면 편합니다 · ':'')+'이 휴대폰에만 저장됩니다';$('#dvTa').value=memo[pg]||'';$('#dvM').hidden=false;setTimeout(()=>$('#dvTa').focus(),50)};
+ const memoSave=()=>{const v=$('#dvTa').value;if(v.trim())memo[pg]=v;else delete memo[pg];sv('ws27-memo:'+cur,memo);note()};
+ $('#dvTa').addEventListener('input',memoSave);
+ $('#dvMOk').onclick=()=>{memoSave();$('#dvM').hidden=true};$('#dvMDel').onclick=()=>{$('#dvTa').value='';memoSave();$('#dvM').hidden=true};
+ $('#dvM').addEventListener('pointerdown',e=>{if(e.target.id==='dvM'){memoSave();$('#dvM').hidden=true}});
+ $('#dvMemoB').onclick=memoOpen;$('#dvNote').onclick=memoOpen;
  // 도구
+ R.addEventListener('click',e=>{if(ui&&e.target.closest('button'))showUI(true)});
  $('#dvPen').onclick=()=>setPen(!pen);
- $('#dvPens').querySelectorAll('.c').forEach(b=>b.onclick=()=>{col=b.dataset.c;$('#dvPens').querySelectorAll('.c').forEach(x=>x.classList.toggle('on',x===b))});
- $('#dvUndo').onclick=()=>{let i=hist.pop();if(!i){const ks=Object.keys(ink).filter(k=>ink[k].length);if(!ks.length){toast('되돌릴 펜 자국이 없습니다');return}
-     const top=pages.scrollTop;i=ks.map(k=>[k,Math.abs(pages.querySelector(`.pg[data-pg="${k}"]`).offsetTop-top)]).sort((a,b)=>a[1]-b[1])[0][0]}
-   (ink[i]||[]).pop();sv('ws27-ink:'+cur,ink);draw(pages.querySelector(`canvas[data-pg="${i}"]`),i)};
- $('#dvIn').onclick=()=>setZoom(zoom+.5);$('#dvOut').onclick=()=>setZoom(zoom-.5);
+ document.querySelectorAll('.dvbot .c').forEach(b=>b.onclick=()=>{col=b.dataset.c;document.querySelectorAll('.dvbot .c').forEach(x=>x.classList.toggle('on',x===b))});
+ $('#dvUndo').onclick=()=>{if(!(ink[pg]||[]).length){toast('이 쪽에 되돌릴 펜 자국이 없습니다');return}ink[pg].pop();sv('ws27-ink:'+cur,ink);draw()};
+ $('#dvIn').onclick=()=>{zoom=Math.min(4,zoom+.5);clamp();apply();draw()};$('#dvOut').onclick=()=>{zoom=Math.max(1,zoom-.5);if(zoom===1)px=py=0;clamp();apply();draw()};
+ $('#dvPv').onclick=()=>go(pg-1);$('#dvNx').onclick=()=>go(pg+1);
+ $('#dvRot').onclick=()=>{const p=!port();sv('ws27-dvport',p?1:0);if(p)unland();else land();zoom=1;px=py=0;layout()};
  $('#dvBack').onclick=()=>{if(history.state&&history.state.dv)history.back();else close()};
  addEventListener('popstate',()=>{if(cur)close()});
- addEventListener('resize',()=>{if(cur)redraw()});
+ addEventListener('resize',()=>{if(cur)layout()});
+ addEventListener('keydown',e=>{if(!cur||!$('#dvM').hidden)return;if(e.key==='ArrowRight'||e.key==='PageDown')go(pg+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')go(pg-1);else if(e.key==='Escape')$('#dvBack').click()});
  document.addEventListener('click',e=>{const b=e.target.closest('[data-deck]');if(b){e.preventDefault();open(b.dataset.deck)}});
  $('#decks').innerHTML=Object.entries(DECKS).map(([k,D])=>`<div class="row"><div><b>${esc(D.t)}</b><small>${esc(D.by)} · ${D.n}쪽</small></div><button type="button" data-deck="${k}">보기</button></div>`).join('');
 }
-
 // 앱으로 설치: 안드로이드는 브라우저 설치 창을 바로 띄우고, 아이폰은 방법을 안내
 {const ua=navigator.userAgent,isIOS=/iphone|ipad|ipod/i.test(ua),isAnd=/android/i.test(ua);
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
