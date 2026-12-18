@@ -542,7 +542,7 @@ const DAYS=[
   {s:'12:30',m:20,n:'[개발상품보고] 이중화 RSD 태양광 · B형 ELR 멀티12ch+단품형 · 피지컬AI DC IMD',by:'홍기훈',deck:'cnd',dp:1},
   {s:'12:50',m:20,n:'체크아웃 준비',by:'1진',k:'soft'},
   {s:'13:10',m:20,n:'AI 에이전트와 방향성',by:'홍석재 팀장',deck:'aiagent'},
-  {s:'13:30',m:20,n:'AI 에이전트와 기본 영업승인 절차의 개선',by:'주광희 실장'},
+  {s:'13:30',m:20,n:'AI 에이전트와 기본 영업승인 절차의 개선',by:'주광희 실장',deck:'exterior'},
   {s:'13:50',m:20,n:'바이럴 마케팅 전략 · 세렌디피티 키링 마케팅 전략',by:'강소희 팀장'},
   {s:'14:10',m:20,n:'지붕일체형 기술의 방향성과 표준화',by:'최현용 실장',deck:'bipv'},
   {s:'14:30',m:20,n:'휴식',k:'soft'},
@@ -575,7 +575,7 @@ const DECKS={
   bipv:{t:'스마트파워 지붕일체형 BIPV 시스템 종합 기술분석',by:'최현용 실장 · 2일차 14:10',n:16},
   cnd:{t:'C&D 개발 현황 및 Smartway UI',by:'홍기훈 · 2일차 12:30 · 17:30',n:31},
   rival:{t:'관급 동종업계 상위 3개사 경영분석',by:'황종웅 이사 · 1일차 15:30',n:24},
-  exterior:{t:'스마트파워 배전반 외관 선택 3D 실사판',by:'주광희 실장 · 2일차',html:'decks/exterior/index.html'}};
+  exterior:{t:'스마트파워 배전반 외관 선택 3D 실사판',by:'주광희 실장 · 2일차 13:30',html:'decks/exterior/index.html'}};
 const toM=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
 function seoul(){const p={};new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return{d:`${p.year}-${p.month}-${p.day}`,m:+p.hour*60+ +p.minute,s:+p.second}}
 const dnum=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
