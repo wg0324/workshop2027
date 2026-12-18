@@ -521,10 +521,10 @@ const DAYS=[
   {s:'12:10',m:60,n:'점심 · 연곡꾹저구탕',by:'13:10 교육원으로 출발',k:'meal'},
   {s:'13:10',m:10,n:'이동 · 교육원으로',by:'차로 약 5분',p:'venue',back:true,rm:'교육동 102호',k:'soft'},
   {s:'13:20',m:30,n:'27년 COO 경영조직·인재육성·복지제도·역량평가·업무 방향성',by:'배민혁 상무',deck:'coo'},
-  {s:'13:50',m:20,n:'2기 차세대 스마트파워 리더 · 스마트 화랑인재 선정과 정책목표 및 미션 보고',by:'최현용 실장'},
+  {s:'13:50',m:20,n:'2기 차세대 스마트파워 리더 · 스마트 화랑인재 선정과 정책목표 및 미션 보고',by:'최현용 실장',deck:'hwarang'},
   {s:'14:10',m:20,n:'휴식',k:'soft'},
   {s:'14:30',m:30,n:'27년 스마트연구원 집중인증 방향성과 분기별 세부인증 배수진 전략',by:'심정욱 원장',deck:'research'},
-  {s:'15:00',m:30,n:'27년 김포공장 제조품질혁신 및 품목별 리드타임 개선과 기술개선 방향성',by:'신항용 사장'},
+  {s:'15:00',m:30,n:'27년 김포공장 제조품질혁신 및 품목별 리드타임 개선과 기술개선 방향성',by:'신항용 사장',deck:'factory'},
   {s:'15:30',m:30,n:'관급 동종업계 3위까지 경영분석 · 경영진 / 영업전략 / 인증 / 거래선 / 평판도',by:'황종웅 이사',deck:'rival'},
   {s:'16:00',m:20,n:'휴식 · 체크인 · 객실 입실',by:'체크인 15:00부터 · 방 번호는 객실 탭'},
   {s:'16:20',m:100,n:'[브레인스토밍] 관급시장 튼튼경영 1등과, 신사업 비즈전략 무엇인가',by:'리딩 · 박재성 이사',topics:['관급 M/S 1위 · 태양광','배전반','GEMS','신사업 · EPC(코레일, 주차태양)','업파워링','컨소시엄','필리핀','GEMS 믹스']},
@@ -577,6 +577,8 @@ const DECKS={
   rival:{t:'관급 동종업계 상위 3개사 경영분석',by:'황종웅 이사 · 1일차 15:30',n:24},
   research:{t:'스마트융합연구원 2027년 사업계획',by:'심정욱 원장 · 1일차 14:30',n:26},
   partner:{t:'2027년 파트너사업본부 사업계획',by:'황종웅 이사 · 2일차 15:10',n:25},
+  hwarang:{t:'화랑인재 2기 출범 및 운영방안',by:'최현용 실장 · 1일차 13:50',n:22},
+  factory:{t:'2027년 제조관리 변화의 원년',by:'신항용 사장 · 1일차 15:00',n:11},
   exterior:{t:'스마트파워 배전반 외관 선택 3D 실사판',by:'주광희 실장 · 2일차 13:30',html:'decks/exterior/index.html'}};
 const toM=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
 function seoul(){const p={};new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return{d:`${p.year}-${p.month}-${p.day}`,m:+p.hour*60+ +p.minute,s:+p.second}}
